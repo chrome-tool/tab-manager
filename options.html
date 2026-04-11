@@ -1,0 +1,237 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="options.css" />
+    <title data-i18n="settingsTitle">Tab Manager Settings</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="hero-main">
+          <div class="hero-badge" data-i18n="heroBadgeSettings">Settings</div>
+          <h1 data-i18n="appName">Tab Manager</h1>
+          <p data-i18n="heroSettingsDescription">
+            Shape how suspend idle, grouping, archive, and memory-saving rules
+            behave across the browser.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div
+            class="chip"
+            id="chipSuspend"
+            data-label-key="settingsChipSuspend"
+          >
+            Suspend
+          </div>
+          <div
+            class="chip"
+            id="chipArchive"
+            data-label-key="settingsChipArchive"
+          >
+            Archive
+          </div>
+          <div
+            class="chip"
+            id="chipGrouping"
+            data-label-key="settingsChipGrouping"
+          >
+            Grouping
+          </div>
+        </div>
+      </header>
+
+      <div class="grid">
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="languageTitle">Language</h2>
+              <p class="hint" data-i18n="languageHint">
+                Choose the display language for the panel and settings page.
+              </p>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-label" data-i18n="languageLabel"
+              >Interface language</span
+            >
+            <span class="field-control">
+              <select id="language" class="language-select">
+                <option value="system" data-i18n="languageSystem">
+                  Follow system
+                </option>
+                <option value="en" data-i18n="languageEnglish">English</option>
+                <option value="zh_CN" data-i18n="languageChinese">
+                  简体中文
+                </option>
+                <option value="ja" data-i18n="languageJapanese">日本語</option>
+                <option value="es" data-i18n="languageSpanish">Español</option>
+                <option value="ko" data-i18n="languageKorean">한국어</option>
+                <option value="fr" data-i18n="languageFrench">Français</option>
+              </select>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="idleSuspensionTitle">Idle Suspension</h2>
+              <p class="hint" data-i18n="idleSuspensionHint">
+                Choose how aggressively inactive tabs should be discarded.
+              </p>
+            </div>
+          </div>
+          <label class="field">
+            <span class="field-label" data-i18n="suspendTabsIdleFor"
+              >Suspend tabs idle for</span
+            >
+            <span class="field-control">
+              <input id="idleMinutes" type="number" min="0.1" />
+              <span class="field-unit" data-i18n="minutes">minutes</span>
+            </span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="autoSuspendTitle"
+                >Auto-suspend idle tabs</span
+              >
+              <span class="toggle-text" data-i18n="autoSuspendText"
+                >Run idle suspension automatically during background
+                scans.</span
+              >
+            </span>
+            <span class="switch">
+              <input id="autoSuspend" type="checkbox" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="includePinnedTitle"
+                >Include pinned tabs</span
+              >
+              <span class="toggle-text" data-i18n="includePinnedText"
+                >Allow pinned tabs to participate in cleanup rules.</span
+              >
+            </span>
+            <span class="switch">
+              <input id="groupPinned" type="checkbox" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="settingsChipGrouping">Grouping</h2>
+              <p class="hint" data-i18n="autoGroupText">
+                New tabs join an existing same-domain group inside the same
+                window.
+              </p>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="autoGroupTitle"
+                >Auto-group tabs by domain</span
+              >
+              <span class="toggle-text" data-i18n="autoGroupText"
+                >New tabs join an existing same-domain group inside the same
+                window.</span
+              >
+            </span>
+            <span class="switch">
+              <input id="autoGroup" type="checkbox" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="autoArchiveTitle">Auto Archive</h2>
+              <p class="hint" data-i18n="autoArchiveHint">
+                Move old idle tabs out of the window instead of merely
+                suspending them.
+              </p>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="enableAutoArchiveTitle"
+                >Enable auto-archive idle tabs</span
+              >
+              <span class="toggle-text" data-i18n="enableAutoArchiveText"
+                >Archived tabs can be restored later from the side panel.</span
+              >
+            </span>
+            <span class="switch">
+              <input id="autoArchive" type="checkbox" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <label class="field">
+            <span class="field-label" data-i18n="autoArchiveEveryLabel"
+              >Run auto archive every</span
+            >
+            <span class="field-control">
+              <input id="archiveIdleMinutes" type="number" min="0.1" />
+              <span class="field-unit" data-i18n="minutes">minutes</span>
+            </span>
+          </label>
+        </section>
+
+        <section class="card card-wide">
+          <div class="card-head">
+            <div>
+              <h2 data-i18n="whitelistTitle">Whitelist Domains</h2>
+              <p class="hint" data-i18n="whitelistHint">
+                One domain per line. These stay active during suspend idle, and
+                archive operations.
+              </p>
+            </div>
+          </div>
+          <div class="whitelist-entry">
+            <input
+              id="whitelistInput"
+              type="text"
+              data-i18n-placeholder="whitelistAddPlaceholder"
+              placeholder="example.com"
+            />
+            <button
+              id="addWhitelist"
+              class="icon-button"
+              type="button"
+              data-i18n-tooltip="addDomain"
+              aria-label="Add"
+            >
+              +
+            </button>
+          </div>
+          <div id="whitelistList" class="whitelist-list"></div>
+        </section>
+      </div>
+    </div>
+
+    <div id="saveHint" class="toast is-hidden is-neutral">
+      <span id="saveHintText" data-i18n="saveHintInitial"
+        >Most settings save automatically.</span
+      >
+      <button
+        id="saveHintClose"
+        class="toast-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -1,0 +1,643 @@
+{
+  "appName": {
+    "message": "Tab Manager"
+  },
+  "appDescription": {
+    "message": "Suspend idle tabs, close duplicates, group by domain, and save snapshots."
+  },
+  "panelTitle": {
+    "message": "Tab Manager Panel"
+  },
+  "settingsTitle": {
+    "message": "Tab Manager Settings"
+  },
+  "heroBadgePanel": {
+    "message": "Side Panel"
+  },
+  "heroBadgeSettings": {
+    "message": "Settings"
+  },
+  "heroCurrentState": {
+    "message": "Current State"
+  },
+  "heroTagline": {
+    "message": "Focus-first tab control for crowded browser sessions."
+  },
+  "heroSettingsDescription": {
+    "message": "Shape how suspend idle, grouping, archive, and memory-saving rules behave across the browser."
+  },
+  "openSettings": {
+    "message": "Open Settings"
+  },
+  "tooltipOpenSettings": {
+    "message": "Open the full settings page."
+  },
+  "controlCenter": {
+    "message": "Control Center"
+  },
+  "SearchTitle": {
+    "message": "Search&Group"
+  },
+  "SearchSubtitle": {
+    "message": "Search tabs and group tabs."
+  },
+  "recentActionsDefault": {
+    "message": "Recent actions will show here."
+  },
+  "quickActionsTitle": {
+    "message": "Quick Actions"
+  },
+  "quickActionsSubtitle": {
+    "message": "Organize, clean, and reclaim space fast."
+  },
+  "autoGroupLabel": {
+    "message": "Auto Group by Domain"
+  },
+  "tooltipAutoGroupToggle": {
+    "message": "Toggle auto grouping for new tabs."
+  },
+  "suspendIdleTabs": {
+    "message": "Suspend Idle Tabs"
+  },
+  "tooltipSuspendIdleTabs": {
+    "message": "Freeze tabs idle longer than your limit."
+  },
+  "group": {
+    "message": "Group"
+  },
+  "groupColor": {
+    "message": "Group Color"
+  },
+  "groupByDomain": {
+    "message": "Group by Domain"
+  },
+  "tooltipGroupByDomain": {
+    "message": "Group tabs by domain in this window."
+  },
+  "ungroupTabs": {
+    "message": "Ungroup Tabs"
+  },
+  "tooltipUngroupTabs": {
+    "message": "Ungroup all grouped tabs."
+  },
+  "closeDuplicates": {
+    "message": "Close Duplicates"
+  },
+  "tooltipCloseDuplicates": {
+    "message": "Close duplicate tabs with the same URL."
+  },
+  "archiveIdleTabs": {
+    "message": "Archive Other Tabs"
+  },
+  "tooltipArchiveIdleTabs": {
+    "message": "Archive every non-active tab in the current window and remove it from the window."
+  },
+  "quickActionsHint": {
+    "message": "Whitelist domains stay active during suspend idle."
+  },
+  "snapshotsTitle": {
+    "message": "Snapshots"
+  },
+  "snapshotsSubtitle": {
+    "message": "Save the current workspace before switching context."
+  },
+  "saveCurrentTabs": {
+    "message": "Save Current Tabs"
+  },
+  "tooltipSaveCurrentTabs": {
+    "message": "Save all current tabs as a restorable snapshot."
+  },
+  "archiveTitle": {
+    "message": "Archive"
+  },
+  "archiveSubtitle": {
+    "message": "Temporarily remove idle tabs and restore them later."
+  },
+  "footerTip": {
+    "message": "Tip: Add suspend idle domains in Settings -> Whitelist."
+  },
+  "settingsChipSuspend": {
+    "message": "Suspend"
+  },
+  "settingsChipArchive": {
+    "message": "Archive"
+  },
+  "settingsChipGrouping": {
+    "message": "Grouping"
+  },
+  "summaryLabel": {
+    "message": "Configuration"
+  },
+  "summaryTitle": {
+    "message": "Set your default browser workflow"
+  },
+  "summaryText": {
+    "message": "Use presets for speed, then fine-tune the rules below for suspend idle sessions, tab cleanup, and archive behavior."
+  },
+  "saveHintInitial": {
+    "message": "Most settings save automatically."
+  },
+  "saveHintWhitelistDirty": {
+    "message": "Whitelist changes are not saved yet."
+  },
+  "saveHintAutosaved": {
+    "message": "Updated automatically."
+  },
+  "saveHintWhitelistSaved": {
+    "message": "Whitelist saved."
+  },
+  "languageTitle": {
+    "message": "Language"
+  },
+  "languageHint": {
+    "message": "Choose the display language for the panel and settings page."
+  },
+  "languageLabel": {
+    "message": "Interface language"
+  },
+  "languageSystem": {
+    "message": "Follow system"
+  },
+  "languageEnglish": {
+    "message": "English"
+  },
+  "languageChinese": {
+    "message": "Simplified Chinese"
+  },
+  "languageJapanese": {
+    "message": "Japanese"
+  },
+  "languageSpanish": {
+    "message": "Spanish"
+  },
+  "languageKorean": {
+    "message": "Korean"
+  },
+  "languageFrench": {
+    "message": "French"
+  },
+  "idleSuspensionTitle": {
+    "message": "Idle Suspension"
+  },
+  "idleSuspensionHint": {
+    "message": "Choose how aggressively inactive tabs should be discarded."
+  },
+  "presetLight": {
+    "message": "Light (60m)"
+  },
+  "presetBalanced": {
+    "message": "Balanced (20m)"
+  },
+  "presetAggressive": {
+    "message": "Aggressive (10m)"
+  },
+  "suspendTabsIdleFor": {
+    "message": "Suspend tabs idle for"
+  },
+  "minutes": {
+    "message": "minutes"
+  },
+  "autoGroupTitle": {
+    "message": "Auto-group tabs by domain"
+  },
+  "autoGroupText": {
+    "message": "New tabs join an existing same-domain group inside the same window."
+  },
+  "includePinnedTitle": {
+    "message": "Include pinned tabs"
+  },
+  "includePinnedText": {
+    "message": "Allow pinned tabs to participate in cleanup rules."
+  },
+  "autoArchiveTitle": {
+    "message": "Auto Archive"
+  },
+  "autoArchiveHint": {
+    "message": "Move old idle tabs out of the window instead of merely suspending them."
+  },
+  "enableAutoArchiveTitle": {
+    "message": "Enable auto-archive idle tabs"
+  },
+  "enableAutoArchiveText": {
+    "message": "Archived tabs can be restored later from the side panel."
+  },
+  "archiveTabsIdleFor": {
+    "message": "Archive tabs idle for"
+  },
+  "whitelistTitle": {
+    "message": "Whitelist Domains"
+  },
+  "whitelistHint": {
+    "message": "One domain per line. These stay active during suspension, and archive operations."
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com"
+  },
+  "addDomain": {
+    "message": "Add domain"
+  },
+  "emptyWhitelist": {
+    "message": "No whitelist domains yet."
+  },
+  "whitelistPlaceholder": {
+    "message": "example.com\nnews.ycombinator.com"
+  },
+  "saveBarTitle": {
+    "message": "Apply all changes"
+  },
+  "saveBarText": {
+    "message": "Save every setting on this page, including suspension grouping, archive, and whitelist rules."
+  },
+  "whitelistSaveTitle": {
+    "message": "Save whitelist changes"
+  },
+  "whitelistSaveText": {
+    "message": "Whitelist domains are saved separately so you can edit them in batches."
+  },
+  "saveWhitelist": {
+    "message": "Save Whitelist"
+  },
+  "saveSettings": {
+    "message": "Save Settings"
+  },
+  "statusReady": {
+    "message": "Ready"
+  },
+  "stateOn": {
+    "message": "On"
+  },
+  "stateOff": {
+    "message": "Off"
+  },
+  "statsFormat": {
+    "message": "$TABS$ tabs | $GROUPS$ groups",
+    "placeholders": {
+      "tabs": {
+        "content": "$1"
+      },
+      "groups": {
+        "content": "$2"
+      }
+    }
+  },
+  "settingsMetaFormat": {
+    "message": "Idle $IDLE$m | $GROUP$ | $ARCHIVE$ | Whitelist $COUNT$",
+    "placeholders": {
+      "idle": {
+        "content": "$1"
+      },
+      "group": {
+        "content": "$2"
+      },
+      "archive": {
+        "content": "$3"
+      },
+      "count": {
+        "content": "$4"
+      }
+    }
+  },
+  "metaAutoGroupOn": {
+    "message": "Auto-group on"
+  },
+  "metaAutoGroupOff": {
+    "message": "Auto-group off"
+  },
+  "metaAutoArchiveOn": {
+    "message": "Auto-archive on"
+  },
+  "metaAutoArchiveOff": {
+    "message": "Auto-archive off"
+  },
+  "emptySnapshots": {
+    "message": "No snapshots yet."
+  },
+  "emptyArchives": {
+    "message": "No archives yet."
+  },
+  "snapshotSavedAt": {
+    "message": "Saved $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "archiveSavedAt": {
+    "message": "Archived $DATE$",
+    "placeholders": {
+      "date": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabsCount": {
+    "message": "$COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restore": {
+    "message": "Restore"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "saving": {
+    "message": "Saving..."
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "statusSnapshotRestored": {
+    "message": "Snapshot restored"
+  },
+  "summarySnapshotRestored": {
+    "message": "Restored $COUNT$ tabs from a snapshot.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summarySnapshotRestoredFallback": {
+    "message": "Snapshot restored."
+  },
+  "summarySnapshotDeleted": {
+    "message": "Snapshot deleted."
+  },
+  "statusSnapshotDeleted": {
+    "message": "Snapshot deleted"
+  },
+  "statusArchiveRestored": {
+    "message": "Archive restored"
+  },
+  "summaryArchiveRestored": {
+    "message": "Restored $COUNT$ archived tabs.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryArchiveRestoredFallback": {
+    "message": "Archive restored."
+  },
+  "summaryArchiveDeleted": {
+    "message": "Archive deleted."
+  },
+  "statusArchiveDeleted": {
+    "message": "Archive deleted"
+  },
+  "statusSuspending": {
+    "message": "Suspending idle tabs..."
+  },
+  "statusSuspendedTabs": {
+    "message": "Suspended $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoIdleTabs": {
+    "message": "No idle tabs"
+  },
+  "summarySuspendedTabs": {
+    "message": "Suspended $COUNT$ idle tabs based on your current threshold.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryNoSuspendedTabs": {
+    "message": "No tabs qualified for suspension."
+  },
+  "statusGrouping": {
+    "message": "Grouping..."
+  },
+  "statusTabsGrouped": {
+    "message": "Tabs grouped"
+  },
+  "statusNoGroupingChanges": {
+    "message": "No grouping changes"
+  },
+  "summaryGroupingChanged": {
+    "message": "Grouped $ATTACHED$ tabs, created $CREATED$ groups, merged $MERGED$ duplicate groups.",
+    "placeholders": {
+      "attached": {
+        "content": "$1"
+      },
+      "created": {
+        "content": "$2"
+      },
+      "merged": {
+        "content": "$3"
+      }
+    }
+  },
+  "summaryGroupingClean": {
+    "message": "Everything was already grouped cleanly."
+  },
+  "statusUngrouping": {
+    "message": "Ungrouping..."
+  },
+  "statusUngroupedTabs": {
+    "message": "Ungrouped $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoGroupedTabs": {
+    "message": "No grouped tabs"
+  },
+  "summaryUngroupedTabs": {
+    "message": "Removed $COUNT$ tabs from their groups.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryNoUngroupedTabs": {
+    "message": "There were no grouped tabs to ungroup."
+  },
+  "statusClosingDuplicates": {
+    "message": "Closing duplicates..."
+  },
+  "statusClosedDuplicates": {
+    "message": "Closed $COUNT$ duplicates",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoDuplicates": {
+    "message": "No duplicates"
+  },
+  "summaryClosedDuplicates": {
+    "message": "Closed $COUNT$ duplicate tabs and kept one copy of each URL.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summaryNoDuplicates": {
+    "message": "No duplicate tabs were found."
+  },
+  "statusArchiving": {
+    "message": "Archiving idle tabs..."
+  },
+  "statusArchivedTabs": {
+    "message": "Archived $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusNoArchivedTabs": {
+    "message": "No tabs archived"
+  },
+  "summaryArchivedTabs": {
+    "message": "Archived $ARCHIVED$ idle tabs and closed $CLOSED$ tabs from the window.",
+    "placeholders": {
+      "archived": {
+        "content": "$1"
+      },
+      "closed": {
+        "content": "$2"
+      }
+    }
+  },
+  "summaryNoArchivedTabs": {
+    "message": "No tabs met the archive rules."
+  },
+  "autoArchiveRunStats": {
+    "message": "Last auto archive: scanned $SCANNED$, archived $ARCHIVED$, skipped $SKIPPED$",
+    "placeholders": {
+      "scanned": {
+        "content": "$1"
+      },
+      "archived": {
+        "content": "$2"
+      },
+      "skipped": {
+        "content": "$3"
+      }
+    }
+  },
+  "autoArchiveCountdown": {
+    "message": "Next in $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSavedTabs": {
+    "message": "Saved $COUNT$ tabs",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusSnapshotSaved": {
+    "message": "Snapshot saved"
+  },
+  "summarySnapshotSaved": {
+    "message": "Saved a snapshot with $COUNT$ tabs.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "summarySnapshotSavedFallback": {
+    "message": "Snapshot saved."
+  },
+  "summaryAutoGroupEnabled": {
+    "message": "Auto-group enabled. Grouped $ATTACHED$ tabs, created $CREATED$ groups, merged $MERGED$ duplicate groups.",
+    "placeholders": {
+      "attached": {
+        "content": "$1"
+      },
+      "created": {
+        "content": "$2"
+      },
+      "merged": {
+        "content": "$3"
+      }
+    }
+  },
+  "summaryAutoGroupDisabled": {
+    "message": "Auto-group disabled. Existing groups were left unchanged."
+  },
+  "statusAutoGroupOn": {
+    "message": "Auto-group on"
+  },
+  "statusAutoGroupOff": {
+    "message": "Auto-group off"
+  },
+  "autoArchiveEveryLabel": {
+    "message": "Run auto archive every"
+  },
+  "nextBackgroundScanIn": {
+    "message": "Next scan in $TIME$",
+    "placeholders": {
+      "time": {
+        "content": "$1"
+      }
+    }
+  },
+  "modesTitle": {
+    "message": "Modes"
+  },
+  "modesSubtitle": {
+    "message": "Keep ongoing behaviors on, and let the panel handle them in the background."
+  },
+  "actionsTitle": {
+    "message": "Actions"
+  },
+  "actionsSubtitle": {
+    "message": "Run one-time cleanup and organization whenever you need it."
+  },
+  "tooltipAutoArchiveToggle": {
+    "message": "Enable or disable automatic archiving in the background."
+  },
+  "summaryAutoArchiveEnabled": {
+    "message": "Auto Archive enabled. The panel will archive eligible tabs on its schedule."
+  },
+  "summaryAutoArchiveDisabled": {
+    "message": "Auto Archive disabled. Automatic archiving will stop."
+  },
+  "autoSuspendTitle": {
+    "message": "Auto-suspend idle tabs"
+  },
+  "autoSuspendText": {
+    "message": "Run idle suspension automatically during background scans."
+  },
+  "tooltipAutoSuspendToggle": {
+    "message": "Enable or disable automatic idle suspension during background scans."
+  },
+  "statusAutoSuspendOn": {
+    "message": "Auto-suspend on"
+  },
+  "statusAutoSuspendOff": {
+    "message": "Auto-suspend off"
+  },
+  "summaryAutoSuspendEnabled": {
+    "message": "Auto-suspend enabled. Idle tabs will freeze during background scans."
+  },
+  "summaryAutoSuspendDisabled": {
+    "message": "Auto-suspend disabled. Idle tabs will only freeze when you run it manually."
+  }
+}

@@ -1,0 +1,414 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="panel.css" />
+    <title data-i18n="panelTitle">Tab Manager Panel</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <div class="hero-left">
+          <div class="hero-badge" data-i18n="heroBadgePanel">Side Panel</div>
+          <div class="brand" data-i18n="appName">Tab Manager</div>
+          <div class="tagline" data-i18n="heroTagline">
+            Focus-first tab control for crowded browser sessions.
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-status-card">
+            <a
+              class="settings-link"
+              href="options.html"
+              target="_blank"
+              data-i18n-tooltip="tooltipOpenSettings"
+              data-i18n="openSettings"
+              >Open Settings</a
+            >
+          </div>
+          <div class="meta" id="settingsMeta"></div>
+        </div>
+      </header>
+
+      <section class="panel stats">
+        <div class="panel-head">
+          <div>
+            <div class="stats-title" data-i18n="controlCenter">
+              Control Center
+            </div>
+            <div class="stats-value" id="quickStats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title" data-i18n="modesTitle">Modes</div>
+            <p class="panel-note" data-i18n="modesSubtitle">
+              Keep ongoing behaviors on, and let the panel handle them in the
+              background.
+            </p>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div
+            class="toggle-switch"
+            data-i18n-tooltip="tooltipAutoSuspendToggle"
+          >
+            <label class="switch">
+              <input id="autoSuspendToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="switch-text">
+              <span data-i18n="autoSuspendTitle">Auto-suspend idle tabs</span>
+              <span
+                id="autoSuspendState"
+                class="toggle-state"
+                data-i18n="stateOff"
+                >Off</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div id="autoSuspendMeta" class="panel-meta"></div>
+        <div class="toggle-row">
+          <div class="toggle-switch" data-i18n-tooltip="tooltipAutoGroupToggle">
+            <label class="switch">
+              <input id="autoGroupToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="switch-text">
+              <span data-i18n="autoGroupLabel">Auto Group by Domain</span>
+              <span
+                id="autoGroupState"
+                class="toggle-state"
+                data-i18n="stateOff"
+                >Off</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <div
+            class="toggle-switch"
+            data-i18n-tooltip="tooltipAutoArchiveToggle"
+          >
+            <label class="switch">
+              <input id="autoArchiveToggle" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+            <div class="switch-text">
+              <span data-i18n="autoArchiveTitle">Auto Archive</span>
+              <span
+                id="autoArchiveState"
+                class="toggle-state"
+                data-i18n="stateOff"
+                >Off</span
+              >
+            </div>
+          </div>
+        </div>
+        <div id="autoArchiveMeta" class="panel-meta"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="search-title" data-i18n="SearchTitle">Search&Group</div>
+            <p class="search-note" data-i18n="SearchSubtitle">
+              Search tabs and group tabs.
+            </p>
+          </div>
+        </div>
+        <div class="sg-panel" id="sgPanel">
+          <div class="sg-search-bar" id="sgSearchBar">
+            <svg
+              class="sg-search-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle
+                cx="6.5"
+                cy="6.5"
+                r="4.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+              />
+              <path
+                d="M10.5 10.5L13.5 13.5"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <input
+              type="text"
+              id="sgInput"
+              class="sg-input"
+              placeholder="Search or pick tabs to group…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <div class="sg-selected-badge" id="sgSelectedBadge" hidden>
+              <span id="sgSelectedCount">0</span>
+            </div>
+            <button
+              class="sg-clear-btn"
+              id="sgClearBtn"
+              hidden
+              aria-label="Clear"
+            >
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M4 4l8 8M12 4l-8 8"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="sg-list" id="sgList"></div>
+
+          <div class="sg-group-bar" id="sgGroupBar" hidden>
+            <div class="sg-group-bar-inner">
+              <input
+                type="text"
+                id="sgGroupName"
+                class="sg-group-name-input"
+                placeholder="Group name…"
+                maxlength="32"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <!-- <label data-i18n="groupColor">Group Color</label> -->
+              <div class="sg-color-picker" id="sgColorPicker" role="radiogroup">
+                <button
+                  class="sg-swatch is-selected"
+                  data-color="blue"
+                  style="--c: #4285f4"
+                  aria-label="Blue"
+                  title="Blue"
+                  role="radio"
+                  aria-checked="true"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="cyan"
+                  style="--c: #00bcd4"
+                  aria-label="Cyan"
+                  title="Cyan"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="green"
+                  style="--c: #34a853"
+                  aria-label="Green"
+                  title="Green"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="yellow"
+                  style="--c: #f9ab00"
+                  aria-label="Yellow"
+                  title="Yellow"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="orange"
+                  style="--c: #ff6d00"
+                  aria-label="Orange"
+                  title="Orange"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="red"
+                  style="--c: #ea4335"
+                  aria-label="Red"
+                  title="Red"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="pink"
+                  style="--c: #e91e63"
+                  aria-label="Pink"
+                  title="Pink"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="purple"
+                  style="--c: #9c27b0"
+                  aria-label="Purple"
+                  title="Purple"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+                <button
+                  class="sg-swatch"
+                  data-color="grey"
+                  style="--c: #9e9e9e"
+                  aria-label="Grey"
+                  title="Grey"
+                  role="radio"
+                  aria-checked="false"
+                ></button>
+              </div>
+              <button class="sg-create-btn" id="sgCreateBtn">
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 3v10M3 8h10"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span data-i18n="group">Group</span>
+              </button>
+            </div>
+            <div class="sg-feedback" id="sgFeedback" hidden></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title" data-i18n="actionsTitle">Actions</div>
+            <div class="panel-subtitle" data-i18n="actionsSubtitle">
+              Run one-time cleanup and organization whenever you need it.
+            </div>
+          </div>
+        </div>
+        <div class="action-grid">
+          <button
+            id="suspendNow"
+            class="secondary"
+            data-i18n-tooltip="tooltipSuspendIdleTabs"
+            data-i18n="suspendIdleTabs"
+          >
+            Suspend Idle Tabs
+          </button>
+          <button
+            id="groupNow"
+            class="secondary"
+            data-i18n-tooltip="tooltipGroupByDomain"
+            data-i18n="groupByDomain"
+          >
+            Group by Domain
+          </button>
+          <button
+            id="ungroupNow"
+            class="secondary"
+            data-i18n-tooltip="tooltipUngroupTabs"
+            data-i18n="ungroupTabs"
+          >
+            Ungroup Tabs
+          </button>
+          <button
+            id="dedupeNow"
+            class="secondary"
+            data-i18n-tooltip="tooltipCloseDuplicates"
+            data-i18n="closeDuplicates"
+          >
+            Close Duplicates
+          </button>
+          <button
+            id="archiveNow"
+            class="secondary"
+            data-i18n-tooltip="tooltipArchiveIdleTabs"
+            data-i18n="archiveIdleTabs"
+          >
+            Archive Idle Tabs
+          </button>
+        </div>
+        <div class="panel-hint" data-i18n="quickActionsHint">
+          Whitelist domains stay active during suspension.
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title" data-i18n="snapshotsTitle">Snapshots</div>
+            <div class="panel-subtitle" data-i18n="snapshotsSubtitle">
+              Save the current workspace before switching context.
+            </div>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button
+            id="saveSnapshot"
+            class="secondary"
+            data-i18n-tooltip="tooltipSaveCurrentTabs"
+            data-i18n="saveCurrentTabs"
+          >
+            Save Current Tabs
+          </button>
+        </div>
+        <div id="snapshotList" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title" data-i18n="archiveTitle">Archive</div>
+            <div class="panel-subtitle" data-i18n="archiveSubtitle">
+              Temporarily remove idle tabs and restore them later.
+            </div>
+          </div>
+        </div>
+        <div id="archiveList" class="list"></div>
+      </section>
+
+      <footer class="footer">
+        <span data-i18n="footerTip"
+          >Tip: Add suspend idle domains in Settings → Whitelist.</span
+        >
+      </footer>
+    </div>
+
+    <div id="panelToast" class="toast is-hidden is-neutral">
+      <span id="panelToastText" data-i18n="recentActionsDefault"
+        >Recent actions will show here.</span
+      >
+      <button
+        id="panelToastClose"
+        class="toast-close"
+        type="button"
+        aria-label="Close"
+      >
+        ×
+      </button>
+    </div>
+
+    <script src="i18n.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>
