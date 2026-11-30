@@ -960,3 +960,31 @@ async function createCustomGroup(payload) {
     return { ok: false, error: String(err) };
   }
 }
+
+
+const SITE_URL = "https://chrome-tool.github.io/";
+const EXT_SLUG = "tab-manager";
+
+function isFeatureUpdate(previousVersion) {
+  const minor = (v) => (v || "").split(".").slice(0, 2).join(".");
+  return minor(previousVersion) !== minor(chrome.runtime.getManifest().version);
+}
+
+function siteUrl(path, campaign) {
+  const url = new URL(path, SITE_URL);
+  url.searchParams.set("utm_source", "extension");
+  url.searchParams.set("utm_medium", EXT_SLUG);
+  url.searchParams.set("utm_campaign", campaign);
+  url.searchParams.set("lang", chrome.i18n.getUILanguage());
+  return url.href;
+}
+
+chrome.runtime.setUninstallURL(siteUrl("uninstall/", "uninstall"));
+
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === chrome.runtime.OnInstalledReason.INSTALL) {
+    chrome.tabs.create({ url: siteUrl("welcome/", "install") });
+  } else if (details.reason === chrome.runtime.OnInstalledReason.UPDATE && isFeatureUpdate(details.previousVersion)) {
+    chrome.tabs.create({ url: siteUrl("changelog/", "update") });
+  }
+});
