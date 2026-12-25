@@ -2,6 +2,19 @@
   const state = {
     locale: null,
     messages: {},
+    fallback: {},
+  };
+
+  const LOCALE_ALIASES = {
+    zh: "zh_CN",
+    "zh-cn": "zh_CN",
+    "zh-sg": "zh_CN",
+    "zh-tw": "zh_CN",
+    "zh-hk": "zh_CN",
+    ja: "ja",
+    es: "es",
+    ko: "ko",
+    fr: "fr",
   };
 
   function resolveLocale(language) {
@@ -9,12 +22,22 @@
       return language;
     }
     const uiLanguage = (chrome.i18n.getUILanguage() || "en").toLowerCase();
-    if (uiLanguage.startsWith("zh")) return "zh_CN";
-    if (uiLanguage.startsWith("ja")) return "ja";
-    if (uiLanguage.startsWith("es")) return "es";
-    if (uiLanguage.startsWith("ko")) return "ko";
-    if (uiLanguage.startsWith("fr")) return "fr";
-    return "en";
+    const exact = LOCALE_ALIASES[uiLanguage];
+    if (exact) return exact;
+    const prefix = uiLanguage.split("-")[0];
+    return LOCALE_ALIASES[prefix] || "en";
+  }
+
+  async function fetchMessages(locale) {
+    try {
+      const response = await fetch(
+        chrome.runtime.getURL(`_locales/${locale}/messages.json`),
+      );
+      if (!response.ok) return {};
+      return await response.json();
+    } catch {
+      return {};
+    }
   }
 
   async function load(language) {
@@ -22,70 +45,82 @@
     if (state.locale === locale && Object.keys(state.messages).length) {
       return locale;
     }
-
-    const response = await fetch(
-      chrome.runtime.getURL(`_locales/${locale}/messages.json`),
-    );
-    state.messages = await response.json();
+    if (!Object.keys(state.fallback).length) {
+      state.fallback = await fetchMessages("en");
+    }
+    state.messages =
+      locale === "en" ? state.fallback : await fetchMessages(locale);
     state.locale = locale;
     return locale;
   }
 
-  function getMessage(key, substitutions) {
-    const entry = state.messages[key];
-    if (!entry || !entry.message) {
-      return key;
+  function format(message, entry, values) {
+    if (entry.placeholders) {
+      let output = message;
+      for (const [name, config] of Object.entries(entry.placeholders)) {
+        const match = /\$(\d+)/.exec(config.content || "");
+        const value = match ? values[Number(match[1]) - 1] ?? "" : "";
+        output = output.split(`$${name}$`).join(String(value));
+      }
+      return output;
     }
+    // Single pass so replacement values containing "$2" are not substituted again.
+    return message.replace(/\$(\d+)/g, (whole, index) => {
+      const value = values[Number(index) - 1];
+      return value === undefined ? whole : String(value);
+    });
+  }
 
-    let message = entry.message;
+  function getMessage(key, substitutions) {
+    const entry = state.messages[key] || state.fallback[key];
+    if (!entry || !entry.message) return key;
+
     const values = Array.isArray(substitutions)
       ? substitutions
       : substitutions !== undefined
         ? [substitutions]
         : [];
-
-    values.forEach((value, index) => {
-      message = message.replace(
-        new RegExp(`\\$${index + 1}\\$`, "g"),
-        String(value),
-      );
-    });
-
-    if (entry.placeholders) {
-      Object.entries(entry.placeholders).forEach(([name, config]) => {
-        const match = /\$(\d+)/.exec(config.content || "");
-        if (!match) return;
-        const value = values[Number(match[1]) - 1] ?? "";
-        message = message.replace(
-          new RegExp(`\\$${name}\\$`, "gi"),
-          String(value),
-        );
-      });
-    }
-
-    return message;
+    return format(entry.message, entry, values);
   }
 
   function localizeDocument(root = document) {
-    root.documentElement.lang = state.locale || "en";
+    root.documentElement.lang = (state.locale || "en").replace("_", "-");
 
     root.querySelectorAll("[data-i18n]").forEach((node) => {
       node.textContent = getMessage(node.dataset.i18n);
     });
 
     root.querySelectorAll("[data-i18n-placeholder]").forEach((node) => {
-      node.setAttribute(
-        "placeholder",
-        getMessage(node.dataset.i18nPlaceholder),
-      );
+      node.setAttribute("placeholder", getMessage(node.dataset.i18nPlaceholder));
+    });
+
+    root.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+      node.setAttribute("aria-label", getMessage(node.dataset.i18nAriaLabel));
+    });
+
+    root.querySelectorAll("[data-i18n-title]").forEach((node) => {
+      const text = getMessage(node.dataset.i18nTitle);
+      node.setAttribute("title", text);
     });
 
     root.querySelectorAll("[data-i18n-tooltip]").forEach((node) => {
-      const tooltip = getMessage(node.dataset.i18nTooltip);
-      node.setAttribute("data-tooltip", tooltip);
-      node.setAttribute("title", tooltip);
-      node.setAttribute("aria-label", tooltip);
+      const text = getMessage(node.dataset.i18nTooltip);
+      node.setAttribute("title", text);
+      node.setAttribute("data-tooltip", text);
     });
+  }
+
+  /** BCP 47 tag for Intl formatters based on the active locale. */
+  function getIntlLocale() {
+    const map = {
+      en: "en-US",
+      zh_CN: "zh-CN",
+      ja: "ja-JP",
+      es: "es-ES",
+      ko: "ko-KR",
+      fr: "fr-FR",
+    };
+    return map[state.locale] || undefined;
   }
 
   window.TabManagerI18n = {
@@ -93,6 +128,7 @@
     t: getMessage,
     localizeDocument,
     resolveLocale,
+    getIntlLocale,
     getLocale() {
       return state.locale;
     },

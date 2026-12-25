@@ -1,162 +1,420 @@
 {
   "appName": {
-    "message": "标签管理器"
+    "message": "标签页管理器"
   },
   "appDescription": {
-    "message": "冻结闲置标签、关闭重复标签、按域名分组，并保存快照。"
+    "message": "在侧边栏中搜索、整理、分组、休眠和归档标签页。"
   },
   "panelTitle": {
-    "message": "标签管理器面板"
-  },
-  "settingsTitle": {
-    "message": "标签管理器设置"
-  },
-  "heroBadgePanel": {
-    "message": "侧边栏"
-  },
-  "heroBadgeSettings": {
-    "message": "设置"
-  },
-  "heroCurrentState": {
-    "message": "当前状态"
-  },
-  "heroTagline": {
-    "message": "为标签很多的浏览会话提供更专注、更清晰的控制。"
-  },
-  "heroSettingsDescription": {
-    "message": "统一配置专注、分组、归档和内存节省规则。"
+    "message": "标签页管理器"
   },
   "openSettings": {
-    "message": "打开设置"
+    "message": "设置"
   },
-  "tooltipOpenSettings": {
-    "message": "打开完整设置页面。"
+  "viewTabs": {
+    "message": "标签页"
   },
-  "controlCenter": {
-    "message": "控制中心"
+  "viewAutomate": {
+    "message": "自动化"
   },
-  "SearchTitle": {
-    "message": "搜索和分组"
+  "viewSaved": {
+    "message": "已保存"
   },
-  "SearchSubtitle": {
-    "message": "搜索标签并且分组标签。"
+  "searchPlaceholder": {
+    "message": "按标题或网站搜索标签页"
   },
-  "recentActionsDefault": {
-    "message": "最近操作会显示在这里。"
+  "searchClear": {
+    "message": "清除搜索"
   },
-  "quickActionsTitle": {
-    "message": "快捷操作"
+  "scopeWindow": {
+    "message": "当前窗口"
   },
-  "quickActionsSubtitle": {
-    "message": "快速整理、清理并回收空间。"
+  "scopeAll": {
+    "message": "所有窗口"
   },
-  "autoGroupLabel": {
-    "message": "按域名自动分组"
+  "hintNavigate": {
+    "message": "移动"
   },
-  "tooltipAutoGroupToggle": {
-    "message": "开启或关闭新标签页的自动分组。"
+  "hintOpen": {
+    "message": "打开"
   },
-  "suspendIdleTabs": {
-    "message": "冻结闲置标签"
+  "hintSelect": {
+    "message": "选择"
   },
-  "tooltipSuspendIdleTabs": {
-    "message": "冻结超过阈值的闲置标签页。"
+  "hintClear": {
+    "message": "清除"
   },
-  "group": {
+  "selectAllVisible": {
+    "message": "全选"
+  },
+  "bulkClear": {
+    "message": "清除"
+  },
+  "bulkGroup": {
     "message": "分组"
   },
-  "groupColor": {
-    "message": "分组颜色"
+  "bulkArchive": {
+    "message": "归档"
   },
-  "groupByDomain": {
-    "message": "按域名分组"
+  "bulkClose": {
+    "message": "关闭"
   },
-  "tooltipGroupByDomain": {
-    "message": "按域名为当前窗口中的标签页分组。"
+  "groupNamePlaceholder": {
+    "message": "分组名称"
   },
-  "ungroupTabs": {
-    "message": "解除分组"
+  "colorBlue": {
+    "message": "蓝色"
   },
-  "tooltipUngroupTabs": {
-    "message": "解除所有已分组标签页。"
+  "colorCyan": {
+    "message": "青色"
   },
-  "closeDuplicates": {
-    "message": "关闭重复标签"
+  "colorGreen": {
+    "message": "绿色"
   },
-  "tooltipCloseDuplicates": {
-    "message": "关闭 URL 相同的重复标签页。"
+  "colorYellow": {
+    "message": "黄色"
   },
-  "archiveIdleTabs": {
-    "message": "归档其它标签"
+  "colorOrange": {
+    "message": "橙色"
   },
-  "tooltipArchiveIdleTabs": {
-    "message": "将当前窗口中除活动标签外的其它标签直接归档并从窗口移除。"
+  "colorRed": {
+    "message": "红色"
   },
-  "quickActionsHint": {
-    "message": "白名单域名在专注和冻结时会保持活跃。"
+  "colorPink": {
+    "message": "粉色"
   },
-  "snapshotsTitle": {
+  "colorPurple": {
+    "message": "紫色"
+  },
+  "colorGrey": {
+    "message": "灰色"
+  },
+  "groupCancel": {
+    "message": "取消"
+  },
+  "groupCreate": {
+    "message": "创建分组"
+  },
+  "automationTitle": {
+    "message": "自动化"
+  },
+  "autoSuspendTitle": {
+    "message": "自动休眠闲置标签页"
+  },
+  "autoSuspendDesc": {
+    "message": "让长时间未使用的标签页进入休眠以释放内存，切回时自动重新加载。"
+  },
+  "idleForLabel": {
+    "message": "休眠等待"
+  },
+  "minutesUnit": {
+    "message": "分钟"
+  },
+  "autoGroupTitle": {
+    "message": "按网站自动分组"
+  },
+  "autoGroupDesc": {
+    "message": "新标签页会自动加入所属网站的分组。"
+  },
+  "autoArchiveTitle": {
+    "message": "自动归档闲置标签页"
+  },
+  "autoArchiveDesc": {
+    "message": "关闭长时间未使用的标签页并保存到「已保存」，需要时随时恢复。"
+  },
+  "archiveAfterLabel": {
+    "message": "归档等待"
+  },
+  "cleanupTitle": {
+    "message": "清理当前窗口"
+  },
+  "actionSuspendNow": {
+    "message": "休眠闲置"
+  },
+  "actionArchiveNow": {
+    "message": "归档闲置"
+  },
+  "actionGroupNow": {
+    "message": "按网站分组"
+  },
+  "actionDedupeNow": {
+    "message": "关闭重复"
+  },
+  "cleanupHint": {
+    "message": "一键操作仅作用于当前窗口，并遵守白名单和固定标签页设置。"
+  },
+  "actionUngroupAll": {
+    "message": "取消所有分组"
+  },
+  "settingsLink": {
+    "message": "全部设置、白名单与语言"
+  },
+  "savedSnapshots": {
     "message": "快照"
   },
-  "snapshotsSubtitle": {
-    "message": "切换上下文前保存当前工作区。"
-  },
-  "saveCurrentTabs": {
-    "message": "保存当前标签"
-  },
-  "tooltipSaveCurrentTabs": {
-    "message": "将当前所有标签页保存成可恢复快照。"
-  },
-  "archiveTitle": {
+  "savedArchive": {
     "message": "归档"
   },
-  "archiveSubtitle": {
-    "message": "临时移除标签页，稍后再恢复。"
+  "snapshotsHint": {
+    "message": "把当前窗口的所有标签页保存为快照，需要时随时恢复。"
   },
-  "footerTip": {
-    "message": "提示：在设置 -> 白名单中添加需要保持活跃的域名。"
+  "saveWindowTabs": {
+    "message": "保存当前窗口"
   },
-  "settingsChipSuspend": {
-    "message": "冻结"
+  "archivePanelHint": {
+    "message": "自动归档或手动归档的标签页会保留在这里，直到你恢复它们。"
   },
-  "settingsChipArchive": {
-    "message": "归档"
+  "summaryStats": {
+    "message": "$1 个标签页 · $2 个分组 · $3 个休眠"
   },
-  "settingsChipGrouping": {
+  "visibleCount": {
+    "message": "显示 $1 / $2 个标签页"
+  },
+  "badgeGroupFallback": {
     "message": "分组"
   },
-  "summaryLabel": {
-    "message": "配置"
+  "selectTabAria": {
+    "message": "选择「$1」"
   },
-  "summaryTitle": {
-    "message": "设置你的默认浏览器工作流"
+  "tabUntitled": {
+    "message": "无标题"
   },
-  "summaryText": {
-    "message": "先用预设快速开始，再细调专注、清理和归档规则。"
+  "badgeActive": {
+    "message": "当前"
   },
-  "saveHintInitial": {
-    "message": "大多数设置会自动保存。"
+  "badgePinned": {
+    "message": "已固定"
   },
-  "saveHintWhitelistDirty": {
-    "message": "白名单修改尚未保存。"
+  "badgeSleeping": {
+    "message": "已休眠"
   },
-  "saveHintAutosaved": {
-    "message": "已自动更新。"
+  "windowBadge": {
+    "message": "窗口 $1"
   },
-  "saveHintWhitelistSaved": {
-    "message": "白名单已保存。"
+  "windowBadgeTitle": {
+    "message": "位于窗口 $1"
   },
-  "languageTitle": {
-    "message": "语言"
+  "closeTabAria": {
+    "message": "关闭「$1」"
   },
-  "languageHint": {
-    "message": "选择侧边栏和设置页的显示语言。"
+  "emptyNoResults": {
+    "message": "没有匹配的标签页。"
+  },
+  "emptyNoTabs": {
+    "message": "当前窗口没有打开的标签页。"
+  },
+  "selectionCount": {
+    "message": "已选择 $1 个"
+  },
+  "bulkGroupMixed": {
+    "message": "要分组的标签页必须位于同一窗口。"
+  },
+  "newGroupDefault": {
+    "message": "新分组"
+  },
+  "toastGroupedCreated": {
+    "message": "已将 $2 个标签页分组为「$1」"
+  },
+  "tabFocusError": {
+    "message": "无法切换到该标签页。"
+  },
+  "scanNext": {
+    "message": "下次扫描：$1 后"
+  },
+  "scanLast": {
+    "message": "上次扫描 $1 · 休眠 $2 个 · 归档 $3 个"
+  },
+  "scanNever": {
+    "message": "等待首次扫描。"
+  },
+  "toastUngrouped": {
+    "message": "已取消 $1 个标签页的分组"
+  },
+  "toastUngroupedNone": {
+    "message": "没有已分组的标签页"
+  },
+  "tabsCountShort": {
+    "message": "$1 个标签页"
+  },
+  "moreTabs": {
+    "message": "还有 $1 个"
+  },
+  "restore": {
+    "message": "恢复"
+  },
+  "delete": {
+    "message": "删除"
+  },
+  "emptySnapshotsTitle": {
+    "message": "还没有快照"
+  },
+  "emptySnapshotsDesc": {
+    "message": "保存当前窗口，即可把标签页保存为可随时恢复的快照。"
+  },
+  "snapshotTitle": {
+    "message": "快照 · $1"
+  },
+  "emptyArchiveTitle": {
+    "message": "归档为空"
+  },
+  "emptyArchiveDesc": {
+    "message": "手动归档或自动归档的标签页会显示在这里。"
+  },
+  "archiveTitle": {
+    "message": "归档 · $1"
+  },
+  "confirmDelete": {
+    "message": "确认删除"
+  },
+  "toastSnapshotRestored": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastArchiveRestored": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastSnapshotDeleted": {
+    "message": "已删除快照"
+  },
+  "toastArchiveDeleted": {
+    "message": "已删除归档"
+  },
+  "toastArchivedTabs": {
+    "message": "已归档 $1 个标签页"
+  },
+  "toastClosedTabs": {
+    "message": "已关闭 $1 个标签页"
+  },
+  "toastAutoSuspendOn": {
+    "message": "已开启自动休眠"
+  },
+  "toastAutoSuspendOff": {
+    "message": "已关闭自动休眠"
+  },
+  "toastAutoGroupOn": {
+    "message": "已开启自动分组"
+  },
+  "toastAutoGroupOff": {
+    "message": "已关闭自动分组"
+  },
+  "toastAutoArchiveOn": {
+    "message": "已开启自动归档"
+  },
+  "toastAutoArchiveOff": {
+    "message": "已关闭自动归档"
+  },
+  "toastIdleMinutes": {
+    "message": "闲置 $1 分钟后休眠"
+  },
+  "toastArchiveMinutes": {
+    "message": "闲置 $1 分钟后归档"
+  },
+  "toastSuspended": {
+    "message": "已休眠 $1 个标签页"
+  },
+  "toastNoIdle": {
+    "message": "没有闲置超过 $1 分钟的标签页"
+  },
+  "toastGroupDone": {
+    "message": "已按网站分组"
+  },
+  "toastGroupNone": {
+    "message": "所有标签页都已分组"
+  },
+  "toastDedupe": {
+    "message": "已关闭 $1 个重复标签页"
+  },
+  "toastDedupeNone": {
+    "message": "没有发现重复标签页"
+  },
+  "confirmUngroup": {
+    "message": "再点一次取消所有分组"
+  },
+  "toastSnapshotSaved": {
+    "message": "已将 $1 个标签页保存为快照"
+  },
+  "errorNoTabs": {
+    "message": "未选择标签页"
+  },
+  "errorNoArchivable": {
+    "message": "所选标签页无法归档"
+  },
+  "errorNoTabsToSave": {
+    "message": "当前窗口没有可保存的标签页"
+  },
+  "errorMixedWindows": {
+    "message": "标签页必须位于同一窗口"
+  },
+  "errorNotFound": {
+    "message": "该项目已不存在"
+  },
+  "errorNoGroupable": {
+    "message": "固定标签页无法分组"
+  },
+  "errorGeneric": {
+    "message": "出错了，请重试。"
+  },
+  "settingsTitle": {
+    "message": "标签页管理器设置"
+  },
+  "settingsSubtitle": {
+    "message": "规则作用于所有普通浏览器窗口，修改会自动保存。"
+  },
+  "idleSuspensionTitle": {
+    "message": "闲置休眠"
+  },
+  "idleSuspensionHint": {
+    "message": "长时间未使用的标签页会自动休眠，保留位置并在切回时重新加载。"
+  },
+  "autoSuspendText": {
+    "message": "后台每分钟运行一次，检查所有窗口。"
+  },
+  "suspendTabsIdleFor": {
+    "message": "休眠闲置超过"
+  },
+  "minutes": {
+    "message": "分钟"
+  },
+  "presetsLabel": {
+    "message": "快速预设"
+  },
+  "presetLight": {
+    "message": "轻度 · 60 分钟"
+  },
+  "presetBalanced": {
+    "message": "均衡 · 20 分钟"
+  },
+  "presetAggressive": {
+    "message": "激进 · 10 分钟"
+  },
+  "groupingTitle": {
+    "message": "标签页分组"
+  },
+  "groupingHint": {
+    "message": "同一网站的标签页可以自动归类；你自己创建或重命名的分组不会被改动。"
+  },
+  "autoArchiveToggleTitle": {
+    "message": "自动归档闲置标签页"
+  },
+  "autoArchiveText": {
+    "message": "归档的标签页保存在侧边栏的「已保存」中。"
+  },
+  "rulesTitle": {
+    "message": "清理规则"
+  },
+  "rulesHint": {
+    "message": "以下规则适用于休眠、归档和一键清理操作。"
+  },
+  "includePinnedTitle": {
+    "message": "包含固定标签页"
+  },
+  "includePinnedText": {
+    "message": "允许固定标签页参与休眠或归档，默认关闭。"
   },
   "languageLabel": {
-    "message": "界面语言"
+    "message": "语言"
   },
   "languageSystem": {
-    "message": "跟随系统"
+    "message": "跟随浏览器"
   },
   "languageEnglish": {
     "message": "English"
@@ -176,468 +434,73 @@
   "languageFrench": {
     "message": "Français"
   },
-  "idleSuspensionTitle": {
-    "message": "闲置冻结"
+  "appearanceTitle": {
+    "message": "外观与语言"
   },
-  "idleSuspensionHint": {
-    "message": "选择冻结闲置标签页的激进程度。"
+  "appearanceHint": {
+    "message": "选择 Tab Manager 的显示外观和界面语言。"
   },
-  "presetLight": {
-    "message": "轻度（60 分钟）"
+  "themeLabel": {
+    "message": "主题"
   },
-  "presetBalanced": {
-    "message": "平衡（20 分钟）"
+  "themeSystem": {
+    "message": "跟随系统"
   },
-  "presetAggressive": {
-    "message": "激进（10 分钟）"
+  "themeLight": {
+    "message": "浅色"
   },
-  "suspendTabsIdleFor": {
-    "message": "标签闲置多久后冻结"
+  "themeDark": {
+    "message": "深色"
   },
-  "minutes": {
-    "message": "分钟"
+  "themeToggleDark": {
+    "message": "切换到深色模式"
   },
-  "autoGroupTitle": {
-    "message": "按域名自动分组"
-  },
-  "autoGroupText": {
-    "message": "新标签页会加入当前窗口中同域名的已有分组。"
-  },
-  "includePinnedTitle": {
-    "message": "包含固定标签"
-  },
-  "includePinnedText": {
-    "message": "允许固定标签页参与清理规则。"
-  },
-  "autoArchiveTitle": {
-    "message": "自动归档"
-  },
-  "autoArchiveHint": {
-    "message": "按计划自动归档标签，而不是只做冻结。"
-  },
-  "enableAutoArchiveTitle": {
-    "message": "开启自动归档"
-  },
-  "enableAutoArchiveText": {
-    "message": "归档后的标签页可稍后在侧边栏恢复。"
-  },
-  "archiveTabsIdleFor": {
-    "message": "标签闲置多久后归档"
+  "themeToggleLight": {
+    "message": "切换到浅色模式"
   },
   "whitelistTitle": {
-    "message": "白名单域名"
+    "message": "不处理的网站"
   },
   "whitelistHint": {
-    "message": "每次添加一个域名。专注、冻结和归档时这些域名会保持活跃。"
+    "message": "输入域名（如 example.com），其子域名同样生效。白名单中的网站永远不会被休眠或归档。"
   },
   "whitelistAddPlaceholder": {
     "message": "example.com"
   },
   "addDomain": {
-    "message": "添加域名"
+    "message": "添加"
   },
   "emptyWhitelist": {
-    "message": "还没有白名单域名。"
+    "message": "还没有白名单网站。"
   },
-  "whitelistPlaceholder": {
-    "message": "example.com\nnews.ycombinator.com"
+  "invalidDomain": {
+    "message": "请输入有效域名，例如 example.com"
   },
-  "saveBarTitle": {
-    "message": "应用所有修改"
+  "duplicateDomain": {
+    "message": "该网站已在列表中。"
   },
-  "saveBarText": {
-    "message": "保存本页所有设置，包括专注、分组、归档和白名单规则。"
+  "remove": {
+    "message": "移除"
   },
-  "whitelistSaveTitle": {
-    "message": "保存白名单修改"
+  "removeDomain": {
+    "message": "移除 $1"
   },
-  "whitelistSaveText": {
-    "message": "白名单域名单独保存，方便你批量编辑后再提交。"
+  "aboutTitle": {
+    "message": "关于"
   },
-  "saveWhitelist": {
-    "message": "保存白名单"
+  "aboutText": {
+    "message": "标签页管理器让你的浏览器保持整洁：在侧边栏搜索和管理标签页、按网站自动分组，并让闲置标签页休眠或移入归档。"
   },
-  "saveSettings": {
-    "message": "保存设置"
+  "aboutShortcuts": {
+    "message": "侧边栏快捷键：Ctrl/Cmd+点击 选择标签页，↑/↓ 移动，空格 选择，回车 打开，Esc 清除。"
   },
-  "statusReady": {
-    "message": "就绪"
-  },
-  "stateOn": {
-    "message": "开"
-  },
-  "stateOff": {
-    "message": "关"
-  },
-  "statsFormat": {
-    "message": "$TABS$ 个标签 | $GROUPS$ 个分组",
-    "placeholders": {
-      "tabs": {
-        "content": "$1"
-      },
-      "groups": {
-        "content": "$2"
-      }
-    }
-  },
-  "settingsMetaFormat": {
-    "message": "闲置 $IDLE$ 分钟 | $GROUP$ | $ARCHIVE$ | 白名单 $COUNT$",
-    "placeholders": {
-      "idle": {
-        "content": "$1"
-      },
-      "group": {
-        "content": "$2"
-      },
-      "archive": {
-        "content": "$3"
-      },
-      "count": {
-        "content": "$4"
-      }
-    }
-  },
-  "metaAutoGroupOn": {
-    "message": "自动分组开"
-  },
-  "metaAutoGroupOff": {
-    "message": "自动分组关"
-  },
-  "metaAutoArchiveOn": {
-    "message": "自动归档开"
-  },
-  "metaAutoArchiveOff": {
-    "message": "自动归档关"
-  },
-  "emptySnapshots": {
-    "message": "还没有快照。"
-  },
-  "emptyArchives": {
-    "message": "还没有归档。"
-  },
-  "snapshotSavedAt": {
-    "message": "保存于 $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
-  },
-  "archiveSavedAt": {
-    "message": "归档于 $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
-  },
-  "tabsCount": {
-    "message": "$COUNT$ 个标签",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "restore": {
-    "message": "恢复"
-  },
-  "delete": {
-    "message": "删除"
-  },
-  "saving": {
-    "message": "保存中..."
-  },
-  "saved": {
+  "toastSaved": {
     "message": "已保存"
   },
-  "statusSnapshotRestored": {
-    "message": "快照已恢复"
+  "toastDomainAdded": {
+    "message": "已添加 $1"
   },
-  "summarySnapshotRestored": {
-    "message": "已从快照恢复 $COUNT$ 个标签页。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotRestoredFallback": {
-    "message": "快照已恢复。"
-  },
-  "summarySnapshotDeleted": {
-    "message": "快照已删除。"
-  },
-  "statusSnapshotDeleted": {
-    "message": "快照已删除"
-  },
-  "statusArchiveRestored": {
-    "message": "归档已恢复"
-  },
-  "summaryArchiveRestored": {
-    "message": "已恢复 $COUNT$ 个归档标签页。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryArchiveRestoredFallback": {
-    "message": "归档已恢复。"
-  },
-  "summaryArchiveDeleted": {
-    "message": "归档已删除。"
-  },
-  "statusArchiveDeleted": {
-    "message": "归档已删除"
-  },
-  "statusSuspending": {
-    "message": "正在冻结闲置标签..."
-  },
-  "statusSuspendedTabs": {
-    "message": "已冻结 $COUNT$ 个标签",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoIdleTabs": {
-    "message": "没有闲置标签"
-  },
-  "summarySuspendedTabs": {
-    "message": "已根据当前阈值冻结 $COUNT$ 个闲置标签页。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoSuspendedTabs": {
-    "message": "没有标签页满足冻结条件。"
-  },
-  "statusGrouping": {
-    "message": "正在分组..."
-  },
-  "statusTabsGrouped": {
-    "message": "标签已分组"
-  },
-  "statusNoGroupingChanges": {
-    "message": "没有分组变化"
-  },
-  "summaryGroupingChanged": {
-    "message": "已整理 $ATTACHED$ 个标签页，创建 $CREATED$ 个分组，合并 $MERGED$ 个重复分组。",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryGroupingClean": {
-    "message": "当前分组已经很整洁了。"
-  },
-  "statusUngrouping": {
-    "message": "正在解除分组..."
-  },
-  "statusUngroupedTabs": {
-    "message": "已解除 $COUNT$ 个标签页分组",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoGroupedTabs": {
-    "message": "没有已分组标签页"
-  },
-  "summaryUngroupedTabs": {
-    "message": "已把 $COUNT$ 个标签页从分组中移除。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoUngroupedTabs": {
-    "message": "当前没有需要解除的分组。"
-  },
-  "statusClosingDuplicates": {
-    "message": "正在关闭重复标签..."
-  },
-  "statusClosedDuplicates": {
-    "message": "已关闭 $COUNT$ 个重复标签",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoDuplicates": {
-    "message": "没有重复标签"
-  },
-  "summaryClosedDuplicates": {
-    "message": "已关闭 $COUNT$ 个重复标签页，并保留每个 URL 的一个副本。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoDuplicates": {
-    "message": "没有发现重复标签页。"
-  },
-  "statusArchiving": {
-    "message": "正在归档标签..."
-  },
-  "statusArchivedTabs": {
-    "message": "已归档 $COUNT$ 个标签",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoArchivedTabs": {
-    "message": "没有标签页被归档"
-  },
-  "summaryArchivedTabs": {
-    "message": "已归档 $ARCHIVED$ 个标签页，并关闭 $CLOSED$ 个窗口中的标签页。",
-    "placeholders": {
-      "archived": {
-        "content": "$1"
-      },
-      "closed": {
-        "content": "$2"
-      }
-    }
-  },
-  "summaryNoArchivedTabs": {
-    "message": "没有标签页满足归档规则。"
-  },
-  "autoArchiveRunStats": {
-    "message": "上次自动归档：扫描 $SCANNED$，归档 $ARCHIVED$，跳过 $SKIPPED$",
-    "placeholders": {
-      "scanned": {
-        "content": "$1"
-      },
-      "archived": {
-        "content": "$2"
-      },
-      "skipped": {
-        "content": "$3"
-      }
-    }
-  },
-  "autoArchiveCountdown": {
-    "message": "下次还有 $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSavedTabs": {
-    "message": "已保存 $COUNT$ 个标签",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSnapshotSaved": {
-    "message": "快照已保存"
-  },
-  "summarySnapshotSaved": {
-    "message": "已保存一个包含 $COUNT$ 个标签页的快照。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotSavedFallback": {
-    "message": "快照已保存。"
-  },
-  "summaryAutoGroupEnabled": {
-    "message": "已开启自动分组。整理了 $ATTACHED$ 个标签页，创建 $CREATED$ 个分组，合并 $MERGED$ 个重复分组。",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryAutoGroupDisabled": {
-    "message": "已关闭自动分组，现有分组保持不变。"
-  },
-  "statusAutoGroupOn": {
-    "message": "自动分组已开"
-  },
-  "statusAutoGroupOff": {
-    "message": "自动分组已关"
-  },
-  "autoArchiveEveryLabel": {
-    "message": "自动归档执行间隔"
-  },
-  "nextBackgroundScanIn": {
-    "message": "下次扫描还有 $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "modesTitle": {
-    "message": "模式"
-  },
-  "modesSubtitle": {
-    "message": "持续生效的功能放在这里，开启后由面板在后台处理。"
-  },
-  "actionsTitle": {
-    "message": "操作"
-  },
-  "actionsSubtitle": {
-    "message": "需要时手动执行一次整理或清理。"
-  },
-  "tooltipAutoArchiveToggle": {
-    "message": "开启或关闭后台自动归档。"
-  },
-  "summaryAutoArchiveEnabled": {
-    "message": "已开启自动归档，面板会按计划归档符合条件的标签。"
-  },
-  "summaryAutoArchiveDisabled": {
-    "message": "已关闭自动归档，后台自动归档将停止。"
-  },
-  "autoSuspendTitle": {
-    "message": "自动闲置冻结"
-  },
-  "autoSuspendText": {
-    "message": "在后台扫描时自动执行闲置冻结。"
-  },
-  "tooltipAutoSuspendToggle": {
-    "message": "开启或关闭后台自动闲置冻结。"
-  },
-  "statusAutoSuspendOn": {
-    "message": "自动闲置冻结已开"
-  },
-  "statusAutoSuspendOff": {
-    "message": "自动闲置冻结已关"
-  },
-  "summaryAutoSuspendEnabled": {
-    "message": "已开启自动闲置冻结，后台扫描时会自动冻结闲置标签。"
-  },
-  "summaryAutoSuspendDisabled": {
-    "message": "已关闭自动闲置冻结，闲置标签只会在你手动执行时冻结。"
+  "toastDomainRemoved": {
+    "message": "已移除 $1"
   }
 }

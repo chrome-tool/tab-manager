@@ -3,341 +3,241 @@
     "message": "탭 매니저"
   },
   "appDescription": {
-    "message": "유휴 탭을 중지하고, 중복 탭을 닫고, 도메인별로 그룹화하고, 스냅샷을 저장합니다."
+    "message": "사이드 패널에서 탭을 검색·정리·그룹화하고 유휴 탭을 절전·보관합니다."
   },
   "panelTitle": {
-    "message": "탭 매니저 패널"
-  },
-  "settingsTitle": {
-    "message": "탭 매니저 설정"
-  },
-  "heroBadgePanel": {
-    "message": "사이드 패널"
-  },
-  "heroBadgeSettings": {
-    "message": "설정"
-  },
-  "heroCurrentState": {
-    "message": "현재 상태"
-  },
-  "heroTagline": {
-    "message": "탭이 많은 브라우징에서도 집중하기 쉬운 탭 컨트롤."
-  },
-  "heroSettingsDescription": {
-    "message": "집중, 그룹화, 아카이브, 메모리 절약 규칙을 한곳에서 설정합니다."
+    "message": "탭 매니저"
   },
   "openSettings": {
-    "message": "설정 열기"
+    "message": "설정"
   },
-  "tooltipOpenSettings": {
-    "message": "전체 설정 페이지를 엽니다."
+  "viewTabs": {
+    "message": "탭"
   },
-  "controlCenter": {
-    "message": "제어 센터"
+  "viewAutomate": {
+    "message": "자동화"
   },
-  "SearchTitle": {
-    "message": "검색"
+  "viewSaved": {
+    "message": "저장됨"
   },
-  "SearchSubtitle": {
-    "message": "모든 탭을 검색하고, 탭을 열고, 닫고, 그룹화하고, 아카이브합니다."
+  "searchPlaceholder": {
+    "message": "제목 또는 사이트로 탭 검색"
   },
-  "recentActionsDefault": {
-    "message": "최근 작업이 여기에 표시됩니다."
+  "searchClear": {
+    "message": "검색 지우기"
   },
-  "quickActionsTitle": {
-    "message": "빠른 작업"
+  "scopeWindow": {
+    "message": "이 창"
   },
-  "quickActionsSubtitle": {
-    "message": "빠르게 정리하고, 청소하고, 공간을 회수하세요."
+  "scopeAll": {
+    "message": "모든 창"
   },
-  "autoGroupLabel": {
-    "message": "도메인별 자동 그룹화"
+  "hintNavigate": {
+    "message": "이동"
   },
-  "tooltipAutoGroupToggle": {
-    "message": "새 탭 자동 그룹화를 전환합니다."
+  "hintOpen": {
+    "message": "열기"
   },
-  "suspendIdleTabs": {
-    "message": "유휴 탭 중지"
+  "hintSelect": {
+    "message": "선택"
   },
-  "tooltipSuspendIdleTabs": {
-    "message": "설정한 시간보다 오래 유휴 상태인 탭을 중지합니다."
+  "hintClear": {
+    "message": "지우기"
   },
-  "group": {
+  "selectAllVisible": {
+    "message": "모두 선택"
+  },
+  "bulkClear": {
+    "message": "지우기"
+  },
+  "bulkGroup": {
     "message": "그룹화"
   },
-  "groupColor": {
-    "message": "그룹 색상"
+  "bulkArchive": {
+    "message": "보관"
   },
-  "groupByDomain": {
-    "message": "도메인별 그룹화"
+  "bulkClose": {
+    "message": "닫기"
   },
-  "tooltipGroupByDomain": {
-    "message": "현재 창의 탭을 도메인별로 그룹화합니다."
+  "groupNamePlaceholder": {
+    "message": "그룹 이름"
   },
-  "ungroupTabs": {
-    "message": "그룹 해제"
+  "colorBlue": {
+    "message": "파랑"
   },
-  "tooltipUngroupTabs": {
-    "message": "모든 탭 그룹을 해제합니다."
+  "colorCyan": {
+    "message": "청록"
   },
-  "closeDuplicates": {
-    "message": "중복 탭 닫기"
+  "colorGreen": {
+    "message": "초록"
   },
-  "tooltipCloseDuplicates": {
-    "message": "같은 URL을 가진 중복 탭을 닫습니다."
+  "colorYellow": {
+    "message": "노랑"
   },
-  "archiveIdleTabs": {
-    "message": "다른 탭 아카이브"
+  "colorOrange": {
+    "message": "주황"
   },
-  "tooltipArchiveIdleTabs": {
-    "message": "현재 창에서 활성 탭을 제외한 다른 탭을 바로 아카이브하고 창에서 제거합니다."
+  "colorRed": {
+    "message": "빨강"
   },
-  "quickActionsHint": {
-    "message": "화이트리스트 도메인은 집중 및 중지 중에도 활성 상태를 유지합니다."
+  "colorPink": {
+    "message": "분홍"
   },
-  "snapshotsTitle": {
-    "message": "스냅샷"
+  "colorPurple": {
+    "message": "보라"
   },
-  "snapshotsSubtitle": {
-    "message": "작업 전환 전에 현재 작업 공간을 저장하세요."
+  "colorGrey": {
+    "message": "회색"
   },
-  "saveCurrentTabs": {
-    "message": "현재 탭 저장"
+  "groupCancel": {
+    "message": "취소"
   },
-  "tooltipSaveCurrentTabs": {
-    "message": "현재 탭을 복원 가능한 스냅샷으로 저장합니다."
+  "groupCreate": {
+    "message": "그룹 만들기"
   },
-  "archiveTitle": {
-    "message": "아카이브"
+  "automationTitle": {
+    "message": "자동화"
   },
-  "archiveSubtitle": {
-    "message": "유휴 탭을 잠시 치워 두었다가 나중에 복원할 수 있습니다."
+  "autoSuspendTitle": {
+    "message": "유휴 탭 절전"
   },
-  "footerTip": {
-    "message": "팁: 활성 상태로 유지할 도메인은 설정 -> 화이트리스트에 추가하세요."
+  "autoSuspendDesc": {
+    "message": "오래 사용하지 않은 탭을 절전 상태로 만들어 메모리를 절약합니다. 다시 열면 새로고침됩니다."
   },
-  "settingsChipSuspend": {
-    "message": "중지"
+  "idleForLabel": {
+    "message": "절전 기준"
   },
-  "settingsChipArchive": {
-    "message": "아카이브"
-  },
-  "settingsChipGrouping": {
-    "message": "그룹화"
-  },
-  "summaryLabel": {
-    "message": "구성"
-  },
-  "summaryTitle": {
-    "message": "기본 브라우저 작업 흐름 설정"
-  },
-  "summaryText": {
-    "message": "먼저 프리셋으로 빠르게 시작하고, 이후 집중·정리·아카이브 규칙을 세부 조정하세요."
-  },
-  "saveHintInitial": {
-    "message": "대부분의 설정은 자동으로 저장됩니다."
-  },
-  "saveHintWhitelistDirty": {
-    "message": "화이트리스트 변경 사항이 아직 저장되지 않았습니다."
-  },
-  "saveHintAutosaved": {
-    "message": "자동으로 업데이트되었습니다."
-  },
-  "saveHintWhitelistSaved": {
-    "message": "화이트리스트가 저장되었습니다."
-  },
-  "languageTitle": {
-    "message": "언어"
-  },
-  "languageHint": {
-    "message": "사이드 패널과 설정 페이지의 표시 언어를 선택합니다."
-  },
-  "languageLabel": {
-    "message": "인터페이스 언어"
-  },
-  "languageSystem": {
-    "message": "시스템 따르기"
-  },
-  "languageEnglish": {
-    "message": "영어"
-  },
-  "languageChinese": {
-    "message": "중국어(간체)"
-  },
-  "languageJapanese": {
-    "message": "일본어"
-  },
-  "languageSpanish": {
-    "message": "스페인어"
-  },
-  "languageKorean": {
-    "message": "한국어"
-  },
-  "languageFrench": {
-    "message": "프랑스어"
-  },
-  "idleSuspensionTitle": {
-    "message": "유휴 중지"
-  },
-  "idleSuspensionHint": {
-    "message": "비활성 탭을 얼마나 적극적으로 중지할지 선택합니다."
-  },
-  "presetLight": {
-    "message": "약하게 (60분)"
-  },
-  "presetBalanced": {
-    "message": "균형 (20분)"
-  },
-  "presetAggressive": {
-    "message": "강하게 (10분)"
-  },
-  "suspendTabsIdleFor": {
-    "message": "탭 중지까지의 유휴 시간"
-  },
-  "minutes": {
+  "minutesUnit": {
     "message": "분"
   },
   "autoGroupTitle": {
-    "message": "도메인별 탭 자동 그룹화"
+    "message": "사이트별 그룹화"
   },
-  "autoGroupText": {
-    "message": "새 탭은 같은 창의 동일 도메인 그룹에 합류합니다."
-  },
-  "includePinnedTitle": {
-    "message": "고정 탭 포함"
-  },
-  "includePinnedText": {
-    "message": "고정 탭도 정리 규칙에 포함합니다."
+  "autoGroupDesc": {
+    "message": "새 탭이 같은 사이트 그룹에 자동으로 추가됩니다."
   },
   "autoArchiveTitle": {
-    "message": "자동 아카이브"
+    "message": "유휴 탭 보관"
   },
-  "autoArchiveHint": {
-    "message": "오래된 유휴 탭을 단순 중지 대신 창 밖으로 이동합니다."
+  "autoArchiveDesc": {
+    "message": "오래된 탭을 닫고 '저장됨'에 보관하여 나중에 복원할 수 있습니다."
   },
-  "enableAutoArchiveTitle": {
-    "message": "유휴 탭 자동 아카이브 활성화"
+  "archiveAfterLabel": {
+    "message": "보관 기준"
   },
-  "enableAutoArchiveText": {
-    "message": "아카이브된 탭은 나중에 사이드 패널에서 복원할 수 있습니다."
+  "cleanupTitle": {
+    "message": "이 창 정리"
   },
-  "archiveTabsIdleFor": {
-    "message": "탭 아카이브까지의 유휴 시간"
+  "actionSuspendNow": {
+    "message": "유휴 탭 절전"
   },
-  "whitelistTitle": {
-    "message": "화이트리스트 도메인"
+  "actionArchiveNow": {
+    "message": "유휴 탭 보관"
   },
-  "whitelistHint": {
-    "message": "한 줄에 하나의 도메인. 집중, 중지, 아카이브 중에도 이 도메인은 활성 상태를 유지합니다."
+  "actionGroupNow": {
+    "message": "사이트별 그룹화"
   },
-  "whitelistAddPlaceholder": {
-    "message": "example.com"
+  "actionDedupeNow": {
+    "message": "중복 탭 닫기"
   },
-  "addDomain": {
-    "message": "도메인 추가"
+  "cleanupHint": {
+    "message": "원클릭 작업은 이 창에만 적용되며 허용 목록과 고정 탭 설정을 따릅니다."
   },
-  "emptyWhitelist": {
-    "message": "화이트리스트 도메인이 아직 없습니다."
+  "actionUngroupAll": {
+    "message": "모든 그룹 해제"
   },
-  "whitelistPlaceholder": {
-    "message": "example.com\nnews.ycombinator.com"
+  "settingsLink": {
+    "message": "모든 설정, 허용 목록 및 언어"
   },
-  "saveBarTitle": {
-    "message": "모든 변경 적용"
+  "savedSnapshots": {
+    "message": "스냅샷"
   },
-  "saveBarText": {
-    "message": "집중, 그룹화, 아카이브, 화이트리스트를 포함해 이 페이지의 모든 설정을 저장합니다."
+  "savedArchive": {
+    "message": "보관함"
   },
-  "whitelistSaveTitle": {
-    "message": "화이트리스트 변경 저장"
+  "snapshotsHint": {
+    "message": "이 창의 모든 탭을 스냅샷으로 저장하고 필요할 때 복원하세요."
   },
-  "whitelistSaveText": {
-    "message": "화이트리스트는 묶어서 편집할 수 있도록 별도로 저장됩니다."
+  "saveWindowTabs": {
+    "message": "이 창 저장"
   },
-  "saveWhitelist": {
-    "message": "화이트리스트 저장"
+  "archivePanelHint": {
+    "message": "보관된 탭은 복원하기 전까지 여기에 남아 있습니다."
   },
-  "saveSettings": {
-    "message": "설정 저장"
+  "summaryStats": {
+    "message": "탭 $1개 · 그룹 $2개 · 절전 $3개"
   },
-  "statusReady": {
-    "message": "준비됨"
+  "visibleCount": {
+    "message": "탭 $1 / $2개 표시"
   },
-  "stateOn": {
-    "message": "켜짐"
+  "badgeGroupFallback": {
+    "message": "그룹"
   },
-  "stateOff": {
-    "message": "꺼짐"
+  "selectTabAria": {
+    "message": "$1 선택"
   },
-  "statsFormat": {
-    "message": "$TABS$개 탭 | $GROUPS$개 그룹",
-    "placeholders": {
-      "tabs": {
-        "content": "$1"
-      },
-      "groups": {
-        "content": "$2"
-      }
-    }
+  "tabUntitled": {
+    "message": "제목 없음"
   },
-  "settingsMetaFormat": {
-    "message": "유휴 $IDLE$분 | $GROUP$ | $ARCHIVE$ | 화이트리스트 $COUNT$",
-    "placeholders": {
-      "idle": {
-        "content": "$1"
-      },
-      "group": {
-        "content": "$2"
-      },
-      "archive": {
-        "content": "$3"
-      },
-      "count": {
-        "content": "$4"
-      }
-    }
+  "badgeActive": {
+    "message": "활성"
   },
-  "metaAutoGroupOn": {
-    "message": "자동 그룹화 켜짐"
+  "badgePinned": {
+    "message": "고정됨"
   },
-  "metaAutoGroupOff": {
-    "message": "자동 그룹화 꺼짐"
+  "badgeSleeping": {
+    "message": "절전"
   },
-  "metaAutoArchiveOn": {
-    "message": "자동 아카이브 켜짐"
+  "windowBadge": {
+    "message": "창 $1"
   },
-  "metaAutoArchiveOff": {
-    "message": "자동 아카이브 꺼짐"
+  "windowBadgeTitle": {
+    "message": "창 $1에 있음"
   },
-  "emptySnapshots": {
-    "message": "아직 스냅샷이 없습니다."
+  "closeTabAria": {
+    "message": "$1 닫기"
   },
-  "emptyArchives": {
-    "message": "아직 아카이브가 없습니다."
+  "emptyNoResults": {
+    "message": "검색과 일치하는 탭이 없습니다."
   },
-  "snapshotSavedAt": {
-    "message": "$DATE$에 저장",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "emptyNoTabs": {
+    "message": "이 창에 열린 탭이 없습니다."
   },
-  "archiveSavedAt": {
-    "message": "$DATE$에 아카이브",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "selectionCount": {
+    "message": "$1개 선택됨"
   },
-  "tabsCount": {
-    "message": "$COUNT$개 탭",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "bulkGroupMixed": {
+    "message": "그룹화할 탭은 같은 창에 있어야 합니다."
+  },
+  "newGroupDefault": {
+    "message": "새 그룹"
+  },
+  "toastGroupedCreated": {
+    "message": "탭 $2개를 '$1'(으)로 그룹화했습니다"
+  },
+  "tabFocusError": {
+    "message": "해당 탭으로 전환할 수 없습니다."
+  },
+  "scanNext": {
+    "message": "다음 검사까지 $1"
+  },
+  "scanLast": {
+    "message": "마지막 검사 $1 · 절전 $2 · 보관 $3"
+  },
+  "scanNever": {
+    "message": "첫 검사를 기다리는 중입니다."
+  },
+  "toastUngrouped": {
+    "message": "탭 $1개의 그룹을 해제했습니다"
+  },
+  "toastUngroupedNone": {
+    "message": "그룹화된 탭이 없습니다"
+  },
+  "tabsCountShort": {
+    "message": "탭 $1개"
+  },
+  "moreTabs": {
+    "message": "+$1개 더"
   },
   "restore": {
     "message": "복원"
@@ -345,299 +245,262 @@
   "delete": {
     "message": "삭제"
   },
-  "saving": {
-    "message": "저장 중..."
+  "emptySnapshotsTitle": {
+    "message": "아직 스냅샷이 없습니다"
   },
-  "saved": {
-    "message": "저장됨"
+  "emptySnapshotsDesc": {
+    "message": "이 창을 저장하면 나중에 복원할 수 있는 스냅샷이 만들어집니다."
   },
-  "statusSnapshotRestored": {
-    "message": "스냅샷 복원됨"
+  "snapshotTitle": {
+    "message": "스냅샷 · $1"
   },
-  "summarySnapshotRestored": {
-    "message": "스냅샷에서 $COUNT$개의 탭을 복원했습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "emptyArchiveTitle": {
+    "message": "보관함이 비어 있습니다"
   },
-  "summarySnapshotRestoredFallback": {
-    "message": "스냅샷이 복원되었습니다."
+  "emptyArchiveDesc": {
+    "message": "보관한 탭이나 자동으로 보관된 탭이 여기에 표시됩니다."
   },
-  "summarySnapshotDeleted": {
-    "message": "스냅샷이 삭제되었습니다."
+  "archiveTitle": {
+    "message": "보관됨 · $1"
   },
-  "statusSnapshotDeleted": {
-    "message": "스냅샷 삭제됨"
+  "confirmDelete": {
+    "message": "삭제 확인"
   },
-  "statusArchiveRestored": {
-    "message": "아카이브 복원됨"
+  "toastSnapshotRestored": {
+    "message": "탭 $1개를 복원했습니다"
   },
-  "summaryArchiveRestored": {
-    "message": "아카이브된 $COUNT$개의 탭을 복원했습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastArchiveRestored": {
+    "message": "탭 $1개를 복원했습니다"
   },
-  "summaryArchiveRestoredFallback": {
-    "message": "아카이브가 복원되었습니다."
+  "toastSnapshotDeleted": {
+    "message": "스냅샷을 삭제했습니다"
   },
-  "summaryArchiveDeleted": {
-    "message": "아카이브가 삭제되었습니다."
+  "toastArchiveDeleted": {
+    "message": "보관 항목을 삭제했습니다"
   },
-  "statusArchiveDeleted": {
-    "message": "아카이브 삭제됨"
+  "toastArchivedTabs": {
+    "message": "탭 $1개를 보관했습니다"
   },
-  "statusSuspending": {
-    "message": "유휴 탭 중지 중..."
+  "toastClosedTabs": {
+    "message": "탭 $1개를 닫았습니다"
   },
-  "statusSuspendedTabs": {
-    "message": "$COUNT$개 탭 중지",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoSuspendOn": {
+    "message": "자동 절전 켜짐"
   },
-  "statusNoIdleTabs": {
-    "message": "유휴 탭 없음"
+  "toastAutoSuspendOff": {
+    "message": "자동 절전 꺼짐"
   },
-  "summarySuspendedTabs": {
-    "message": "현재 기준에 따라 $COUNT$개의 유휴 탭을 중지했습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoSuspendedTabs": {
-    "message": "중지할 탭이 없습니다."
-  },
-  "statusGrouping": {
-    "message": "그룹화 중..."
-  },
-  "statusTabsGrouped": {
-    "message": "탭 그룹화 완료"
-  },
-  "statusNoGroupingChanges": {
-    "message": "그룹 변경 없음"
-  },
-  "summaryGroupingChanged": {
-    "message": "$ATTACHED$개 탭을 정리하고, $CREATED$개 그룹을 만들고, 중복 그룹 $MERGED$개를 병합했습니다.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryGroupingClean": {
-    "message": "이미 깔끔하게 그룹화되어 있습니다."
-  },
-  "statusUngrouping": {
-    "message": "그룹 해제 중..."
-  },
-  "statusUngroupedTabs": {
-    "message": "$COUNT$개 탭 그룹 해제",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoGroupedTabs": {
-    "message": "그룹화된 탭 없음"
-  },
-  "summaryUngroupedTabs": {
-    "message": "$COUNT$개의 탭을 그룹에서 제거했습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoUngroupedTabs": {
-    "message": "해제할 그룹이 없습니다."
-  },
-  "statusClosingDuplicates": {
-    "message": "중복 탭 닫는 중..."
-  },
-  "statusClosedDuplicates": {
-    "message": "중복 탭 $COUNT$개 닫음",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoDuplicates": {
-    "message": "중복 탭 없음"
-  },
-  "summaryClosedDuplicates": {
-    "message": "$COUNT$개의 중복 탭을 닫고 각 URL은 하나만 남겼습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryNoDuplicates": {
-    "message": "중복 탭이 발견되지 않았습니다."
-  },
-  "statusArchiving": {
-    "message": "유휴 탭 아카이브 중..."
-  },
-  "statusArchivedTabs": {
-    "message": "$COUNT$개 탭 아카이브",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusNoArchivedTabs": {
-    "message": "아카이브된 탭 없음"
-  },
-  "summaryArchivedTabs": {
-    "message": "유휴 탭 $ARCHIVED$개를 아카이브하고 창에서 $CLOSED$개 탭을 닫았습니다.",
-    "placeholders": {
-      "archived": {
-        "content": "$1"
-      },
-      "closed": {
-        "content": "$2"
-      }
-    }
-  },
-  "summaryNoArchivedTabs": {
-    "message": "아카이브 규칙에 맞는 탭이 없습니다."
-  },
-  "autoArchiveRunStats": {
-    "message": "최근 자동 아카이브: 스캔 $SCANNED$, 아카이브 $ARCHIVED$, 건너뜀 $SKIPPED$",
-    "placeholders": {
-      "scanned": {
-        "content": "$1"
-      },
-      "archived": {
-        "content": "$2"
-      },
-      "skipped": {
-        "content": "$3"
-      }
-    }
-  },
-  "autoArchiveCountdown": {
-    "message": "다음까지 $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSavedTabs": {
-    "message": "$COUNT$개 탭 저장",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSnapshotSaved": {
-    "message": "스냅샷 저장됨"
-  },
-  "summarySnapshotSaved": {
-    "message": "$COUNT$개의 탭이 포함된 스냅샷을 저장했습니다.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotSavedFallback": {
-    "message": "스냅샷이 저장되었습니다."
-  },
-  "summaryAutoGroupEnabled": {
-    "message": "자동 그룹화를 켰습니다. $ATTACHED$개 탭을 정리하고, $CREATED$개 그룹을 만들고, 중복 그룹 $MERGED$개를 병합했습니다.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryAutoGroupDisabled": {
-    "message": "자동 그룹화를 껐습니다. 기존 그룹은 유지됩니다."
-  },
-  "statusAutoGroupOn": {
+  "toastAutoGroupOn": {
     "message": "자동 그룹화 켜짐"
   },
-  "statusAutoGroupOff": {
+  "toastAutoGroupOff": {
     "message": "자동 그룹화 꺼짐"
   },
-  "autoArchiveEveryLabel": {
-    "message": "자동 보관 실행 간격"
+  "toastAutoArchiveOn": {
+    "message": "자동 보관 켜짐"
   },
-  "nextBackgroundScanIn": {
-    "message": "다음 스캔까지 $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
+  "toastAutoArchiveOff": {
+    "message": "자동 보관 꺼짐"
   },
-  "modesTitle": {
-    "message": "모드"
+  "toastIdleMinutes": {
+    "message": "유휴 $1분 후 절전"
   },
-  "modesSubtitle": {
-    "message": "지속적으로 적용되는 기능을 여기서 켜고, 백그라운드에서 처리하게 합니다."
+  "toastArchiveMinutes": {
+    "message": "유휴 $1분 후 보관"
   },
-  "actionsTitle": {
-    "message": "작업"
+  "toastSuspended": {
+    "message": "탭 $1개를 절전 상태로 만들었습니다"
   },
-  "actionsSubtitle": {
-    "message": "필요할 때 한 번만 정리나 정돈을 실행합니다."
+  "toastNoIdle": {
+    "message": "$1분 이상 유휴한 탭이 없습니다"
   },
-  "tooltipAutoArchiveToggle": {
-    "message": "백그라운드 자동 보관을 켜거나 끕니다."
+  "toastGroupDone": {
+    "message": "사이트별로 그룹화했습니다"
   },
-  "summaryAutoArchiveEnabled": {
-    "message": "자동 보관이 켜졌습니다. 일정에 따라 대상 탭을 보관합니다."
+  "toastGroupNone": {
+    "message": "이미 모두 그룹화되어 있습니다"
   },
-  "summaryAutoArchiveDisabled": {
-    "message": "자동 보관이 꺼졌습니다. 백그라운드 자동 보관이 중지됩니다."
+  "toastDedupe": {
+    "message": "중복 탭 $1개를 닫았습니다"
   },
-  "autoSuspendTitle": {
-    "message": "유휴 탭 자동 정지"
+  "toastDedupeNone": {
+    "message": "중복 탭이 없습니다"
+  },
+  "confirmUngroup": {
+    "message": "한 번 더 클릭하면 모든 그룹을 해제합니다"
+  },
+  "toastSnapshotSaved": {
+    "message": "탭 $1개를 스냅샷으로 저장했습니다"
+  },
+  "errorNoTabs": {
+    "message": "선택된 탭이 없습니다"
+  },
+  "errorNoArchivable": {
+    "message": "선택한 탭은 보관할 수 없습니다"
+  },
+  "errorNoTabsToSave": {
+    "message": "이 창에 저장할 탭이 없습니다"
+  },
+  "errorMixedWindows": {
+    "message": "탭이 같은 창에 있어야 합니다"
+  },
+  "errorNotFound": {
+    "message": "항목이 더 이상 존재하지 않습니다"
+  },
+  "errorNoGroupable": {
+    "message": "고정 탭은 그룹화할 수 없습니다"
+  },
+  "errorGeneric": {
+    "message": "문제가 발생했습니다. 다시 시도해 주세요."
+  },
+  "settingsTitle": {
+    "message": "탭 매니저 설정"
+  },
+  "settingsSubtitle": {
+    "message": "규칙은 모든 일반 창에 적용되며 변경 사항은 자동으로 저장됩니다."
+  },
+  "idleSuspensionTitle": {
+    "message": "유휴 절전"
+  },
+  "idleSuspensionHint": {
+    "message": "한동안 사용하지 않은 탭을 절전합니다. 위치를 유지하고 돌아오면 다시 로드됩니다."
   },
   "autoSuspendText": {
-    "message": "백그라운드 스캔 중에 유휴 탭 정지를 자동으로 실행합니다."
+    "message": "백그라운드에서 매분 실행되어 모든 창을 확인합니다."
   },
-  "tooltipAutoSuspendToggle": {
-    "message": "백그라운드 스캔 중 자동 유휴 탭 정지를 켜거나 끕니다."
+  "suspendTabsIdleFor": {
+    "message": "다음 시간 이상 유휴 시 절전"
   },
-  "statusAutoSuspendOn": {
-    "message": "자동 유휴 정지 켜짐"
+  "minutes": {
+    "message": "분"
   },
-  "statusAutoSuspendOff": {
-    "message": "자동 유휴 정지 꺼짐"
+  "presetsLabel": {
+    "message": "빠른 프리셋"
   },
-  "summaryAutoSuspendEnabled": {
-    "message": "자동 유휴 정지가 켜졌습니다. 백그라운드 스캔 중 유휴 탭이 자동으로 정지됩니다."
+  "presetLight": {
+    "message": "가볍게 · 60분"
   },
-  "summaryAutoSuspendDisabled": {
-    "message": "자동 유휴 정지가 꺼졌습니다. 유휴 탭은 수동 실행할 때만 정지됩니다."
+  "presetBalanced": {
+    "message": "균형 · 20분"
+  },
+  "presetAggressive": {
+    "message": "적극적 · 10분"
+  },
+  "groupingTitle": {
+    "message": "탭 그룹화"
+  },
+  "groupingHint": {
+    "message": "같은 사이트의 탭을 자동으로 묶습니다. 직접 만들거나 이름을 바꾼 그룹은 건드리지 않습니다."
+  },
+  "autoArchiveToggleTitle": {
+    "message": "유휴 탭 자동 보관"
+  },
+  "autoArchiveText": {
+    "message": "보관된 탭은 사이드 패널의 '저장됨'에 남습니다."
+  },
+  "rulesTitle": {
+    "message": "정리 규칙"
+  },
+  "rulesHint": {
+    "message": "절전, 보관 및 원클릭 정리 작업에 적용됩니다."
+  },
+  "includePinnedTitle": {
+    "message": "고정 탭 포함"
+  },
+  "includePinnedText": {
+    "message": "고정된 탭도 절전 또는 보관 대상에 포함합니다. 기본값은 꺼짐입니다."
+  },
+  "languageLabel": {
+    "message": "언어"
+  },
+  "languageSystem": {
+    "message": "브라우저 설정 따르기"
+  },
+  "languageEnglish": {
+    "message": "English"
+  },
+  "languageChinese": {
+    "message": "简体中文"
+  },
+  "languageJapanese": {
+    "message": "日本語"
+  },
+  "languageSpanish": {
+    "message": "Español"
+  },
+  "languageKorean": {
+    "message": "한국어"
+  },
+  "languageFrench": {
+    "message": "Français"
+  },
+  "appearanceTitle": {
+    "message": "모양 및 언어"
+  },
+  "appearanceHint": {
+    "message": "Tab Manager의 화면 모양과 언어를 선택합니다."
+  },
+  "themeLabel": {
+    "message": "테마"
+  },
+  "themeSystem": {
+    "message": "시스템"
+  },
+  "themeLight": {
+    "message": "라이트"
+  },
+  "themeDark": {
+    "message": "다크"
+  },
+  "themeToggleDark": {
+    "message": "다크 모드로 전환"
+  },
+  "themeToggleLight": {
+    "message": "라이트 모드로 전환"
+  },
+  "whitelistTitle": {
+    "message": "건드리지 않을 사이트"
+  },
+  "whitelistHint": {
+    "message": "example.com 같은 도메인을 입력하세요. 하위 도메인도 포함되며 절전·보관되지 않습니다."
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com"
+  },
+  "addDomain": {
+    "message": "추가"
+  },
+  "emptyWhitelist": {
+    "message": "허용 목록이 비어 있습니다."
+  },
+  "invalidDomain": {
+    "message": "example.com처럼 올바른 도메인을 입력하세요"
+  },
+  "duplicateDomain": {
+    "message": "이미 목록에 있는 사이트입니다."
+  },
+  "remove": {
+    "message": "제거"
+  },
+  "removeDomain": {
+    "message": "$1 제거"
+  },
+  "aboutTitle": {
+    "message": "정보"
+  },
+  "aboutText": {
+    "message": "탭 매니저는 브라우저를 깔끔하게 유지합니다. 사이드 패널에서 탭을 검색·관리하고, 사이트별로 그룹화하며, 유휴 탭을 절전하거나 보관할 수 있습니다."
+  },
+  "aboutShortcuts": {
+    "message": "사이드 패널 단축키: Ctrl/Cmd+클릭 선택, ↑/↓ 이동, Space 선택, Enter 열기, Esc 지우기."
+  },
+  "toastSaved": {
+    "message": "저장됨"
+  },
+  "toastDomainAdded": {
+    "message": "$1 추가됨"
+  },
+  "toastDomainRemoved": {
+    "message": "$1 제거됨"
   }
 }

@@ -1,343 +1,243 @@
 {
   "appName": {
-    "message": "Administrador de pestañas"
+    "message": "Gestor de pestañas"
   },
   "appDescription": {
-    "message": "Suspende pestañas inactivas, cierra duplicadas, agrupa por dominio y guarda instantáneas."
+    "message": "Busca, organiza, agrupa, suspende y archiva pestañas desde el panel lateral."
   },
   "panelTitle": {
-    "message": "Panel del Administrador de pestañas"
-  },
-  "settingsTitle": {
-    "message": "Configuración del Administrador de pestañas"
-  },
-  "heroBadgePanel": {
-    "message": "Panel lateral"
-  },
-  "heroBadgeSettings": {
-    "message": "Configuración"
-  },
-  "heroCurrentState": {
-    "message": "Estado actual"
-  },
-  "heroTagline": {
-    "message": "Control de pestañas centrado en la concentración para sesiones cargadas."
-  },
-  "heroSettingsDescription": {
-    "message": "Configura reglas de enfoque, agrupación, archivo y ahorro de memoria en todo el navegador."
+    "message": "Gestor de pestañas"
   },
   "openSettings": {
-    "message": "Abrir configuración"
-  },
-  "tooltipOpenSettings": {
-    "message": "Abrir la página completa de configuración."
-  },
-  "controlCenter": {
-    "message": "Centro de control"
-  },
-  "SearchTitle": {
-    "message": "Buscar"
-  },
-  "SearchSubtitle": {
-    "message": "Buscar pestañas y grupos."
-  },
-  "recentActionsDefault": {
-    "message": "Las acciones recientes aparecerán aquí."
-  },
-  "quickActionsTitle": {
-    "message": "Acciones rápidas"
-  },
-  "quickActionsSubtitle": {
-    "message": "Organiza, limpia y recupera espacio rápidamente."
-  },
-  "autoGroupLabel": {
-    "message": "Agrupar por dominio automáticamente"
-  },
-  "tooltipAutoGroupToggle": {
-    "message": "Activa o desactiva el autoagrupado para nuevas pestañas."
-  },
-  "suspendIdleTabs": {
-    "message": "Suspender pestañas inactivas"
-  },
-  "tooltipSuspendIdleTabs": {
-    "message": "Suspende pestañas inactivas más tiempo que tu límite."
-  },
-  "group": {
-    "message": "Grupo"
-  },
-  "groupColor": {
-    "message": "Color del grupo"
-  },
-  "groupByDomain": {
-    "message": "Agrupar por dominio"
-  },
-  "tooltipGroupByDomain": {
-    "message": "Agrupa las pestañas de esta ventana por dominio."
-  },
-  "ungroupTabs": {
-    "message": "Desagrupar pestañas"
-  },
-  "tooltipUngroupTabs": {
-    "message": "Quita todos los grupos de pestañas."
-  },
-  "closeDuplicates": {
-    "message": "Cerrar duplicadas"
-  },
-  "tooltipCloseDuplicates": {
-    "message": "Cierra pestañas duplicadas con la misma URL."
-  },
-  "archiveIdleTabs": {
-    "message": "Archivar otras pestañas"
-  },
-  "tooltipArchiveIdleTabs": {
-    "message": "Archiva todas las pestañas no activas de la ventana actual y las quita de la ventana."
-  },
-  "quickActionsHint": {
-    "message": "Los dominios en la lista blanca siguen activos durante enfoque y suspensión."
-  },
-  "snapshotsTitle": {
-    "message": "Instantáneas"
-  },
-  "snapshotsSubtitle": {
-    "message": "Guarda el espacio de trabajo actual antes de cambiar de contexto."
-  },
-  "saveCurrentTabs": {
-    "message": "Guardar pestañas actuales"
-  },
-  "tooltipSaveCurrentTabs": {
-    "message": "Guarda todas las pestañas actuales como una instantánea restaurable."
-  },
-  "archiveTitle": {
-    "message": "Archivo"
-  },
-  "archiveSubtitle": {
-    "message": "Quita temporalmente pestañas inactivas y restáuralas después."
-  },
-  "footerTip": {
-    "message": "Consejo: añade dominios importantes en Configuración -> Lista blanca."
-  },
-  "settingsChipSuspend": {
-    "message": "Suspender"
-  },
-  "settingsChipArchive": {
-    "message": "Archivo"
-  },
-  "settingsChipGrouping": {
-    "message": "Agrupar"
-  },
-  "summaryLabel": {
     "message": "Configuración"
   },
-  "summaryTitle": {
-    "message": "Define tu flujo de trabajo predeterminado"
+  "viewTabs": {
+    "message": "Pestañas"
   },
-  "summaryText": {
-    "message": "Empieza rápido con presets y luego ajusta reglas de enfoque, limpieza y archivo."
+  "viewAutomate": {
+    "message": "Automatizar"
   },
-  "saveHintInitial": {
-    "message": "La mayoría de los ajustes se guardan automáticamente."
+  "viewSaved": {
+    "message": "Guardado"
   },
-  "saveHintWhitelistDirty": {
-    "message": "Los cambios de la lista blanca aún no se han guardado."
+  "searchPlaceholder": {
+    "message": "Buscar pestañas por título o sitio"
   },
-  "saveHintAutosaved": {
-    "message": "Actualizado automáticamente."
+  "searchClear": {
+    "message": "Borrar búsqueda"
   },
-  "saveHintWhitelistSaved": {
-    "message": "Lista blanca guardada."
+  "scopeWindow": {
+    "message": "Esta ventana"
   },
-  "languageTitle": {
-    "message": "Idioma"
+  "scopeAll": {
+    "message": "Todas las ventanas"
   },
-  "languageHint": {
-    "message": "Elige el idioma de la interfaz para el panel y la página de configuración."
+  "hintNavigate": {
+    "message": "Mover"
   },
-  "languageLabel": {
-    "message": "Idioma de la interfaz"
+  "hintOpen": {
+    "message": "Abrir"
   },
-  "languageSystem": {
-    "message": "Seguir sistema"
+  "hintSelect": {
+    "message": "Seleccionar"
   },
-  "languageEnglish": {
-    "message": "Inglés"
+  "hintClear": {
+    "message": "Borrar"
   },
-  "languageChinese": {
-    "message": "Chino simplificado"
+  "selectAllVisible": {
+    "message": "Seleccionar todo"
   },
-  "languageJapanese": {
-    "message": "Japonés"
+  "bulkClear": {
+    "message": "Quitar"
   },
-  "languageSpanish": {
-    "message": "Español"
+  "bulkGroup": {
+    "message": "Agrupar"
   },
-  "languageKorean": {
-    "message": "Coreano"
+  "bulkArchive": {
+    "message": "Archivar"
   },
-  "languageFrench": {
-    "message": "Francés"
+  "bulkClose": {
+    "message": "Cerrar"
   },
-  "idleSuspensionTitle": {
-    "message": "Suspensión por inactividad"
+  "groupNamePlaceholder": {
+    "message": "Nombre del grupo"
   },
-  "idleSuspensionHint": {
-    "message": "Elige qué tan agresivamente se suspenden las pestañas inactivas."
+  "colorBlue": {
+    "message": "Azul"
   },
-  "presetLight": {
-    "message": "Ligero (60 min)"
+  "colorCyan": {
+    "message": "Cian"
   },
-  "presetBalanced": {
-    "message": "Equilibrado (20 min)"
+  "colorGreen": {
+    "message": "Verde"
   },
-  "presetAggressive": {
-    "message": "Agresivo (10 min)"
+  "colorYellow": {
+    "message": "Amarillo"
   },
-  "suspendTabsIdleFor": {
-    "message": "Suspender pestañas inactivas durante"
+  "colorOrange": {
+    "message": "Naranja"
   },
-  "minutes": {
-    "message": "minutos"
+  "colorRed": {
+    "message": "Rojo"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorPurple": {
+    "message": "Morado"
+  },
+  "colorGrey": {
+    "message": "Gris"
+  },
+  "groupCancel": {
+    "message": "Cancelar"
+  },
+  "groupCreate": {
+    "message": "Crear grupo"
+  },
+  "automationTitle": {
+    "message": "Automatización"
+  },
+  "autoSuspendTitle": {
+    "message": "Suspender pestañas inactivas"
+  },
+  "autoSuspendDesc": {
+    "message": "Duerme las pestañas inactivas para liberar memoria. Se recargan al volver."
+  },
+  "idleForLabel": {
+    "message": "Suspender tras"
+  },
+  "minutesUnit": {
+    "message": "min"
   },
   "autoGroupTitle": {
-    "message": "Agrupar pestañas por dominio automáticamente"
+    "message": "Agrupar por sitio"
   },
-  "autoGroupText": {
-    "message": "Las pestañas nuevas se unen a un grupo existente del mismo dominio en la misma ventana."
-  },
-  "includePinnedTitle": {
-    "message": "Incluir pestañas fijadas"
-  },
-  "includePinnedText": {
-    "message": "Permite que las pestañas fijadas participen en las reglas de limpieza."
+  "autoGroupDesc": {
+    "message": "Las pestañas nuevas se añaden automáticamente al grupo de su sitio."
   },
   "autoArchiveTitle": {
-    "message": "Archivo automático"
+    "message": "Archivar pestañas inactivas"
   },
-  "autoArchiveHint": {
-    "message": "Mueve pestañas antiguas e inactivas fuera de la ventana en lugar de solo suspenderlas."
+  "autoArchiveDesc": {
+    "message": "Cierra las pestañas inactivas y guárdalas en «Guardado» para recuperarlas después."
   },
-  "enableAutoArchiveTitle": {
-    "message": "Activar archivado automático de pestañas inactivas"
+  "archiveAfterLabel": {
+    "message": "Archivar tras"
   },
-  "enableAutoArchiveText": {
-    "message": "Las pestañas archivadas se pueden restaurar luego desde el panel lateral."
+  "cleanupTitle": {
+    "message": "Limpiar esta ventana"
   },
-  "archiveTabsIdleFor": {
-    "message": "Archivar pestañas inactivas durante"
+  "actionSuspendNow": {
+    "message": "Suspender inactivas"
   },
-  "whitelistTitle": {
-    "message": "Dominios en lista blanca"
+  "actionArchiveNow": {
+    "message": "Archivar inactivas"
   },
-  "whitelistHint": {
-    "message": "Un dominio por línea. Permanecen activos durante enfoque, suspensión y archivado."
+  "actionGroupNow": {
+    "message": "Agrupar por sitio"
   },
-  "whitelistAddPlaceholder": {
-    "message": "example.com"
+  "actionDedupeNow": {
+    "message": "Cerrar duplicadas"
   },
-  "addDomain": {
-    "message": "Añadir dominio"
+  "cleanupHint": {
+    "message": "Las acciones rápidas solo afectan a esta ventana y respetan la lista blanca y las pestañas fijadas."
   },
-  "emptyWhitelist": {
-    "message": "Todavía no hay dominios en la lista blanca."
+  "actionUngroupAll": {
+    "message": "Desagrupar todas"
   },
-  "whitelistPlaceholder": {
-    "message": "example.com\nnews.ycombinator.com"
+  "settingsLink": {
+    "message": "Ajustes, lista blanca e idioma"
   },
-  "saveBarTitle": {
-    "message": "Aplicar todos los cambios"
+  "savedSnapshots": {
+    "message": "Instantáneas"
   },
-  "saveBarText": {
-    "message": "Guarda todos los ajustes de esta página, incluyendo enfoque, agrupación, archivo y lista blanca."
+  "savedArchive": {
+    "message": "Archivo"
   },
-  "whitelistSaveTitle": {
-    "message": "Guardar cambios de la lista blanca"
+  "snapshotsHint": {
+    "message": "Guarda todas las pestañas de esta ventana como instantánea y restáurala cuando quieras."
   },
-  "whitelistSaveText": {
-    "message": "La lista blanca se guarda por separado para que puedas editarla por lotes."
+  "saveWindowTabs": {
+    "message": "Guardar esta ventana"
   },
-  "saveWhitelist": {
-    "message": "Guardar lista blanca"
+  "archivePanelHint": {
+    "message": "Las pestañas archivadas se conservan aquí hasta que las restaures."
   },
-  "saveSettings": {
-    "message": "Guardar configuración"
+  "summaryStats": {
+    "message": "$1 pestañas · $2 grupos · $3 suspendidas"
   },
-  "statusReady": {
-    "message": "Listo"
+  "visibleCount": {
+    "message": "$1 de $2 pestañas"
   },
-  "stateOn": {
-    "message": "On"
+  "badgeGroupFallback": {
+    "message": "Grupo"
   },
-  "stateOff": {
-    "message": "Off"
+  "selectTabAria": {
+    "message": "Seleccionar $1"
   },
-  "statsFormat": {
-    "message": "$TABS$ pestañas | $GROUPS$ grupos",
-    "placeholders": {
-      "tabs": {
-        "content": "$1"
-      },
-      "groups": {
-        "content": "$2"
-      }
-    }
+  "tabUntitled": {
+    "message": "Sin título"
   },
-  "settingsMetaFormat": {
-    "message": "Inactividad $IDLE$ min | $GROUP$ | $ARCHIVE$ | Lista blanca $COUNT$",
-    "placeholders": {
-      "idle": {
-        "content": "$1"
-      },
-      "group": {
-        "content": "$2"
-      },
-      "archive": {
-        "content": "$3"
-      },
-      "count": {
-        "content": "$4"
-      }
-    }
+  "badgeActive": {
+    "message": "Activa"
   },
-  "metaAutoGroupOn": {
-    "message": "Autoagrupar activado"
+  "badgePinned": {
+    "message": "Fijada"
   },
-  "metaAutoGroupOff": {
-    "message": "Autoagrupar desactivado"
+  "badgeSleeping": {
+    "message": "Suspendida"
   },
-  "metaAutoArchiveOn": {
-    "message": "Autoarchivo activado"
+  "windowBadge": {
+    "message": "Ventana $1"
   },
-  "metaAutoArchiveOff": {
-    "message": "Autoarchivo desactivado"
+  "windowBadgeTitle": {
+    "message": "En la ventana $1"
   },
-  "emptySnapshots": {
-    "message": "Todavía no hay instantáneas."
+  "closeTabAria": {
+    "message": "Cerrar $1"
   },
-  "emptyArchives": {
-    "message": "Todavía no hay archivos."
+  "emptyNoResults": {
+    "message": "Ninguna pestaña coincide con la búsqueda."
   },
-  "snapshotSavedAt": {
-    "message": "Guardado $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "emptyNoTabs": {
+    "message": "No hay pestañas abiertas en esta ventana."
   },
-  "archiveSavedAt": {
-    "message": "Archivado $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "selectionCount": {
+    "message": "$1 seleccionadas"
   },
-  "tabsCount": {
-    "message": "$COUNT$ pestañas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "bulkGroupMixed": {
+    "message": "Las pestañas que se agrupan deben estar en la misma ventana."
+  },
+  "newGroupDefault": {
+    "message": "Nuevo grupo"
+  },
+  "toastGroupedCreated": {
+    "message": "$2 pestañas agrupadas como «$1»"
+  },
+  "tabFocusError": {
+    "message": "No se pudo cambiar a esa pestaña."
+  },
+  "scanNext": {
+    "message": "Próxima revisión en $1"
+  },
+  "scanLast": {
+    "message": "Última revisión $1 · $2 suspendidas · $3 archivadas"
+  },
+  "scanNever": {
+    "message": "Esperando la primera revisión."
+  },
+  "toastUngrouped": {
+    "message": "$1 pestañas desagrupadas"
+  },
+  "toastUngroupedNone": {
+    "message": "No hay pestañas agrupadas"
+  },
+  "tabsCountShort": {
+    "message": "$1 pestañas"
+  },
+  "moreTabs": {
+    "message": "+$1 más"
   },
   "restore": {
     "message": "Restaurar"
@@ -345,299 +245,262 @@
   "delete": {
     "message": "Eliminar"
   },
-  "saving": {
-    "message": "Guardando..."
+  "emptySnapshotsTitle": {
+    "message": "Aún no hay instantáneas"
   },
-  "saved": {
-    "message": "Guardado"
+  "emptySnapshotsDesc": {
+    "message": "Guarda esta ventana para conservar sus pestañas como instantánea."
   },
-  "statusSnapshotRestored": {
-    "message": "Instantánea restaurada"
+  "snapshotTitle": {
+    "message": "Instantánea · $1"
   },
-  "summarySnapshotRestored": {
-    "message": "Se restauraron $COUNT$ pestañas desde una instantánea.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "emptyArchiveTitle": {
+    "message": "El archivo está vacío"
   },
-  "summarySnapshotRestoredFallback": {
-    "message": "Instantánea restaurada."
+  "emptyArchiveDesc": {
+    "message": "Las pestañas archivadas aparecerán aquí."
   },
-  "summarySnapshotDeleted": {
-    "message": "Instantánea eliminada."
+  "archiveTitle": {
+    "message": "Archivado · $1"
   },
-  "statusSnapshotDeleted": {
+  "confirmDelete": {
+    "message": "Confirmar"
+  },
+  "toastSnapshotRestored": {
+    "message": "$1 pestañas restauradas"
+  },
+  "toastArchiveRestored": {
+    "message": "$1 pestañas restauradas"
+  },
+  "toastSnapshotDeleted": {
     "message": "Instantánea eliminada"
   },
-  "statusArchiveRestored": {
-    "message": "Archivo restaurado"
+  "toastArchiveDeleted": {
+    "message": "Entrada del archivo eliminada"
   },
-  "summaryArchiveRestored": {
-    "message": "Se restauraron $COUNT$ pestañas archivadas.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastArchivedTabs": {
+    "message": "$1 pestañas archivadas"
   },
-  "summaryArchiveRestoredFallback": {
-    "message": "Archivo restaurado."
+  "toastClosedTabs": {
+    "message": "$1 pestañas cerradas"
   },
-  "summaryArchiveDeleted": {
-    "message": "Archivo eliminado."
+  "toastAutoSuspendOn": {
+    "message": "Suspensión automática activada"
   },
-  "statusArchiveDeleted": {
-    "message": "Archivo eliminado"
+  "toastAutoSuspendOff": {
+    "message": "Suspensión automática desactivada"
   },
-  "statusSuspending": {
-    "message": "Suspendiendo pestañas inactivas..."
+  "toastAutoGroupOn": {
+    "message": "Agrupación automática activada"
   },
-  "statusSuspendedTabs": {
-    "message": "$COUNT$ pestañas suspendidas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoGroupOff": {
+    "message": "Agrupación automática desactivada"
   },
-  "statusNoIdleTabs": {
-    "message": "No hay pestañas inactivas"
+  "toastAutoArchiveOn": {
+    "message": "Archivo automático activado"
   },
-  "summarySuspendedTabs": {
-    "message": "Se suspendieron $COUNT$ pestañas inactivas según tu umbral actual.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoArchiveOff": {
+    "message": "Archivo automático desactivado"
   },
-  "summaryNoSuspendedTabs": {
-    "message": "Ninguna pestaña cumplía las condiciones para suspenderse."
+  "toastIdleMinutes": {
+    "message": "Suspender tras $1 min"
   },
-  "statusGrouping": {
-    "message": "Agrupando..."
+  "toastArchiveMinutes": {
+    "message": "Archivar tras $1 min"
   },
-  "statusTabsGrouped": {
-    "message": "Pestañas agrupadas"
+  "toastSuspended": {
+    "message": "$1 pestañas suspendidas"
   },
-  "statusNoGroupingChanges": {
-    "message": "Sin cambios de agrupación"
+  "toastNoIdle": {
+    "message": "No hay pestañas inactivas $1 min o más"
   },
-  "summaryGroupingChanged": {
-    "message": "Se agruparon $ATTACHED$ pestañas, se crearon $CREATED$ grupos y se fusionaron $MERGED$ grupos duplicados.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
+  "toastGroupDone": {
+    "message": "Pestañas agrupadas por sitio"
   },
-  "summaryGroupingClean": {
-    "message": "Todo ya estaba agrupado correctamente."
+  "toastGroupNone": {
+    "message": "Todo ya está agrupado"
   },
-  "statusUngrouping": {
-    "message": "Desagrupando..."
+  "toastDedupe": {
+    "message": "$1 pestañas duplicadas cerradas"
   },
-  "statusUngroupedTabs": {
-    "message": "$COUNT$ pestañas desagrupadas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastDedupeNone": {
+    "message": "No hay pestañas duplicadas"
   },
-  "statusNoGroupedTabs": {
-    "message": "No hay pestañas agrupadas"
+  "confirmUngroup": {
+    "message": "Haz clic otra vez para desagrupar todas"
   },
-  "summaryUngroupedTabs": {
-    "message": "Se quitaron $COUNT$ pestañas de sus grupos.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastSnapshotSaved": {
+    "message": "$1 pestañas guardadas como instantánea"
   },
-  "summaryNoUngroupedTabs": {
-    "message": "No había pestañas agrupadas para desagrupar."
+  "errorNoTabs": {
+    "message": "No hay pestañas seleccionadas"
   },
-  "statusClosingDuplicates": {
-    "message": "Cerrando duplicadas..."
+  "errorNoArchivable": {
+    "message": "Las pestañas seleccionadas no se pueden archivar"
   },
-  "statusClosedDuplicates": {
-    "message": "$COUNT$ duplicadas cerradas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorNoTabsToSave": {
+    "message": "No hay pestañas que guardar en esta ventana"
   },
-  "statusNoDuplicates": {
-    "message": "Sin duplicadas"
+  "errorMixedWindows": {
+    "message": "Las pestañas deben estar en la misma ventana"
   },
-  "summaryClosedDuplicates": {
-    "message": "Se cerraron $COUNT$ pestañas duplicadas y se mantuvo una sola copia de cada URL.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorNotFound": {
+    "message": "El elemento ya no existe"
   },
-  "summaryNoDuplicates": {
-    "message": "No se encontraron pestañas duplicadas."
+  "errorNoGroupable": {
+    "message": "Las pestañas fijadas no se pueden agrupar"
   },
-  "statusArchiving": {
-    "message": "Archivando pestañas inactivas..."
+  "errorGeneric": {
+    "message": "Algo salió mal. Inténtalo de nuevo."
   },
-  "statusArchivedTabs": {
-    "message": "$COUNT$ pestañas archivadas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "settingsTitle": {
+    "message": "Ajustes de Gestor de pestañas"
   },
-  "statusNoArchivedTabs": {
-    "message": "No se archivó ninguna pestaña"
+  "settingsSubtitle": {
+    "message": "Las reglas se aplican a todas las ventanas normales. Los cambios se guardan solos."
   },
-  "summaryArchivedTabs": {
-    "message": "Se archivaron $ARCHIVED$ pestañas inactivas y se cerraron $CLOSED$ pestañas de la ventana.",
-    "placeholders": {
-      "archived": {
-        "content": "$1"
-      },
-      "closed": {
-        "content": "$2"
-      }
-    }
+  "idleSuspensionTitle": {
+    "message": "Suspensión por inactividad"
   },
-  "summaryNoArchivedTabs": {
-    "message": "Ninguna pestaña cumplía las reglas de archivado."
-  },
-  "autoArchiveRunStats": {
-    "message": "Último autoarchivo: analizadas $SCANNED$, archivadas $ARCHIVED$, omitidas $SKIPPED$",
-    "placeholders": {
-      "scanned": {
-        "content": "$1"
-      },
-      "archived": {
-        "content": "$2"
-      },
-      "skipped": {
-        "content": "$3"
-      }
-    }
-  },
-  "autoArchiveCountdown": {
-    "message": "Siguiente en $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSavedTabs": {
-    "message": "$COUNT$ pestañas guardadas",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSnapshotSaved": {
-    "message": "Instantánea guardada"
-  },
-  "summarySnapshotSaved": {
-    "message": "Se guardó una instantánea con $COUNT$ pestañas.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotSavedFallback": {
-    "message": "Instantánea guardada."
-  },
-  "summaryAutoGroupEnabled": {
-    "message": "Autoagrupado activado. Se agruparon $ATTACHED$ pestañas, se crearon $CREATED$ grupos y se fusionaron $MERGED$ grupos duplicados.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryAutoGroupDisabled": {
-    "message": "Autoagrupado desactivado. Los grupos existentes no cambiaron."
-  },
-  "statusAutoGroupOn": {
-    "message": "Autoagrupado activado"
-  },
-  "statusAutoGroupOff": {
-    "message": "Autoagrupado desactivado"
-  },
-  "autoArchiveEveryLabel": {
-    "message": "Intervalo de archivado autom?tico"
-  },
-  "nextBackgroundScanIn": {
-    "message": "Siguiente escaneo en $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "modesTitle": {
-    "message": "Modos"
-  },
-  "modesSubtitle": {
-    "message": "Activa aqu? los comportamientos continuos para que el panel los gestione en segundo plano."
-  },
-  "actionsTitle": {
-    "message": "Acciones"
-  },
-  "actionsSubtitle": {
-    "message": "Ejecuta una limpieza u organizaci?n puntual cuando la necesites."
-  },
-  "tooltipAutoArchiveToggle": {
-    "message": "Activa o desactiva el archivado autom?tico en segundo plano."
-  },
-  "summaryAutoArchiveEnabled": {
-    "message": "Archivado autom?tico activado. El panel archivar? las pesta?as v?lidas seg?n su horario."
-  },
-  "summaryAutoArchiveDisabled": {
-    "message": "Archivado autom?tico desactivado. El archivado en segundo plano se detendr?."
-  },
-  "autoSuspendTitle": {
-    "message": "Suspender pesta?as inactivas autom?ticamente"
+  "idleSuspensionHint": {
+    "message": "Suspende las pestañas que llevan tiempo sin usarse. Conservan su lugar y se recargan al volver."
   },
   "autoSuspendText": {
-    "message": "Ejecuta la suspensi?n de pesta?as inactivas autom?ticamente durante los escaneos en segundo plano."
+    "message": "Se ejecuta en segundo plano cada minuto y revisa todas las ventanas."
   },
-  "tooltipAutoSuspendToggle": {
-    "message": "Activa o desactiva la suspensi?n autom?tica de pesta?as inactivas durante los escaneos en segundo plano."
+  "suspendTabsIdleFor": {
+    "message": "Suspender pestañas inactivas durante"
   },
-  "statusAutoSuspendOn": {
-    "message": "Suspensi?n autom?tica activada"
+  "minutes": {
+    "message": "minutos"
   },
-  "statusAutoSuspendOff": {
-    "message": "Suspensi?n autom?tica desactivada"
+  "presetsLabel": {
+    "message": "Ajustes rápidos"
   },
-  "summaryAutoSuspendEnabled": {
-    "message": "La suspensi?n autom?tica est? activada. Las pesta?as inactivas se congelar?n durante los escaneos en segundo plano."
+  "presetLight": {
+    "message": "Suave · 60 min"
   },
-  "summaryAutoSuspendDisabled": {
-    "message": "La suspensi?n autom?tica est? desactivada. Las pesta?as inactivas solo se congelar?n cuando la ejecutes manualmente."
+  "presetBalanced": {
+    "message": "Equilibrado · 20 min"
+  },
+  "presetAggressive": {
+    "message": "Agresivo · 10 min"
+  },
+  "groupingTitle": {
+    "message": "Agrupación de pestañas"
+  },
+  "groupingHint": {
+    "message": "Las pestañas del mismo sitio se agrupan solas. Los grupos que crees o renombres no se tocan."
+  },
+  "autoArchiveToggleTitle": {
+    "message": "Archivar pestañas inactivas automáticamente"
+  },
+  "autoArchiveText": {
+    "message": "Las pestañas archivadas se guardan en «Guardado» del panel lateral."
+  },
+  "rulesTitle": {
+    "message": "Reglas de limpieza"
+  },
+  "rulesHint": {
+    "message": "Estas reglas se aplican a suspender, archivar y las acciones rápidas."
+  },
+  "includePinnedTitle": {
+    "message": "Incluir pestañas fijadas"
+  },
+  "includePinnedText": {
+    "message": "Permite suspender o archivar pestañas fijadas. Desactivado por defecto."
+  },
+  "languageLabel": {
+    "message": "Idioma"
+  },
+  "languageSystem": {
+    "message": "Seguir al navegador"
+  },
+  "languageEnglish": {
+    "message": "English"
+  },
+  "languageChinese": {
+    "message": "简体中文"
+  },
+  "languageJapanese": {
+    "message": "日本語"
+  },
+  "languageSpanish": {
+    "message": "Español"
+  },
+  "languageKorean": {
+    "message": "한국어"
+  },
+  "languageFrench": {
+    "message": "Français"
+  },
+  "appearanceTitle": {
+    "message": "Apariencia e idioma"
+  },
+  "appearanceHint": {
+    "message": "Elige cómo se ve Tab Manager y el idioma que usa."
+  },
+  "themeLabel": {
+    "message": "Tema"
+  },
+  "themeSystem": {
+    "message": "Sistema"
+  },
+  "themeLight": {
+    "message": "Claro"
+  },
+  "themeDark": {
+    "message": "Oscuro"
+  },
+  "themeToggleDark": {
+    "message": "Cambiar al modo oscuro"
+  },
+  "themeToggleLight": {
+    "message": "Cambiar al modo claro"
+  },
+  "whitelistTitle": {
+    "message": "Sitios que nunca se tocan"
+  },
+  "whitelistHint": {
+    "message": "Escribe un dominio como example.com. Incluye sus subdominios. Nunca se suspenden ni archivan."
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com"
+  },
+  "addDomain": {
+    "message": "Añadir"
+  },
+  "emptyWhitelist": {
+    "message": "Aún no hay sitios en la lista blanca."
+  },
+  "invalidDomain": {
+    "message": "Escribe un dominio válido, como example.com"
+  },
+  "duplicateDomain": {
+    "message": "Ese sitio ya está en la lista."
+  },
+  "remove": {
+    "message": "Quitar"
+  },
+  "removeDomain": {
+    "message": "Quitar $1"
+  },
+  "aboutTitle": {
+    "message": "Acerca de"
+  },
+  "aboutText": {
+    "message": "Gestor de pestañas mantiene tu navegador ordenado: busca y gestiona pestañas desde el panel lateral, agrúpalas por sitio y deja que las inactivas se suspendan o pasen al archivo."
+  },
+  "aboutShortcuts": {
+    "message": "Atajos del panel: Ctrl/Cmd+clic selecciona, ↑/↓ recorre resultados, Espacio selecciona, Intro abre y Esc limpia."
+  },
+  "toastSaved": {
+    "message": "Guardado"
+  },
+  "toastDomainAdded": {
+    "message": "$1 añadido"
+  },
+  "toastDomainRemoved": {
+    "message": "$1 quitado"
   }
 }

@@ -3,341 +3,241 @@
     "message": "タブマネージャー"
   },
   "appDescription": {
-    "message": "アイドル状態のタブを停止し、重複タブを閉じ、ドメインごとにグループ化し、スナップショットを保存します。"
+    "message": "サイドパネルでタブを検索・整理・グループ化し、アイドルタブを休止・アーカイブします。"
   },
   "panelTitle": {
-    "message": "タブマネージャー パネル"
-  },
-  "settingsTitle": {
-    "message": "タブマネージャー 設定"
-  },
-  "heroBadgePanel": {
-    "message": "サイドパネル"
-  },
-  "heroBadgeSettings": {
-    "message": "設定"
-  },
-  "heroCurrentState": {
-    "message": "現在の状態"
-  },
-  "heroTagline": {
-    "message": "タブが多いブラウジングでも、集中しやすいタブ管理を。"
-  },
-  "heroSettingsDescription": {
-    "message": "集中、グループ化、アーカイブ、メモリ節約ルールをまとめて設定します。"
+    "message": "タブマネージャー"
   },
   "openSettings": {
-    "message": "設定を開く"
-  },
-  "tooltipOpenSettings": {
-    "message": "詳細な設定ページを開きます。"
-  },
-  "controlCenter": {
-    "message": "コントロールセンター"
-  },
-  "SearchTitle": {
-    "message": "検索&グループ化"
-  },
-  "SearchSubtitle": {
-    "message": "タブを検索して、グループ化します。"
-  },
-  "recentActionsDefault": {
-    "message": "最近の操作はここに表示されます。"
-  },
-  "quickActionsTitle": {
-    "message": "クイックアクション"
-  },
-  "quickActionsSubtitle": {
-    "message": "すばやく整理、クリーンアップ、空き容量回復。"
-  },
-  "autoGroupLabel": {
-    "message": "ドメインごとに自動グループ化"
-  },
-  "tooltipAutoGroupToggle": {
-    "message": "新しいタブの自動グループ化を切り替えます。"
-  },
-  "suspendIdleTabs": {
-    "message": "アイドルタブを停止"
-  },
-  "tooltipSuspendIdleTabs": {
-    "message": "制限時間を超えたアイドルタブを停止します。"
-  },
-  "group": {
-    "message": "グループ化"
-  },
-  "groupColor": {
-    "message": "グループ色"
-  },
-  "groupByDomain": {
-    "message": "ドメインでグループ化"
-  },
-  "tooltipGroupByDomain": {
-    "message": "このウィンドウのタブをドメインごとにグループ化します。"
-  },
-  "ungroupTabs": {
-    "message": "グループ解除"
-  },
-  "tooltipUngroupTabs": {
-    "message": "グループ化されたタブをすべて解除します。"
-  },
-  "closeDuplicates": {
-    "message": "重複タブを閉じる"
-  },
-  "tooltipCloseDuplicates": {
-    "message": "同じ URL の重複タブを閉じます。"
-  },
-  "archiveIdleTabs": {
-    "message": "他のタブをアーカイブ"
-  },
-  "tooltipArchiveIdleTabs": {
-    "message": "現在のウィンドウでアクティブでないタブをまとめてアーカイブし、ウィンドウから取り除きます。"
-  },
-  "quickActionsHint": {
-    "message": "ホワイトリストのドメインは、フォーカスや停止中もアクティブなままです。"
-  },
-  "snapshotsTitle": {
-    "message": "スナップショット"
-  },
-  "snapshotsSubtitle": {
-    "message": "作業を切り替える前に現在のワークスペースを保存します。"
-  },
-  "saveCurrentTabs": {
-    "message": "現在のタブを保存"
-  },
-  "tooltipSaveCurrentTabs": {
-    "message": "現在のタブを復元可能なスナップショットとして保存します。"
-  },
-  "archiveTitle": {
-    "message": "アーカイブ"
-  },
-  "archiveSubtitle": {
-    "message": "アイドルタブを一時的に移動し、あとで復元できます。"
-  },
-  "footerTip": {
-    "message": "ヒント: アクティブに保ちたいドメインは設定 -> ホワイトリストに追加してください。"
-  },
-  "settingsChipSuspend": {
-    "message": "停止"
-  },
-  "settingsChipArchive": {
-    "message": "アーカイブ"
-  },
-  "settingsChipGrouping": {
-    "message": "グループ"
-  },
-  "summaryLabel": {
     "message": "設定"
   },
-  "summaryTitle": {
-    "message": "ブラウザの標準ワークフローを設定"
+  "viewTabs": {
+    "message": "タブ"
   },
-  "summaryText": {
-    "message": "まずはプリセットで素早く始め、その後に集中・整理・アーカイブのルールを細かく調整できます。"
+  "viewAutomate": {
+    "message": "自動化"
   },
-  "saveHintInitial": {
-    "message": "ほとんどの設定は自動で保存されます。"
+  "viewSaved": {
+    "message": "保存済み"
   },
-  "saveHintWhitelistDirty": {
-    "message": "ホワイトリストの変更はまだ保存されていません。"
+  "searchPlaceholder": {
+    "message": "タイトルやサイトでタブを検索"
   },
-  "saveHintAutosaved": {
-    "message": "自動更新されました。"
+  "searchClear": {
+    "message": "検索をクリア"
   },
-  "saveHintWhitelistSaved": {
-    "message": "ホワイトリストを保存しました。"
+  "scopeWindow": {
+    "message": "このウィンドウ"
   },
-  "languageTitle": {
-    "message": "言語"
+  "scopeAll": {
+    "message": "すべてのウィンドウ"
   },
-  "languageHint": {
-    "message": "サイドパネルと設定ページの表示言語を選択します。"
+  "hintNavigate": {
+    "message": "移動"
   },
-  "languageLabel": {
-    "message": "表示言語"
+  "hintOpen": {
+    "message": "開く"
   },
-  "languageSystem": {
-    "message": "システムに従う"
+  "hintSelect": {
+    "message": "選択"
   },
-  "languageEnglish": {
-    "message": "英語"
+  "hintClear": {
+    "message": "クリア"
   },
-  "languageChinese": {
-    "message": "簡体字中国語"
+  "selectAllVisible": {
+    "message": "すべて選択"
   },
-  "languageJapanese": {
-    "message": "日本語"
+  "bulkClear": {
+    "message": "クリア"
   },
-  "languageSpanish": {
-    "message": "スペイン語"
+  "bulkGroup": {
+    "message": "グループ化"
   },
-  "languageKorean": {
-    "message": "韓国語"
+  "bulkArchive": {
+    "message": "アーカイブ"
   },
-  "languageFrench": {
-    "message": "フランス語"
+  "bulkClose": {
+    "message": "閉じる"
   },
-  "idleSuspensionTitle": {
-    "message": "アイドル停止"
+  "groupNamePlaceholder": {
+    "message": "グループ名"
   },
-  "idleSuspensionHint": {
-    "message": "非アクティブタブをどの程度積極的に停止するかを選びます。"
+  "colorBlue": {
+    "message": "青"
   },
-  "presetLight": {
-    "message": "軽め（60分）"
+  "colorCyan": {
+    "message": "シアン"
   },
-  "presetBalanced": {
-    "message": "標準（20分）"
+  "colorGreen": {
+    "message": "緑"
   },
-  "presetAggressive": {
-    "message": "強め（10分）"
+  "colorYellow": {
+    "message": "黄"
   },
-  "suspendTabsIdleFor": {
-    "message": "タブを停止するまでのアイドル時間"
+  "colorOrange": {
+    "message": "オレンジ"
   },
-  "minutes": {
+  "colorRed": {
+    "message": "赤"
+  },
+  "colorPink": {
+    "message": "ピンク"
+  },
+  "colorPurple": {
+    "message": "紫"
+  },
+  "colorGrey": {
+    "message": "グレー"
+  },
+  "groupCancel": {
+    "message": "キャンセル"
+  },
+  "groupCreate": {
+    "message": "グループを作成"
+  },
+  "automationTitle": {
+    "message": "自動化"
+  },
+  "autoSuspendTitle": {
+    "message": "アイドルタブを休止"
+  },
+  "autoSuspendDesc": {
+    "message": "長く使っていないタブを休止してメモリを解放します。戻ると再読み込みされます。"
+  },
+  "idleForLabel": {
+    "message": "休止までの時間"
+  },
+  "minutesUnit": {
     "message": "分"
   },
   "autoGroupTitle": {
-    "message": "ドメインごとに自動グループ化"
+    "message": "サイトごとにグループ化"
   },
-  "autoGroupText": {
-    "message": "新しいタブは、同じウィンドウ内の同一ドメイングループに参加します。"
-  },
-  "includePinnedTitle": {
-    "message": "固定タブを含める"
-  },
-  "includePinnedText": {
-    "message": "固定タブも整理ルールの対象にします。"
+  "autoGroupDesc": {
+    "message": "新しいタブは自動的に同じサイトのグループにまとめられます。"
   },
   "autoArchiveTitle": {
-    "message": "自動アーカイブ"
+    "message": "アイドルタブをアーカイブ"
   },
-  "autoArchiveHint": {
-    "message": "長時間アイドルのタブを、停止ではなくウィンドウ外へ移動します。"
+  "autoArchiveDesc": {
+    "message": "長く使っていないタブを閉じて「保存済み」に残し、後から元に戻せます。"
   },
-  "enableAutoArchiveTitle": {
-    "message": "アイドルタブを自動アーカイブ"
+  "archiveAfterLabel": {
+    "message": "アーカイブまでの時間"
   },
-  "enableAutoArchiveText": {
-    "message": "アーカイブしたタブは後でサイドパネルから復元できます。"
+  "cleanupTitle": {
+    "message": "このウィンドウを整理"
   },
-  "archiveTabsIdleFor": {
-    "message": "タブをアーカイブするまでのアイドル時間"
+  "actionSuspendNow": {
+    "message": "アイドルを休止"
   },
-  "whitelistTitle": {
-    "message": "ホワイトリストドメイン"
+  "actionArchiveNow": {
+    "message": "アイドルをアーカイブ"
   },
-  "whitelistHint": {
-    "message": "1 行に 1 ドメイン。集中、停止、アーカイブ中もこれらはアクティブのままです。"
+  "actionGroupNow": {
+    "message": "サイトごとにグループ化"
   },
-  "whitelistAddPlaceholder": {
-    "message": "example.com"
+  "actionDedupeNow": {
+    "message": "重複を閉じる"
   },
-  "addDomain": {
-    "message": "ドメインを追加"
+  "cleanupHint": {
+    "message": "ワンクリック操作はこのウィンドウのみに適用され、ホワイトリストとピン留めの設定に従います。"
   },
-  "emptyWhitelist": {
-    "message": "ホワイトリストのドメインはまだありません。"
+  "actionUngroupAll": {
+    "message": "すべてのグループを解除"
   },
-  "whitelistPlaceholder": {
-    "message": "example.com\nnews.ycombinator.com"
+  "settingsLink": {
+    "message": "すべての設定・ホワイトリスト・言語"
   },
-  "saveBarTitle": {
-    "message": "すべての変更を適用"
+  "savedSnapshots": {
+    "message": "スナップショット"
   },
-  "saveBarText": {
-    "message": "このページの設定をすべて保存します。集中、グループ化、アーカイブ、ホワイトリストを含みます。"
+  "savedArchive": {
+    "message": "アーカイブ"
   },
-  "whitelistSaveTitle": {
-    "message": "ホワイトリストの変更を保存"
+  "snapshotsHint": {
+    "message": "このウィンドウのタブをスナップショットとして保存し、必要なときに復元できます。"
   },
-  "whitelistSaveText": {
-    "message": "ホワイトリストはまとめて編集できるよう、個別に保存されます。"
+  "saveWindowTabs": {
+    "message": "このウィンドウを保存"
   },
-  "saveWhitelist": {
-    "message": "ホワイトリストを保存"
+  "archivePanelHint": {
+    "message": "アーカイブされたタブは、復元するまでここに保持されます。"
   },
-  "saveSettings": {
-    "message": "設定を保存"
+  "summaryStats": {
+    "message": "$1 個のタブ · $2 個のグループ · $3 個休止中"
   },
-  "statusReady": {
-    "message": "準備完了"
+  "visibleCount": {
+    "message": "$1 / $2 個のタブを表示"
   },
-  "stateOn": {
-    "message": "オン"
+  "badgeGroupFallback": {
+    "message": "グループ"
   },
-  "stateOff": {
-    "message": "オフ"
+  "selectTabAria": {
+    "message": "「$1」を選択"
   },
-  "statsFormat": {
-    "message": "$TABS$ タブ | $GROUPS$ グループ",
-    "placeholders": {
-      "tabs": {
-        "content": "$1"
-      },
-      "groups": {
-        "content": "$2"
-      }
-    }
+  "tabUntitled": {
+    "message": "無題"
   },
-  "settingsMetaFormat": {
-    "message": "アイドル $IDLE$分 | $GROUP$ | $ARCHIVE$ | ホワイトリスト $COUNT$",
-    "placeholders": {
-      "idle": {
-        "content": "$1"
-      },
-      "group": {
-        "content": "$2"
-      },
-      "archive": {
-        "content": "$3"
-      },
-      "count": {
-        "content": "$4"
-      }
-    }
+  "badgeActive": {
+    "message": "アクティブ"
   },
-  "metaAutoGroupOn": {
-    "message": "自動グループ化 オン"
+  "badgePinned": {
+    "message": "ピン留め"
   },
-  "metaAutoGroupOff": {
-    "message": "自動グループ化 オフ"
+  "badgeSleeping": {
+    "message": "休止中"
   },
-  "metaAutoArchiveOn": {
-    "message": "自動アーカイブ オン"
+  "windowBadge": {
+    "message": "ウィンドウ $1"
   },
-  "metaAutoArchiveOff": {
-    "message": "自動アーカイブ オフ"
+  "windowBadgeTitle": {
+    "message": "ウィンドウ $1 内"
   },
-  "emptySnapshots": {
-    "message": "まだスナップショットはありません。"
+  "closeTabAria": {
+    "message": "「$1」を閉じる"
   },
-  "emptyArchives": {
-    "message": "まだアーカイブはありません。"
+  "emptyNoResults": {
+    "message": "検索に一致するタブはありません。"
   },
-  "snapshotSavedAt": {
-    "message": "$DATE$ に保存",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "emptyNoTabs": {
+    "message": "このウィンドウに開いているタブはありません。"
   },
-  "archiveSavedAt": {
-    "message": "$DATE$ にアーカイブ",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "selectionCount": {
+    "message": "$1 個選択中"
   },
-  "tabsCount": {
-    "message": "$COUNT$ タブ",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "bulkGroupMixed": {
+    "message": "グループ化するタブは同じウィンドウにある必要があります。"
+  },
+  "newGroupDefault": {
+    "message": "新しいグループ"
+  },
+  "toastGroupedCreated": {
+    "message": "$2 個のタブを「$1」としてグループ化しました"
+  },
+  "tabFocusError": {
+    "message": "そのタブに切り替えられませんでした。"
+  },
+  "scanNext": {
+    "message": "次のスキャンまで $1"
+  },
+  "scanLast": {
+    "message": "前回のスキャン $1 · 休止 $2 · アーカイブ $3"
+  },
+  "scanNever": {
+    "message": "最初のスキャンを待っています。"
+  },
+  "toastUngrouped": {
+    "message": "$1 個のタブのグループを解除しました"
+  },
+  "toastUngroupedNone": {
+    "message": "グループ化されたタブはありません"
+  },
+  "tabsCountShort": {
+    "message": "$1 個のタブ"
+  },
+  "moreTabs": {
+    "message": "他 $1 個"
   },
   "restore": {
     "message": "復元"
@@ -345,299 +245,262 @@
   "delete": {
     "message": "削除"
   },
-  "saving": {
-    "message": "保存中..."
+  "emptySnapshotsTitle": {
+    "message": "スナップショットはまだありません"
   },
-  "saved": {
-    "message": "保存済み"
+  "emptySnapshotsDesc": {
+    "message": "このウィンドウを保存すると、後から復元できるスナップショットとしてタブを残せます。"
   },
-  "statusSnapshotRestored": {
-    "message": "スナップショットを復元しました"
+  "snapshotTitle": {
+    "message": "スナップショット · $1"
   },
-  "summarySnapshotRestored": {
-    "message": "スナップショットから $COUNT$ 個のタブを復元しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "emptyArchiveTitle": {
+    "message": "アーカイブは空です"
   },
-  "summarySnapshotRestoredFallback": {
-    "message": "スナップショットを復元しました。"
+  "emptyArchiveDesc": {
+    "message": "アーカイブしたタブや自動でアーカイブされたタブがここに表示されます。"
   },
-  "summarySnapshotDeleted": {
-    "message": "スナップショットを削除しました。"
+  "archiveTitle": {
+    "message": "アーカイブ · $1"
   },
-  "statusSnapshotDeleted": {
-    "message": "スナップショットを削除"
+  "confirmDelete": {
+    "message": "削除を確定"
   },
-  "statusArchiveRestored": {
-    "message": "アーカイブを復元しました"
+  "toastSnapshotRestored": {
+    "message": "$1 個のタブを復元しました"
   },
-  "summaryArchiveRestored": {
-    "message": "アーカイブ済みの $COUNT$ 個のタブを復元しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastArchiveRestored": {
+    "message": "$1 個のタブを復元しました"
   },
-  "summaryArchiveRestoredFallback": {
-    "message": "アーカイブを復元しました。"
+  "toastSnapshotDeleted": {
+    "message": "スナップショットを削除しました"
   },
-  "summaryArchiveDeleted": {
-    "message": "アーカイブを削除しました。"
+  "toastArchiveDeleted": {
+    "message": "アーカイブを削除しました"
   },
-  "statusArchiveDeleted": {
-    "message": "アーカイブを削除"
+  "toastArchivedTabs": {
+    "message": "$1 個のタブをアーカイブしました"
   },
-  "statusSuspending": {
-    "message": "アイドルタブを停止中..."
+  "toastClosedTabs": {
+    "message": "$1 個のタブを閉じました"
   },
-  "statusSuspendedTabs": {
-    "message": "$COUNT$ 個のタブを停止",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoSuspendOn": {
+    "message": "自動休止をオンにしました"
   },
-  "statusNoIdleTabs": {
-    "message": "アイドルタブはありません"
+  "toastAutoSuspendOff": {
+    "message": "自動休止をオフにしました"
   },
-  "summarySuspendedTabs": {
-    "message": "現在のしきい値に基づき、$COUNT$ 個のアイドルタブを停止しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoGroupOn": {
+    "message": "自動グループ化をオンにしました"
   },
-  "summaryNoSuspendedTabs": {
-    "message": "停止対象のタブはありませんでした。"
+  "toastAutoGroupOff": {
+    "message": "自動グループ化をオフにしました"
   },
-  "statusGrouping": {
-    "message": "グループ化中..."
+  "toastAutoArchiveOn": {
+    "message": "自動アーカイブをオンにしました"
   },
-  "statusTabsGrouped": {
-    "message": "タブをグループ化しました"
+  "toastAutoArchiveOff": {
+    "message": "自動アーカイブをオフにしました"
   },
-  "statusNoGroupingChanges": {
-    "message": "グループ変更なし"
+  "toastIdleMinutes": {
+    "message": "アイドル $1 分で休止"
   },
-  "summaryGroupingChanged": {
-    "message": "$ATTACHED$ 個のタブを整理し、$CREATED$ 個のグループを作成、重複グループを $MERGED$ 個統合しました。",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
+  "toastArchiveMinutes": {
+    "message": "アイドル $1 分でアーカイブ"
   },
-  "summaryGroupingClean": {
-    "message": "すでにきれいにグループ化されています。"
+  "toastSuspended": {
+    "message": "$1 個のタブを休止しました"
   },
-  "statusUngrouping": {
-    "message": "グループ解除中..."
+  "toastNoIdle": {
+    "message": "$1 分以上アイドルのタブはありません"
   },
-  "statusUngroupedTabs": {
-    "message": "$COUNT$ 個のタブをグループ解除",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastGroupDone": {
+    "message": "サイトごとにグループ化しました"
   },
-  "statusNoGroupedTabs": {
-    "message": "グループ化されたタブはありません"
+  "toastGroupNone": {
+    "message": "すべてのタブはすでにグループ化されています"
   },
-  "summaryUngroupedTabs": {
-    "message": "$COUNT$ 個のタブをグループから外しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastDedupe": {
+    "message": "重複タブを $1 個閉じました"
   },
-  "summaryNoUngroupedTabs": {
-    "message": "解除するグループはありませんでした。"
+  "toastDedupeNone": {
+    "message": "重複タブは見つかりませんでした"
   },
-  "statusClosingDuplicates": {
-    "message": "重複タブを閉じています..."
+  "confirmUngroup": {
+    "message": "もう一度クリックですべてのグループを解除"
   },
-  "statusClosedDuplicates": {
-    "message": "$COUNT$ 個の重複タブを閉じました",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastSnapshotSaved": {
+    "message": "$1 個のタブをスナップショットとして保存しました"
   },
-  "statusNoDuplicates": {
-    "message": "重複タブはありません"
+  "errorNoTabs": {
+    "message": "タブが選択されていません"
   },
-  "summaryClosedDuplicates": {
-    "message": "$COUNT$ 個の重複タブを閉じ、各 URL は 1 つだけ残しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorNoArchivable": {
+    "message": "選択したタブはアーカイブできません"
   },
-  "summaryNoDuplicates": {
-    "message": "重複タブは見つかりませんでした。"
+  "errorNoTabsToSave": {
+    "message": "このウィンドウに保存できるタブはありません"
   },
-  "statusArchiving": {
-    "message": "アイドルタブをアーカイブ中..."
+  "errorMixedWindows": {
+    "message": "タブは同じウィンドウにある必要があります"
   },
-  "statusArchivedTabs": {
-    "message": "$COUNT$ 個のタブをアーカイブ",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorNotFound": {
+    "message": "項目はすでに存在しません"
   },
-  "statusNoArchivedTabs": {
-    "message": "アーカイブ対象のタブはありません"
+  "errorNoGroupable": {
+    "message": "ピン留めタブはグループ化できません"
   },
-  "summaryArchivedTabs": {
-    "message": "$ARCHIVED$ 個のアイドルタブをアーカイブし、ウィンドウから $CLOSED$ 個のタブを閉じました。",
-    "placeholders": {
-      "archived": {
-        "content": "$1"
-      },
-      "closed": {
-        "content": "$2"
-      }
-    }
+  "errorGeneric": {
+    "message": "問題が発生しました。もう一度お試しください。"
   },
-  "summaryNoArchivedTabs": {
-    "message": "アーカイブ条件に合うタブはありませんでした。"
+  "settingsTitle": {
+    "message": "タブマネージャー設定"
   },
-  "autoArchiveRunStats": {
-    "message": "直近の自動アーカイブ: スキャン $SCANNED$ / アーカイブ $ARCHIVED$ / スキップ $SKIPPED$",
-    "placeholders": {
-      "scanned": {
-        "content": "$1"
-      },
-      "archived": {
-        "content": "$2"
-      },
-      "skipped": {
-        "content": "$3"
-      }
-    }
+  "settingsSubtitle": {
+    "message": "ルールはすべての通常ウィンドウに適用されます。変更は自動保存されます。"
   },
-  "autoArchiveCountdown": {
-    "message": "次回まで $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
+  "idleSuspensionTitle": {
+    "message": "アイドル休止"
   },
-  "statusSavedTabs": {
-    "message": "$COUNT$ 個のタブを保存",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "statusSnapshotSaved": {
-    "message": "スナップショットを保存"
-  },
-  "summarySnapshotSaved": {
-    "message": "$COUNT$ 個のタブを含むスナップショットを保存しました。",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotSavedFallback": {
-    "message": "スナップショットを保存しました。"
-  },
-  "summaryAutoGroupEnabled": {
-    "message": "自動グループ化を有効にしました。$ATTACHED$ 個のタブを整理し、$CREATED$ 個のグループを作成、$MERGED$ 個の重複グループを統合しました。",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryAutoGroupDisabled": {
-    "message": "自動グループ化を無効にしました。既存グループはそのままです。"
-  },
-  "statusAutoGroupOn": {
-    "message": "自動グループ化 オン"
-  },
-  "statusAutoGroupOff": {
-    "message": "自動グループ化 オフ"
-  },
-  "autoArchiveEveryLabel": {
-    "message": "自動アーカイブの実行間隔"
-  },
-  "nextBackgroundScanIn": {
-    "message": "次回スキャンまで $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "modesTitle": {
-    "message": "モード"
-  },
-  "modesSubtitle": {
-    "message": "継続動作する機能をここにまとめ、バックグラウンドで処理します。"
-  },
-  "actionsTitle": {
-    "message": "アクション"
-  },
-  "actionsSubtitle": {
-    "message": "必要なときに一度だけ整理やクリーンアップを実行します。"
-  },
-  "tooltipAutoArchiveToggle": {
-    "message": "バックグラウンド自動アーカイブをオン/オフします。"
-  },
-  "summaryAutoArchiveEnabled": {
-    "message": "自動アーカイブを有効にしました。スケジュールに沿って対象タブをアーカイブします。"
-  },
-  "summaryAutoArchiveDisabled": {
-    "message": "自動アーカイブを無効にしました。バックグラウンド処理は停止します。"
-  },
-  "autoSuspendTitle": {
-    "message": "アイドルタブを自動停止"
+  "idleSuspensionHint": {
+    "message": "しばらく使っていないタブを休止します。位置はそのままで、戻ると再読み込みされます。"
   },
   "autoSuspendText": {
-    "message": "バックグラウンドスキャン時にアイドルタブの停止を自動実行します。"
+    "message": "バックグラウンドで毎分実行され、すべてのウィンドウを確認します。"
   },
-  "tooltipAutoSuspendToggle": {
-    "message": "バックグラウンドスキャン時の自動アイドル停止をオン/オフします。"
+  "suspendTabsIdleFor": {
+    "message": "この時間アイドルで休止"
   },
-  "statusAutoSuspendOn": {
-    "message": "自動停止オン"
+  "minutes": {
+    "message": "分"
   },
-  "statusAutoSuspendOff": {
-    "message": "自動停止オフ"
+  "presetsLabel": {
+    "message": "クイックプリセット"
   },
-  "summaryAutoSuspendEnabled": {
-    "message": "自動停止を有効にしました。バックグラウンドスキャン時にアイドルタブを停止します。"
+  "presetLight": {
+    "message": "軽め · 60 分"
   },
-  "summaryAutoSuspendDisabled": {
-    "message": "自動停止を無効にしました。アイドルタブは手動実行時のみ停止します。"
+  "presetBalanced": {
+    "message": "バランス · 20 分"
+  },
+  "presetAggressive": {
+    "message": "積極的 · 10 分"
+  },
+  "groupingTitle": {
+    "message": "タブのグループ化"
+  },
+  "groupingHint": {
+    "message": "同じサイトのタブを自動でまとめます。自分で作成・名前を変えたグループは変更されません。"
+  },
+  "autoArchiveToggleTitle": {
+    "message": "アイドルタブを自動アーカイブ"
+  },
+  "autoArchiveText": {
+    "message": "アーカイブしたタブはサイドパネルの「保存済み」に残ります。"
+  },
+  "rulesTitle": {
+    "message": "整理ルール"
+  },
+  "rulesHint": {
+    "message": "休止・アーカイブ・ワンクリック整理のすべてに適用されます。"
+  },
+  "includePinnedTitle": {
+    "message": "ピン留めタブを含める"
+  },
+  "includePinnedText": {
+    "message": "ピン留めタブも休止・アーカイブの対象にします。既定ではオフです。"
+  },
+  "languageLabel": {
+    "message": "言語"
+  },
+  "languageSystem": {
+    "message": "ブラウザに従う"
+  },
+  "languageEnglish": {
+    "message": "English"
+  },
+  "languageChinese": {
+    "message": "简体中文"
+  },
+  "languageJapanese": {
+    "message": "日本語"
+  },
+  "languageSpanish": {
+    "message": "Español"
+  },
+  "languageKorean": {
+    "message": "한국어"
+  },
+  "languageFrench": {
+    "message": "Français"
+  },
+  "appearanceTitle": {
+    "message": "外観と言語"
+  },
+  "appearanceHint": {
+    "message": "Tab Manager の見た目と言語を選択します。"
+  },
+  "themeLabel": {
+    "message": "テーマ"
+  },
+  "themeSystem": {
+    "message": "システム"
+  },
+  "themeLight": {
+    "message": "ライト"
+  },
+  "themeDark": {
+    "message": "ダーク"
+  },
+  "themeToggleDark": {
+    "message": "ダークモードに切り替える"
+  },
+  "themeToggleLight": {
+    "message": "ライトモードに切り替える"
+  },
+  "whitelistTitle": {
+    "message": "対象外のサイト"
+  },
+  "whitelistHint": {
+    "message": "example.com のようなドメインを入力します。サブドメインも含まれ、休止・アーカイブされません。"
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com"
+  },
+  "addDomain": {
+    "message": "追加"
+  },
+  "emptyWhitelist": {
+    "message": "ホワイトリストはまだありません。"
+  },
+  "invalidDomain": {
+    "message": "example.com のような有効なドメインを入力してください"
+  },
+  "duplicateDomain": {
+    "message": "そのサイトはすでにリストにあります。"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "removeDomain": {
+    "message": "$1 を削除"
+  },
+  "aboutTitle": {
+    "message": "この拡張について"
+  },
+  "aboutText": {
+    "message": "タブマネージャーはブラウザをすっきり保ちます。サイドパネルでタブを検索・管理し、サイトごとにグループ化し、アイドルタブを休止またはアーカイブできます。"
+  },
+  "aboutShortcuts": {
+    "message": "サイドパネルのショートカット：Ctrl/Cmd+クリックで選択、↑/↓ で移動、スペースで選択、Enter で開く、Esc でクリア。"
+  },
+  "toastSaved": {
+    "message": "保存しました"
+  },
+  "toastDomainAdded": {
+    "message": "$1 を追加しました"
+  },
+  "toastDomainRemoved": {
+    "message": "$1 を削除しました"
   }
 }

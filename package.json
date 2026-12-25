@@ -1,0 +1,11 @@
+{
+  "name": "tab-manager",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Chrome side panel tab manager extension",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node --check background.js && node --check i18n.js && node --check panel.js && node --check options.js"
+  }
+}

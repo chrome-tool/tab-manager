@@ -1,343 +1,243 @@
 {
   "appName": {
-    "message": "Gestionnaire d'onglets"
+    "message": "Gestionnaire d’onglets"
   },
   "appDescription": {
-    "message": "Suspend les onglets inactifs, ferme les doublons, regroupe par domaine et enregistre des instantanés."
+    "message": "Recherchez, organisez, regroupez, suspendez et archivez vos onglets depuis le panneau latéral."
   },
   "panelTitle": {
-    "message": "Panneau du gestionnaire d'onglets"
-  },
-  "settingsTitle": {
-    "message": "Paramètres du gestionnaire d'onglets"
-  },
-  "heroBadgePanel": {
-    "message": "Panneau latéral"
-  },
-  "heroBadgeSettings": {
-    "message": "Paramètres"
-  },
-  "heroCurrentState": {
-    "message": "État actuel"
-  },
-  "heroTagline": {
-    "message": "Un contrôle des onglets pensé pour rester concentré même avec beaucoup d'onglets."
-  },
-  "heroSettingsDescription": {
-    "message": "Configurez les règles de concentration, de regroupement, d'archivage et d'économie de mémoire dans tout le navigateur."
+    "message": "Gestionnaire d’onglets"
   },
   "openSettings": {
-    "message": "Ouvrir les paramètres"
+    "message": "Paramètres"
   },
-  "tooltipOpenSettings": {
-    "message": "Ouvrir la page complète des paramètres."
+  "viewTabs": {
+    "message": "Onglets"
   },
-  "controlCenter": {
-    "message": "Centre de contrôle"
+  "viewAutomate": {
+    "message": "Automatiser"
   },
-  "SearchTitle": {
-    "message": "Recherche"
+  "viewSaved": {
+    "message": "Enregistré"
   },
-  "SearchSubtitle": {
-    "message": "Recherchez des onglets ouverts par titre ou URL."
+  "searchPlaceholder": {
+    "message": "Rechercher par titre ou site"
   },
-  "recentActionsDefault": {
-    "message": "Les actions récentes apparaîtront ici."
+  "searchClear": {
+    "message": "Effacer la recherche"
   },
-  "quickActionsTitle": {
-    "message": "Actions rapides"
+  "scopeWindow": {
+    "message": "Cette fenêtre"
   },
-  "quickActionsSubtitle": {
-    "message": "Organisez, nettoyez et récupérez de l'espace rapidement."
+  "scopeAll": {
+    "message": "Toutes les fenêtres"
   },
-  "autoGroupLabel": {
-    "message": "Regrouper automatiquement par domaine"
+  "hintNavigate": {
+    "message": "Naviguer"
   },
-  "tooltipAutoGroupToggle": {
-    "message": "Active ou désactive le regroupement automatique des nouveaux onglets."
+  "hintOpen": {
+    "message": "Ouvrir"
   },
-  "suspendIdleTabs": {
-    "message": "Suspendre les onglets inactifs"
+  "hintSelect": {
+    "message": "Sélectionner"
   },
-  "tooltipSuspendIdleTabs": {
-    "message": "Suspend les onglets inactifs plus longtemps que votre limite."
+  "hintClear": {
+    "message": "Effacer"
   },
-  "group": {
+  "selectAllVisible": {
+    "message": "Tout sélectionner"
+  },
+  "bulkClear": {
+    "message": "Effacer"
+  },
+  "bulkGroup": {
     "message": "Grouper"
   },
-  "groupColor": {
-    "message": "Couleur du groupe"
+  "bulkArchive": {
+    "message": "Archiver"
   },
-  "groupByDomain": {
-    "message": "Regrouper par domaine"
+  "bulkClose": {
+    "message": "Fermer"
   },
-  "tooltipGroupByDomain": {
-    "message": "Regroupe les onglets de cette fenêtre par domaine."
+  "groupNamePlaceholder": {
+    "message": "Nom du groupe"
   },
-  "ungroupTabs": {
-    "message": "Dissocier les onglets"
+  "colorBlue": {
+    "message": "Bleu"
   },
-  "tooltipUngroupTabs": {
-    "message": "Supprime tous les groupes d'onglets."
+  "colorCyan": {
+    "message": "Cyan"
   },
-  "closeDuplicates": {
-    "message": "Fermer les doublons"
+  "colorGreen": {
+    "message": "Vert"
   },
-  "tooltipCloseDuplicates": {
-    "message": "Ferme les onglets en double avec la même URL."
+  "colorYellow": {
+    "message": "Jaune"
   },
-  "archiveIdleTabs": {
-    "message": "Archiver les autres onglets"
+  "colorOrange": {
+    "message": "Orange"
   },
-  "tooltipArchiveIdleTabs": {
-    "message": "Archive tous les onglets non actifs de la fenêtre actuelle et les retire de la fenêtre."
+  "colorRed": {
+    "message": "Rouge"
   },
-  "quickActionsHint": {
-    "message": "Les domaines de la liste blanche restent actifs pendant la concentration et la suspension."
+  "colorPink": {
+    "message": "Rose"
   },
-  "snapshotsTitle": {
-    "message": "Instantanés"
+  "colorPurple": {
+    "message": "Violet"
   },
-  "snapshotsSubtitle": {
-    "message": "Enregistrez l'espace de travail actuel avant de changer de contexte."
+  "colorGrey": {
+    "message": "Gris"
   },
-  "saveCurrentTabs": {
-    "message": "Enregistrer les onglets actuels"
+  "groupCancel": {
+    "message": "Annuler"
   },
-  "tooltipSaveCurrentTabs": {
-    "message": "Enregistre tous les onglets actuels comme instantané restaurable."
+  "groupCreate": {
+    "message": "Créer le groupe"
   },
-  "archiveTitle": {
-    "message": "Archive"
+  "automationTitle": {
+    "message": "Automatisation"
   },
-  "archiveSubtitle": {
-    "message": "Retirez temporairement les onglets inactifs et restaurez-les plus tard."
+  "autoSuspendTitle": {
+    "message": "Suspendre les onglets inactifs"
   },
-  "footerTip": {
-    "message": "Astuce : ajoutez vos domaines importants dans Paramètres -> Liste blanche."
+  "autoSuspendDesc": {
+    "message": "Met en veille les onglets inutilisés pour libérer de la mémoire. Ils se rechargent à votre retour."
   },
-  "settingsChipSuspend": {
-    "message": "Suspension"
+  "idleForLabel": {
+    "message": "Suspendre après"
   },
-  "settingsChipArchive": {
-    "message": "Archive"
-  },
-  "settingsChipGrouping": {
-    "message": "Regroupement"
-  },
-  "summaryLabel": {
-    "message": "Configuration"
-  },
-  "summaryTitle": {
-    "message": "Définissez votre flux de travail par défaut"
-  },
-  "summaryText": {
-    "message": "Commencez vite avec des préréglages, puis affinez les règles de concentration, de nettoyage et d'archivage."
-  },
-  "saveHintInitial": {
-    "message": "La plupart des réglages sont enregistrés automatiquement."
-  },
-  "saveHintWhitelistDirty": {
-    "message": "Les modifications de la liste blanche ne sont pas encore enregistrées."
-  },
-  "saveHintAutosaved": {
-    "message": "Mis à jour automatiquement."
-  },
-  "saveHintWhitelistSaved": {
-    "message": "Liste blanche enregistrée."
-  },
-  "languageTitle": {
-    "message": "Langue"
-  },
-  "languageHint": {
-    "message": "Choisissez la langue d'affichage du panneau latéral et de la page des paramètres."
-  },
-  "languageLabel": {
-    "message": "Langue de l'interface"
-  },
-  "languageSystem": {
-    "message": "Suivre le système"
-  },
-  "languageEnglish": {
-    "message": "Anglais"
-  },
-  "languageChinese": {
-    "message": "Chinois simplifié"
-  },
-  "languageJapanese": {
-    "message": "Japonais"
-  },
-  "languageSpanish": {
-    "message": "Espagnol"
-  },
-  "languageKorean": {
-    "message": "Coréen"
-  },
-  "languageFrench": {
-    "message": "Français"
-  },
-  "idleSuspensionTitle": {
-    "message": "Suspension des inactifs"
-  },
-  "idleSuspensionHint": {
-    "message": "Choisissez à quel point les onglets inactifs doivent être suspendus agressivement."
-  },
-  "presetLight": {
-    "message": "Léger (60 min)"
-  },
-  "presetBalanced": {
-    "message": "Équilibré (20 min)"
-  },
-  "presetAggressive": {
-    "message": "Agressif (10 min)"
-  },
-  "suspendTabsIdleFor": {
-    "message": "Suspendre les onglets inactifs pendant"
-  },
-  "minutes": {
-    "message": "minutes"
+  "minutesUnit": {
+    "message": "min"
   },
   "autoGroupTitle": {
-    "message": "Regrouper automatiquement les onglets par domaine"
+    "message": "Grouper par site"
   },
-  "autoGroupText": {
-    "message": "Les nouveaux onglets rejoignent un groupe existant du même domaine dans la même fenêtre."
-  },
-  "includePinnedTitle": {
-    "message": "Inclure les onglets épinglés"
-  },
-  "includePinnedText": {
-    "message": "Permet aux onglets épinglés de participer aux règles de nettoyage."
+  "autoGroupDesc": {
+    "message": "Les nouveaux onglets rejoignent automatiquement le groupe de leur site."
   },
   "autoArchiveTitle": {
-    "message": "Archivage automatique"
+    "message": "Archiver les onglets inactifs"
   },
-  "autoArchiveHint": {
-    "message": "Déplace les anciens onglets inactifs hors de la fenêtre au lieu de simplement les suspendre."
+  "autoArchiveDesc": {
+    "message": "Ferme les onglets inactifs et les conserve dans « Enregistré » pour les rouvrir plus tard."
   },
-  "enableAutoArchiveTitle": {
-    "message": "Activer l'archivage automatique des onglets inactifs"
+  "archiveAfterLabel": {
+    "message": "Archiver après"
   },
-  "enableAutoArchiveText": {
-    "message": "Les onglets archivés peuvent être restaurés plus tard depuis le panneau latéral."
+  "cleanupTitle": {
+    "message": "Nettoyer cette fenêtre"
   },
-  "archiveTabsIdleFor": {
-    "message": "Archiver les onglets inactifs pendant"
+  "actionSuspendNow": {
+    "message": "Suspendre les inactifs"
   },
-  "whitelistTitle": {
-    "message": "Domaines en liste blanche"
+  "actionArchiveNow": {
+    "message": "Archiver les inactifs"
   },
-  "whitelistHint": {
-    "message": "Un domaine par ligne. Ils restent actifs pendant la concentration, la suspension et l'archivage."
+  "actionGroupNow": {
+    "message": "Grouper par site"
   },
-  "whitelistAddPlaceholder": {
-    "message": "example.com"
+  "actionDedupeNow": {
+    "message": "Fermer les doublons"
   },
-  "addDomain": {
-    "message": "Ajouter un domaine"
+  "cleanupHint": {
+    "message": "Les actions rapides ne s’appliquent qu’à cette fenêtre et respectent la liste blanche et les onglets épinglés."
   },
-  "emptyWhitelist": {
-    "message": "Aucun domaine dans la liste blanche pour le moment."
+  "actionUngroupAll": {
+    "message": "Dégrouper tous les onglets"
   },
-  "whitelistPlaceholder": {
-    "message": "example.com\nnews.ycombinator.com"
+  "settingsLink": {
+    "message": "Paramètres, liste blanche et langue"
   },
-  "saveBarTitle": {
-    "message": "Appliquer tous les changements"
+  "savedSnapshots": {
+    "message": "Instantanés"
   },
-  "saveBarText": {
-    "message": "Enregistre tous les paramètres de cette page, y compris concentration, regroupement, archivage et liste blanche."
+  "savedArchive": {
+    "message": "Archives"
   },
-  "whitelistSaveTitle": {
-    "message": "Enregistrer les changements de la liste blanche"
+  "snapshotsHint": {
+    "message": "Enregistrez tous les onglets de cette fenêtre dans un instantané, puis restaurez-le quand vous voulez."
   },
-  "whitelistSaveText": {
-    "message": "La liste blanche est enregistrée séparément pour faciliter les modifications par lots."
+  "saveWindowTabs": {
+    "message": "Enregistrer cette fenêtre"
   },
-  "saveWhitelist": {
-    "message": "Enregistrer la liste blanche"
+  "archivePanelHint": {
+    "message": "Les onglets archivés restent ici jusqu’à leur restauration."
   },
-  "saveSettings": {
-    "message": "Enregistrer les paramètres"
+  "summaryStats": {
+    "message": "$1 onglets · $2 groupes · $3 en veille"
   },
-  "statusReady": {
-    "message": "Prêt"
+  "visibleCount": {
+    "message": "$1 sur $2 onglets"
   },
-  "stateOn": {
-    "message": "On"
+  "badgeGroupFallback": {
+    "message": "Groupe"
   },
-  "stateOff": {
-    "message": "Off"
+  "selectTabAria": {
+    "message": "Sélectionner $1"
   },
-  "statsFormat": {
-    "message": "$TABS$ onglets | $GROUPS$ groupes",
-    "placeholders": {
-      "tabs": {
-        "content": "$1"
-      },
-      "groups": {
-        "content": "$2"
-      }
-    }
+  "tabUntitled": {
+    "message": "Sans titre"
   },
-  "settingsMetaFormat": {
-    "message": "Inactivité $IDLE$ min | $GROUP$ | $ARCHIVE$ | Liste blanche $COUNT$",
-    "placeholders": {
-      "idle": {
-        "content": "$1"
-      },
-      "group": {
-        "content": "$2"
-      },
-      "archive": {
-        "content": "$3"
-      },
-      "count": {
-        "content": "$4"
-      }
-    }
+  "badgeActive": {
+    "message": "Actif"
   },
-  "metaAutoGroupOn": {
-    "message": "Regroupement auto activé"
+  "badgePinned": {
+    "message": "Épinglé"
   },
-  "metaAutoGroupOff": {
-    "message": "Regroupement auto désactivé"
+  "badgeSleeping": {
+    "message": "En veille"
   },
-  "metaAutoArchiveOn": {
-    "message": "Archivage auto activé"
+  "windowBadge": {
+    "message": "Fenêtre $1"
   },
-  "metaAutoArchiveOff": {
-    "message": "Archivage auto désactivé"
+  "windowBadgeTitle": {
+    "message": "Dans la fenêtre $1"
   },
-  "emptySnapshots": {
-    "message": "Aucun instantané pour le moment."
+  "closeTabAria": {
+    "message": "Fermer $1"
   },
-  "emptyArchives": {
-    "message": "Aucune archive pour le moment."
+  "emptyNoResults": {
+    "message": "Aucun onglet ne correspond à la recherche."
   },
-  "snapshotSavedAt": {
-    "message": "Enregistré $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "emptyNoTabs": {
+    "message": "Aucun onglet ouvert dans cette fenêtre."
   },
-  "archiveSavedAt": {
-    "message": "Archivé $DATE$",
-    "placeholders": {
-      "date": {
-        "content": "$1"
-      }
-    }
+  "selectionCount": {
+    "message": "$1 sélectionnés"
   },
-  "tabsCount": {
-    "message": "$COUNT$ onglets",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "bulkGroupMixed": {
+    "message": "Les onglets à grouper doivent être dans la même fenêtre."
+  },
+  "newGroupDefault": {
+    "message": "Nouveau groupe"
+  },
+  "toastGroupedCreated": {
+    "message": "$2 onglets groupés sous « $1 »"
+  },
+  "tabFocusError": {
+    "message": "Impossible d’activer cet onglet."
+  },
+  "scanNext": {
+    "message": "Prochaine analyse dans $1"
+  },
+  "scanLast": {
+    "message": "Dernière analyse à $1 · $2 suspendus · $3 archivés"
+  },
+  "scanNever": {
+    "message": "En attente de la première analyse."
+  },
+  "toastUngrouped": {
+    "message": "$1 onglets dégroupés"
+  },
+  "toastUngroupedNone": {
+    "message": "Aucun onglet groupé"
+  },
+  "tabsCountShort": {
+    "message": "$1 onglets"
+  },
+  "moreTabs": {
+    "message": "+$1 de plus"
   },
   "restore": {
     "message": "Restaurer"
@@ -345,299 +245,262 @@
   "delete": {
     "message": "Supprimer"
   },
-  "saving": {
-    "message": "Enregistrement..."
+  "emptySnapshotsTitle": {
+    "message": "Aucun instantané"
   },
-  "saved": {
-    "message": "Enregistré"
+  "emptySnapshotsDesc": {
+    "message": "Enregistrez cette fenêtre pour conserver ses onglets dans un instantané."
   },
-  "statusSnapshotRestored": {
-    "message": "Instantané restauré"
+  "snapshotTitle": {
+    "message": "Instantané · $1"
   },
-  "summarySnapshotRestored": {
-    "message": "$COUNT$ onglets ont été restaurés depuis un instantané.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "emptyArchiveTitle": {
+    "message": "Les archives sont vides"
   },
-  "summarySnapshotRestoredFallback": {
-    "message": "Instantané restauré."
+  "emptyArchiveDesc": {
+    "message": "Les onglets archivés apparaîtront ici."
   },
-  "summarySnapshotDeleted": {
-    "message": "Instantané supprimé."
+  "archiveTitle": {
+    "message": "Archivé · $1"
   },
-  "statusSnapshotDeleted": {
+  "confirmDelete": {
+    "message": "Confirmer"
+  },
+  "toastSnapshotRestored": {
+    "message": "$1 onglets restaurés"
+  },
+  "toastArchiveRestored": {
+    "message": "$1 onglets restaurés"
+  },
+  "toastSnapshotDeleted": {
     "message": "Instantané supprimé"
   },
-  "statusArchiveRestored": {
-    "message": "Archive restaurée"
-  },
-  "summaryArchiveRestored": {
-    "message": "$COUNT$ onglets archivés ont été restaurés.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summaryArchiveRestoredFallback": {
-    "message": "Archive restaurée."
-  },
-  "summaryArchiveDeleted": {
-    "message": "Archive supprimée."
-  },
-  "statusArchiveDeleted": {
+  "toastArchiveDeleted": {
     "message": "Archive supprimée"
   },
-  "statusSuspending": {
-    "message": "Suspension des onglets inactifs..."
+  "toastArchivedTabs": {
+    "message": "$1 onglets archivés"
   },
-  "statusSuspendedTabs": {
-    "message": "$COUNT$ onglets suspendus",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastClosedTabs": {
+    "message": "$1 onglets fermés"
   },
-  "statusNoIdleTabs": {
-    "message": "Aucun onglet inactif"
+  "toastAutoSuspendOn": {
+    "message": "Suspension auto activée"
   },
-  "summarySuspendedTabs": {
-    "message": "$COUNT$ onglets inactifs ont été suspendus selon votre seuil actuel.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastAutoSuspendOff": {
+    "message": "Suspension auto désactivée"
   },
-  "summaryNoSuspendedTabs": {
-    "message": "Aucun onglet ne répondait aux conditions de suspension."
+  "toastAutoGroupOn": {
+    "message": "Groupement auto activé"
   },
-  "statusGrouping": {
-    "message": "Regroupement..."
+  "toastAutoGroupOff": {
+    "message": "Groupement auto désactivé"
   },
-  "statusTabsGrouped": {
-    "message": "Onglets regroupés"
+  "toastAutoArchiveOn": {
+    "message": "Archivage auto activé"
   },
-  "statusNoGroupingChanges": {
-    "message": "Aucun changement de groupe"
+  "toastAutoArchiveOff": {
+    "message": "Archivage auto désactivé"
   },
-  "summaryGroupingChanged": {
-    "message": "$ATTACHED$ onglets regroupés, $CREATED$ groupes créés et $MERGED$ groupes en double fusionnés.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
+  "toastIdleMinutes": {
+    "message": "Suspension après $1 min"
   },
-  "summaryGroupingClean": {
-    "message": "Tout était déjà correctement regroupé."
+  "toastArchiveMinutes": {
+    "message": "Archivage après $1 min"
   },
-  "statusUngrouping": {
-    "message": "Dissociation..."
+  "toastSuspended": {
+    "message": "$1 onglets suspendus"
   },
-  "statusUngroupedTabs": {
-    "message": "$COUNT$ onglets dissociés",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastNoIdle": {
+    "message": "Aucun onglet inactif depuis $1 min"
   },
-  "statusNoGroupedTabs": {
-    "message": "Aucun onglet groupé"
+  "toastGroupDone": {
+    "message": "Onglets groupés par site"
   },
-  "summaryUngroupedTabs": {
-    "message": "$COUNT$ onglets ont été retirés de leurs groupes.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "toastGroupNone": {
+    "message": "Tout est déjà groupé"
   },
-  "summaryNoUngroupedTabs": {
-    "message": "Aucun onglet groupé à dissocier."
+  "toastDedupe": {
+    "message": "$1 onglets en double fermés"
   },
-  "statusClosingDuplicates": {
-    "message": "Fermeture des doublons..."
+  "toastDedupeNone": {
+    "message": "Aucun onglet en double"
   },
-  "statusClosedDuplicates": {
-    "message": "$COUNT$ doublons fermés",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "confirmUngroup": {
+    "message": "Cliquez encore pour dégrouper tous les onglets"
   },
-  "statusNoDuplicates": {
-    "message": "Aucun doublon"
+  "toastSnapshotSaved": {
+    "message": "$1 onglets enregistrés dans un instantané"
   },
-  "summaryClosedDuplicates": {
-    "message": "$COUNT$ onglets en double ont été fermés, une seule copie de chaque URL a été conservée.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorNoTabs": {
+    "message": "Aucun onglet sélectionné"
   },
-  "summaryNoDuplicates": {
-    "message": "Aucun onglet en double trouvé."
+  "errorNoArchivable": {
+    "message": "Les onglets sélectionnés ne peuvent pas être archivés"
   },
-  "statusArchiving": {
-    "message": "Archivage des onglets inactifs..."
+  "errorNoTabsToSave": {
+    "message": "Aucun onglet à enregistrer dans cette fenêtre"
   },
-  "statusArchivedTabs": {
-    "message": "$COUNT$ onglets archivés",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "errorMixedWindows": {
+    "message": "Les onglets doivent être dans la même fenêtre"
   },
-  "statusNoArchivedTabs": {
-    "message": "Aucun onglet archivé"
+  "errorNotFound": {
+    "message": "Cet élément n’existe plus"
   },
-  "summaryArchivedTabs": {
-    "message": "$ARCHIVED$ onglets inactifs ont été archivés et $CLOSED$ onglets ont été fermés dans la fenêtre.",
-    "placeholders": {
-      "archived": {
-        "content": "$1"
-      },
-      "closed": {
-        "content": "$2"
-      }
-    }
+  "errorNoGroupable": {
+    "message": "Les onglets épinglés ne peuvent pas être groupés"
   },
-  "summaryNoArchivedTabs": {
-    "message": "Aucun onglet ne répondait aux règles d'archivage."
+  "errorGeneric": {
+    "message": "Une erreur s’est produite. Veuillez réessayer."
   },
-  "autoArchiveRunStats": {
-    "message": "Dernier archivage auto : analysés $SCANNED$, archivés $ARCHIVED$, ignorés $SKIPPED$",
-    "placeholders": {
-      "scanned": {
-        "content": "$1"
-      },
-      "archived": {
-        "content": "$2"
-      },
-      "skipped": {
-        "content": "$3"
-      }
-    }
+  "settingsTitle": {
+    "message": "Paramètres du gestionnaire d’onglets"
   },
-  "autoArchiveCountdown": {
-    "message": "Prochain dans $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
+  "settingsSubtitle": {
+    "message": "Les règles s’appliquent à toutes les fenêtres normales. Les modifications sont enregistrées automatiquement."
   },
-  "statusSavedTabs": {
-    "message": "$COUNT$ onglets enregistrés",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
+  "idleSuspensionTitle": {
+    "message": "Suspension des onglets inactifs"
   },
-  "statusSnapshotSaved": {
-    "message": "Instantané enregistré"
-  },
-  "summarySnapshotSaved": {
-    "message": "Un instantané contenant $COUNT$ onglets a été enregistré.",
-    "placeholders": {
-      "count": {
-        "content": "$1"
-      }
-    }
-  },
-  "summarySnapshotSavedFallback": {
-    "message": "Instantané enregistré."
-  },
-  "summaryAutoGroupEnabled": {
-    "message": "Regroupement automatique activé. $ATTACHED$ onglets regroupés, $CREATED$ groupes créés et $MERGED$ groupes en double fusionnés.",
-    "placeholders": {
-      "attached": {
-        "content": "$1"
-      },
-      "created": {
-        "content": "$2"
-      },
-      "merged": {
-        "content": "$3"
-      }
-    }
-  },
-  "summaryAutoGroupDisabled": {
-    "message": "Regroupement automatique désactivé. Les groupes existants n'ont pas été modifiés."
-  },
-  "statusAutoGroupOn": {
-    "message": "Regroupement auto activé"
-  },
-  "statusAutoGroupOff": {
-    "message": "Regroupement auto désactivé"
-  },
-  "autoArchiveEveryLabel": {
-    "message": "Intervalle d'archivage automatique"
-  },
-  "nextBackgroundScanIn": {
-    "message": "Prochain scan dans $TIME$",
-    "placeholders": {
-      "time": {
-        "content": "$1"
-      }
-    }
-  },
-  "modesTitle": {
-    "message": "Modes"
-  },
-  "modesSubtitle": {
-    "message": "Gardez ici les comportements continus actifs et laissez le panneau les g?rer en arri?re-plan."
-  },
-  "actionsTitle": {
-    "message": "Actions"
-  },
-  "actionsSubtitle": {
-    "message": "Lancez un nettoyage ou une organisation ponctuelle quand vous en avez besoin."
-  },
-  "tooltipAutoArchiveToggle": {
-    "message": "Activer ou d?sactiver l'archivage automatique en arri?re-plan."
-  },
-  "summaryAutoArchiveEnabled": {
-    "message": "Archivage automatique activ?. Le panneau archivera les onglets ?ligibles selon son planning."
-  },
-  "summaryAutoArchiveDisabled": {
-    "message": "Archivage automatique d?sactiv?. L'archivage en arri?re-plan va s'arr?ter."
-  },
-  "autoSuspendTitle": {
-    "message": "Suspendre automatiquement les onglets inactifs"
+  "idleSuspensionHint": {
+    "message": "Met en veille les onglets inutilisés depuis un moment. Ils gardent leur place et se rechargent à votre retour."
   },
   "autoSuspendText": {
-    "message": "Ex?cute automatiquement la suspension des onglets inactifs pendant les scans en arri?re-plan."
+    "message": "S’exécute en arrière-plan chaque minute et vérifie toutes les fenêtres."
   },
-  "tooltipAutoSuspendToggle": {
-    "message": "Activer ou d?sactiver la suspension automatique des onglets inactifs pendant les scans en arri?re-plan."
+  "suspendTabsIdleFor": {
+    "message": "Suspendre les onglets inactifs depuis"
   },
-  "statusAutoSuspendOn": {
-    "message": "Suspension auto activ?e"
+  "minutes": {
+    "message": "minutes"
   },
-  "statusAutoSuspendOff": {
-    "message": "Suspension auto d?sactiv?e"
+  "presetsLabel": {
+    "message": "Préréglages rapides"
   },
-  "summaryAutoSuspendEnabled": {
-    "message": "La suspension automatique est activ?e. Les onglets inactifs seront gel?s pendant les scans en arri?re-plan."
+  "presetLight": {
+    "message": "Léger · 60 min"
   },
-  "summaryAutoSuspendDisabled": {
-    "message": "La suspension automatique est d?sactiv?e. Les onglets inactifs ne seront gel?s que lors d?une action manuelle."
+  "presetBalanced": {
+    "message": "Équilibré · 20 min"
+  },
+  "presetAggressive": {
+    "message": "Agressif · 10 min"
+  },
+  "groupingTitle": {
+    "message": "Groupement des onglets"
+  },
+  "groupingHint": {
+    "message": "Les onglets d’un même site peuvent être regroupés automatiquement. Les groupes que vous créez ou renommez ne sont jamais modifiés."
+  },
+  "autoArchiveToggleTitle": {
+    "message": "Archiver automatiquement les onglets inactifs"
+  },
+  "autoArchiveText": {
+    "message": "Les onglets archivés sont conservés dans « Enregistré » du panneau latéral."
+  },
+  "rulesTitle": {
+    "message": "Règles de nettoyage"
+  },
+  "rulesHint": {
+    "message": "Ces règles s’appliquent à la suspension, à l’archivage et aux actions rapides."
+  },
+  "includePinnedTitle": {
+    "message": "Inclure les onglets épinglés"
+  },
+  "includePinnedText": {
+    "message": "Autorise la suspension ou l’archivage des onglets épinglés. Désactivé par défaut."
+  },
+  "languageLabel": {
+    "message": "Langue"
+  },
+  "languageSystem": {
+    "message": "Suivre le navigateur"
+  },
+  "languageEnglish": {
+    "message": "English"
+  },
+  "languageChinese": {
+    "message": "简体中文"
+  },
+  "languageJapanese": {
+    "message": "日本語"
+  },
+  "languageSpanish": {
+    "message": "Español"
+  },
+  "languageKorean": {
+    "message": "한국어"
+  },
+  "languageFrench": {
+    "message": "Français"
+  },
+  "appearanceTitle": {
+    "message": "Apparence et langue"
+  },
+  "appearanceHint": {
+    "message": "Choisissez l’apparence de Tab Manager et la langue utilisée."
+  },
+  "themeLabel": {
+    "message": "Thème"
+  },
+  "themeSystem": {
+    "message": "Système"
+  },
+  "themeLight": {
+    "message": "Clair"
+  },
+  "themeDark": {
+    "message": "Sombre"
+  },
+  "themeToggleDark": {
+    "message": "Passer en mode sombre"
+  },
+  "themeToggleLight": {
+    "message": "Passer en mode clair"
+  },
+  "whitelistTitle": {
+    "message": "Sites à ne jamais toucher"
+  },
+  "whitelistHint": {
+    "message": "Saisissez un domaine comme example.com. Ses sous-domaines sont inclus. Ces sites ne sont jamais suspendus ni archivés."
+  },
+  "whitelistAddPlaceholder": {
+    "message": "example.com"
+  },
+  "addDomain": {
+    "message": "Ajouter"
+  },
+  "emptyWhitelist": {
+    "message": "Aucun site dans la liste blanche."
+  },
+  "invalidDomain": {
+    "message": "Saisissez un domaine valide, par exemple example.com"
+  },
+  "duplicateDomain": {
+    "message": "Ce site est déjà dans la liste."
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "removeDomain": {
+    "message": "Retirer $1"
+  },
+  "aboutTitle": {
+    "message": "À propos"
+  },
+  "aboutText": {
+    "message": "Gestionnaire d’onglets garde votre navigateur organisé : recherchez et gérez vos onglets depuis le panneau latéral, regroupez-les par site et laissez les onglets inactifs se mettre en veille ou rejoindre les archives."
+  },
+  "aboutShortcuts": {
+    "message": "Raccourcis du panneau : Ctrl/Cmd+clic sélectionne, ↑/↓ parcourt les résultats, Espace sélectionne, Entrée ouvre, Échap efface."
+  },
+  "toastSaved": {
+    "message": "Enregistré"
+  },
+  "toastDomainAdded": {
+    "message": "$1 ajouté"
+  },
+  "toastDomainRemoved": {
+    "message": "$1 retiré"
   }
 }

@@ -3,235 +3,203 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="options.css" />
     <title data-i18n="settingsTitle">Tab Manager Settings</title>
+    <link rel="stylesheet" href="options.css" />
   </head>
   <body>
-    <div class="wrap">
-      <header class="hero">
-        <div class="hero-main">
-          <div class="hero-badge" data-i18n="heroBadgeSettings">Settings</div>
-          <h1 data-i18n="appName">Tab Manager</h1>
-          <p data-i18n="heroSettingsDescription">
-            Shape how suspend idle, grouping, archive, and memory-saving rules
-            behave across the browser.
+    <div class="page">
+      <header class="header">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <path d="M3 9h18" />
+          </svg>
+        </span>
+        <div>
+          <h1 data-i18n="settingsTitle">Tab Manager Settings</h1>
+          <p class="subtitle" data-i18n="settingsSubtitle">
+            Rules apply to all normal browser windows. Changes are saved automatically.
           </p>
-        </div>
-        <div class="hero-meta">
-          <div
-            class="chip"
-            id="chipSuspend"
-            data-label-key="settingsChipSuspend"
-          >
-            Suspend
-          </div>
-          <div
-            class="chip"
-            id="chipArchive"
-            data-label-key="settingsChipArchive"
-          >
-            Archive
-          </div>
-          <div
-            class="chip"
-            id="chipGrouping"
-            data-label-key="settingsChipGrouping"
-          >
-            Grouping
-          </div>
         </div>
       </header>
 
-      <div class="grid">
+      <main class="grid">
         <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 data-i18n="languageTitle">Language</h2>
-              <p class="hint" data-i18n="languageHint">
-                Choose the display language for the panel and settings page.
-              </p>
-            </div>
-          </div>
-          <label class="field">
-            <span class="field-label" data-i18n="languageLabel"
-              >Interface language</span
-            >
-            <span class="field-control">
-              <select id="language" class="language-select">
-                <option value="system" data-i18n="languageSystem">
-                  Follow system
-                </option>
-                <option value="en" data-i18n="languageEnglish">English</option>
-                <option value="zh_CN" data-i18n="languageChinese">
-                  简体中文
-                </option>
-                <option value="ja" data-i18n="languageJapanese">日本語</option>
-                <option value="es" data-i18n="languageSpanish">Español</option>
-                <option value="ko" data-i18n="languageKorean">한국어</option>
-                <option value="fr" data-i18n="languageFrench">Français</option>
-              </select>
+          <h2 data-i18n="idleSuspensionTitle">Idle suspension</h2>
+          <p class="hint" data-i18n="idleSuspensionHint">
+            Put tabs that have not been used for a while to sleep. They keep their place and reload when you return.
+          </p>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="autoSuspendTitle">Suspend idle tabs automatically</span>
+              <span class="toggle-text" data-i18n="autoSuspendText">
+                Runs in the background every minute and checks all windows.
+              </span>
+            </span>
+            <span class="switch">
+              <input id="autoSuspend" type="checkbox" role="switch" data-i18n-aria-label="autoSuspendTitle" />
+              <span class="slider"></span>
             </span>
           </label>
-        </section>
 
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 data-i18n="idleSuspensionTitle">Idle Suspension</h2>
-              <p class="hint" data-i18n="idleSuspensionHint">
-                Choose how aggressively inactive tabs should be discarded.
-              </p>
-            </div>
-          </div>
-          <label class="field">
-            <span class="field-label" data-i18n="suspendTabsIdleFor"
-              >Suspend tabs idle for</span
-            >
-            <span class="field-control">
-              <input id="idleMinutes" type="number" min="0.1" />
+          <div class="field">
+            <label class="field-label" for="idleMinutes" data-i18n="suspendTabsIdleFor">Suspend tabs idle for</label>
+            <div class="field-control">
+              <input id="idleMinutes" type="number" min="1" max="1440" step="1" inputmode="numeric" />
               <span class="field-unit" data-i18n="minutes">minutes</span>
-            </span>
-          </label>
+            </div>
+          </div>
+
+          <div class="presets" role="group" data-i18n-aria-label="presetsLabel">
+            <span class="presets-label" data-i18n="presetsLabel">Quick presets</span>
+            <div class="preset-row">
+              <button class="preset-btn" type="button" data-preset="60" data-i18n="presetLight">Light · 60 min</button>
+              <button class="preset-btn" type="button" data-preset="20" data-i18n="presetBalanced">Balanced · 20 min</button>
+              <button class="preset-btn" type="button" data-preset="10" data-i18n="presetAggressive">Aggressive · 10 min</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="groupingTitle">Tab grouping</h2>
+          <p class="hint" data-i18n="groupingHint">
+            Tabs from the same site can be grouped together automatically. Groups you create yourself are never touched.
+          </p>
+
           <label class="toggle-row">
             <span class="toggle-copy">
-              <span class="toggle-title" data-i18n="autoSuspendTitle"
-                >Auto-suspend idle tabs</span
-              >
-              <span class="toggle-text" data-i18n="autoSuspendText"
-                >Run idle suspension automatically during background
-                scans.</span
-              >
+              <span class="toggle-title" data-i18n="autoGroupTitle">Group tabs by site automatically</span>
+              <span class="toggle-text" data-i18n="autoGroupDesc">
+                New tabs join a group for their site. Renamed groups stay as they are.
+              </span>
             </span>
             <span class="switch">
-              <input id="autoSuspend" type="checkbox" />
-              <span class="slider"></span>
-            </span>
-          </label>
-          <label class="toggle-row">
-            <span class="toggle-copy">
-              <span class="toggle-title" data-i18n="includePinnedTitle"
-                >Include pinned tabs</span
-              >
-              <span class="toggle-text" data-i18n="includePinnedText"
-                >Allow pinned tabs to participate in cleanup rules.</span
-              >
-            </span>
-            <span class="switch">
-              <input id="groupPinned" type="checkbox" />
+              <input id="autoGroup" type="checkbox" role="switch" data-i18n-aria-label="autoGroupTitle" />
               <span class="slider"></span>
             </span>
           </label>
         </section>
 
         <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 data-i18n="settingsChipGrouping">Grouping</h2>
-              <p class="hint" data-i18n="autoGroupText">
-                New tabs join an existing same-domain group inside the same
-                window.
-              </p>
-            </div>
-          </div>
-          <label class="toggle-row">
-            <span class="toggle-copy">
-              <span class="toggle-title" data-i18n="autoGroupTitle"
-                >Auto-group tabs by domain</span
-              >
-              <span class="toggle-text" data-i18n="autoGroupText"
-                >New tabs join an existing same-domain group inside the same
-                window.</span
-              >
-            </span>
-            <span class="switch">
-              <input id="autoGroup" type="checkbox" />
-              <span class="slider"></span>
-            </span>
-          </label>
-        </section>
+          <h2 data-i18n="autoArchiveTitle">Archive idle tabs</h2>
+          <p class="hint" data-i18n="autoArchiveDesc">
+            Close long-idle tabs and keep them in Saved so you can restore them later.
+          </p>
 
-        <section class="card">
-          <div class="card-head">
-            <div>
-              <h2 data-i18n="autoArchiveTitle">Auto Archive</h2>
-              <p class="hint" data-i18n="autoArchiveHint">
-                Move old idle tabs out of the window instead of merely
-                suspending them.
-              </p>
-            </div>
-          </div>
           <label class="toggle-row">
             <span class="toggle-copy">
-              <span class="toggle-title" data-i18n="enableAutoArchiveTitle"
-                >Enable auto-archive idle tabs</span
-              >
-              <span class="toggle-text" data-i18n="enableAutoArchiveText"
-                >Archived tabs can be restored later from the side panel.</span
-              >
+              <span class="toggle-title" data-i18n="autoArchiveToggleTitle">Archive idle tabs automatically</span>
+              <span class="toggle-text" data-i18n="autoArchiveText">
+                Archived tabs are kept in the Saved tab of the side panel.
+              </span>
             </span>
             <span class="switch">
-              <input id="autoArchive" type="checkbox" />
+              <input id="autoArchive" type="checkbox" role="switch" data-i18n-aria-label="autoArchiveToggleTitle" />
               <span class="slider"></span>
             </span>
           </label>
-          <label class="field">
-            <span class="field-label" data-i18n="autoArchiveEveryLabel"
-              >Run auto archive every</span
-            >
-            <span class="field-control">
-              <input id="archiveIdleMinutes" type="number" min="0.1" />
+
+          <div class="field">
+            <label class="field-label" for="archiveIdleMinutes" data-i18n="archiveAfterLabel">Archive tabs idle for</label>
+            <div class="field-control">
+              <input id="archiveIdleMinutes" type="number" min="1" max="1440" step="1" inputmode="numeric" />
               <span class="field-unit" data-i18n="minutes">minutes</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="rulesTitle">Cleanup rules</h2>
+          <p class="hint" data-i18n="rulesHint">
+            These rules apply to suspend, archive, and one-click cleanup actions.
+          </p>
+
+          <label class="toggle-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="includePinnedTitle">Include pinned tabs</span>
+              <span class="toggle-text" data-i18n="includePinnedText">
+                Allow pinned tabs to be suspended or archived. Off by default.
+              </span>
+            </span>
+            <span class="switch">
+              <input id="includePinned" type="checkbox" role="switch" data-i18n-aria-label="includePinnedTitle" />
+              <span class="slider"></span>
             </span>
           </label>
         </section>
 
         <section class="card card-wide">
-          <div class="card-head">
-            <div>
-              <h2 data-i18n="whitelistTitle">Whitelist Domains</h2>
-              <p class="hint" data-i18n="whitelistHint">
-                One domain per line. These stay active during suspend idle, and
-                archive operations.
-              </p>
+          <h2 data-i18n="appearanceTitle">Appearance &amp; language</h2>
+          <p class="hint" data-i18n="appearanceHint">
+            Choose how Tab Manager looks and which language it uses.
+          </p>
+          <div class="field-grid">
+            <div class="field">
+              <span id="themeLabel" class="field-label" data-i18n="themeLabel">Theme</span>
+              <div class="preset-row" role="group" aria-labelledby="themeLabel">
+                <button class="preset-btn" type="button" data-theme-option="system" aria-pressed="false" data-i18n="themeSystem">System</button>
+                <button class="preset-btn" type="button" data-theme-option="light" aria-pressed="false" data-i18n="themeLight">Light</button>
+                <button class="preset-btn" type="button" data-theme-option="dark" aria-pressed="false" data-i18n="themeDark">Dark</button>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="language" data-i18n="languageLabel">Language</label>
+              <div class="field-control">
+                <select id="language">
+                  <option value="system" data-i18n="languageSystem">Follow browser</option>
+                  <option value="en" data-i18n="languageEnglish">English</option>
+                  <option value="zh_CN" data-i18n="languageChinese">简体中文</option>
+                  <option value="ja" data-i18n="languageJapanese">日本語</option>
+                  <option value="es" data-i18n="languageSpanish">Español</option>
+                  <option value="ko" data-i18n="languageKorean">한국어</option>
+                  <option value="fr" data-i18n="languageFrench">Français</option>
+                </select>
+              </div>
             </div>
           </div>
+        </section>
+
+        <section class="card card-wide">
+          <h2 data-i18n="whitelistTitle">Never touch these sites</h2>
+          <p class="hint" data-i18n="whitelistHint">
+            Enter a domain such as example.com. Its subdomains are included. Whitelisted sites are never suspended or archived.
+          </p>
           <div class="whitelist-entry">
             <input
               id="whitelistInput"
               type="text"
+              autocomplete="off"
+              spellcheck="false"
               data-i18n-placeholder="whitelistAddPlaceholder"
-              placeholder="example.com"
+              data-i18n-aria-label="whitelistAddPlaceholder"
             />
-            <button
-              id="addWhitelist"
-              class="icon-button"
-              type="button"
-              data-i18n-tooltip="addDomain"
-              aria-label="Add"
-            >
-              +
+            <button id="addWhitelist" class="btn btn-primary" type="button" data-i18n="addDomain">
+              Add
             </button>
           </div>
+          <p id="whitelistError" class="error-text" role="alert" hidden></p>
           <div id="whitelistList" class="whitelist-list"></div>
         </section>
-      </div>
+
+        <section class="card card-wide info-card">
+          <h2 data-i18n="aboutTitle">About</h2>
+          <p class="hint" data-i18n="aboutText">
+            Tab Manager keeps your browser tidy: search and manage tabs from the side panel, group tabs by site, and let idle tabs fall asleep or move to the archive.
+          </p>
+          <p class="hint">
+            <span data-i18n="aboutShortcuts">Side panel shortcuts: Ctrl/Cmd+click selects tabs, ↑/↓ moves through results, Space selects, Enter opens, Esc clears.</span>
+          </p>
+        </section>
+      </main>
     </div>
 
-    <div id="saveHint" class="toast is-hidden is-neutral">
-      <span id="saveHintText" data-i18n="saveHintInitial"
-        >Most settings save automatically.</span
-      >
-      <button
-        id="saveHintClose"
-        class="toast-close"
-        type="button"
-        aria-label="Close"
-      >
-        ×
-      </button>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+      <span class="toast-dot" aria-hidden="true"></span>
+      <span id="toastText"></span>
     </div>
 
     <script src="i18n.js"></script>
-    <script src="options.js"></script>
+    <script type="module" src="options.js"></script>
   </body>
 </html>

@@ -1,372 +1,313 @@
-﻿const idleMinutes = document.getElementById("idleMinutes");
-const autoSuspend = document.getElementById("autoSuspend");
-const autoGroup = document.getElementById("autoGroup");
-const groupPinned = document.getElementById("groupPinned");
-const autoArchive = document.getElementById("autoArchive");
-const archiveIdleMinutes = document.getElementById("archiveIdleMinutes");
-const language = document.getElementById("language");
-const whitelistInput = document.getElementById("whitelistInput");
-const addWhitelist = document.getElementById("addWhitelist");
-const whitelistList = document.getElementById("whitelistList");
-const saveHint = document.getElementById("saveHint");
-const saveHintText = document.getElementById("saveHintText");
-const saveHintClose = document.getElementById("saveHintClose");
-const chipSuspend = document.getElementById("chipSuspend");
-const chipArchive = document.getElementById("chipArchive");
-const chipGrouping = document.getElementById("chipGrouping");
-const presetButtons = document.querySelectorAll("button[data-preset]");
-let currentLanguage = null;
-let previewLanguage = null;
-let saveHintTimer = null;
-let currentSaveHintKey = "saveHintInitial";
-let currentSaveHintTone = "neutral";
-let currentSaveHintText = "";
-let saveOperationId = 0;
-let liveUpdateTimer = null;
-let pendingLivePayload = {};
-let whitelistEntries = [];
+﻿import { THEMES, normalizeDomain } from "./lib/core.js";
 
-function t(key, substitutions) {
-  return window.TabManagerI18n.t(key, substitutions);
+const t = (key, substitutions) => window.TabManagerI18n.t(key, substitutions);
+const $ = (id) => document.getElementById(id);
+
+const el = {
+  autoSuspend: $("autoSuspend"),
+  idleMinutes: $("idleMinutes"),
+  autoGroup: $("autoGroup"),
+  autoArchive: $("autoArchive"),
+  archiveIdleMinutes: $("archiveIdleMinutes"),
+  includePinned: $("includePinned"),
+  language: $("language"),
+  presetButtons: [...document.querySelectorAll("button[data-preset]")],
+  themeButtons: [...document.querySelectorAll("button[data-theme-option]")],
+  whitelistInput: $("whitelistInput"),
+  addWhitelist: $("addWhitelist"),
+  whitelistError: $("whitelistError"),
+  whitelistList: $("whitelistList"),
+  toast: $("toast"),
+  toastText: $("toastText"),
+};
+
+const state = {
+  settings: null,
+  appliedLanguage: undefined,
+  whitelist: [],
+  saveQueue: Promise.resolve(),
+};
+
+let toastTimer = null;
+
+function showToast(text, tone = "success") {
+  el.toastText.textContent = text;
+  el.toast.classList.remove("is-success", "is-error", "is-neutral");
+  el.toast.classList.add(`is-${tone}`);
+  el.toast.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.toast.hidden = true;
+  }, 2200);
 }
 
-async function applyLocale(nextLanguage) {
-  const targetLanguage = nextLanguage || "system";
-  if (currentLanguage === targetLanguage && window.TabManagerI18n.getLocale()) {
-    return;
-  }
-  await window.TabManagerI18n.load(targetLanguage);
+function clampInputValue(input, fallback) {
+  const text = input.value.trim();
+  const n = Number(text);
+  const value = text === "" || !Number.isFinite(n) ? fallback : Math.min(1440, Math.max(1, Math.round(n)));
+  input.value = String(value);
+  return value;
+}
+
+async function applyLocale(language) {
+  const target = language || "system";
+  if (state.appliedLanguage === target && window.TabManagerI18n.getLocale()) return false;
+  await window.TabManagerI18n.load(target);
   window.TabManagerI18n.localizeDocument(document);
-  renderSaveHint();
-  currentLanguage = targetLanguage;
+  state.appliedLanguage = target;
+  return true;
 }
 
-async function loadState() {
-  const state = await chrome.runtime.sendMessage({ type: "get_state" });
-  const settings = state.settings || {};
-  const activeLanguage = previewLanguage || settings.language;
-  await applyLocale(activeLanguage);
-  idleMinutes.value = settings.idleMinutes || 20;
-  autoSuspend.checked = settings.autoSuspend;
-  autoGroup.checked = settings.autoGroup;
-  groupPinned.checked = settings.groupPinned;
-  autoArchive.checked = settings.autoArchive;
-  archiveIdleMinutes.value = settings.archiveIdleMinutes || 60;
-  language.value = activeLanguage || "system";
-  whitelistEntries = [...(settings.whitelist || [])];
-  renderWhitelist();
-  renderHeroChips(settings);
-}
-
-function setSaveHint(messageKey, tone = "neutral") {
-  currentSaveHintKey = messageKey;
-  currentSaveHintTone = tone;
-  currentSaveHintText = "";
-  renderSaveHint();
-}
-
-function setSaveHintText(text, tone = "neutral") {
-  currentSaveHintKey = "";
-  currentSaveHintTone = tone;
-  currentSaveHintText = text;
-  renderSaveHint();
-}
-
-function renderSaveHint() {
-  saveHintText.textContent = currentSaveHintText || t(currentSaveHintKey);
-  saveHint.classList.remove(
-    "is-neutral",
-    "is-success",
-    "is-warning",
-    "is-saving",
-  );
-  saveHint.classList.add(`is-${currentSaveHintTone}`);
-  const shouldShow =
-    currentSaveHintTone !== "neutral" ||
-    currentSaveHintKey !== "saveHintInitial" ||
-    Boolean(currentSaveHintText);
-  saveHint.classList.toggle("is-hidden", !shouldShow);
-}
-
-function renderChip(node, labelKey, modeKey, modeClass) {
-  if (!node) return;
-  node.textContent = `${t(labelKey)} · ${t(modeKey)}`;
-  node.classList.remove("is-on", "is-off", "is-neutral");
-  node.classList.add(modeClass);
-}
-
-function renderHeroChips(settings) {
-  renderChip(
-    chipArchive,
-    "settingsChipArchive",
-    settings.autoArchive ? "stateOn" : "stateOff",
-    settings.autoArchive ? "is-on" : "is-off",
-  );
-  renderChip(
-    chipGrouping,
-    "settingsChipGrouping",
-    settings.autoGroup !== false ? "stateOn" : "stateOff",
-    settings.autoGroup !== false ? "is-on" : "is-off",
-  );
-  if (settings.autoSuspend !== false) {
-    renderChip(chipSuspend, "settingsChipSuspend", "minutes", "is-neutral");
-    chipSuspend.textContent = `${t("settingsChipSuspend")} · ${settings.idleMinutes || 20}${t("minutes")}`;
-  } else {
-    renderChip(chipSuspend, "settingsChipSuspend", "stateOff", "is-off");
-  }
-}
-
-function scheduleHintReset(operationId) {
-  if (saveHintTimer) {
-    clearTimeout(saveHintTimer);
-  }
-  saveHintTimer = setTimeout(() => {
-    if (operationId !== saveOperationId) {
-      return;
-    }
-    saveHint.classList.add("is-hidden");
-    currentSaveHintKey = "saveHintInitial";
-    currentSaveHintTone = "neutral";
-    currentSaveHintText = "";
-  }, 1800);
-}
-
-function describeLanguage(value) {
-  if (value === "zh_CN") return t("languageChinese");
-  if (value === "ja") return t("languageJapanese");
-  if (value === "es") return t("languageSpanish");
-  if (value === "ko") return t("languageKorean");
-  if (value === "fr") return t("languageFrench");
-  if (value === "en") return t("languageEnglish");
-  return t("languageSystem");
-}
-
-function describeLivePayload(payload) {
-  if ("autoGroup" in payload) {
-    return `${t("autoGroupTitle")} · ${payload.autoGroup ? t("stateOn") : t("stateOff")}`;
-  }
-  if ("autoSuspend" in payload) {
-    return `${t("autoSuspendTitle")} · ${payload.autoSuspend ? t("stateOn") : t("stateOff")}`;
-  }
-  if ("groupPinned" in payload) {
-    return `${t("includePinnedTitle")} · ${payload.groupPinned ? t("stateOn") : t("stateOff")}`;
-  }
-  if ("autoArchive" in payload) {
-    return `${t("autoArchiveTitle")} · ${payload.autoArchive ? t("stateOn") : t("stateOff")}`;
-  }
-  if ("idleMinutes" in payload) {
-    return `${t("suspendTabsIdleFor")} · ${payload.idleMinutes}${t("minutes")}`;
-  }
-  if ("archiveIdleMinutes" in payload) {
-    return `${t("autoArchiveEveryLabel")} · ${payload.archiveIdleMinutes}${t("minutes")}`;
-  }
-  if ("language" in payload) {
-    return `${t("languageLabel")} · ${describeLanguage(payload.language)}`;
-  }
-  if ("whitelist" in payload) {
-    return t("whitelistTitle");
-  }
-  return t("saveHintAutosaved");
-}
-
-async function updateLiveSettings(payload, successText) {
-  const operationId = ++saveOperationId;
-  const summaryText = describeLivePayload(payload);
-  setSaveHintText(`${summaryText} · ${t("saving")}`, "saving");
+async function send(type, payload) {
   try {
-    await chrome.runtime.sendMessage({ type: "set_settings", payload });
-    chrome.runtime.sendMessage(
-      { type: "state_updated", language: payload.language },
-      () => {
-        void chrome.runtime.lastError;
-      },
-    );
-    if (operationId !== saveOperationId) {
-      return;
-    }
-    setSaveHintText(successText || summaryText, "success");
-    scheduleHintReset(operationId);
-  } catch (error) {
-    if (operationId !== saveOperationId) {
-      return;
-    }
-    setSaveHint("saveHintInitial", "warning");
+    const response = await chrome.runtime.sendMessage({ type, ...payload });
+    return response || { ok: false, error: "no_response" };
+  } catch (err) {
+    return { ok: false, error: String(err?.message || err) };
   }
 }
 
-function scheduleLiveUpdate(payload) {
-  pendingLivePayload = {
-    ...pendingLivePayload,
-    ...payload,
-  };
-
-  if (liveUpdateTimer) {
-    clearTimeout(liveUpdateTimer);
-  }
-
-  liveUpdateTimer = setTimeout(async () => {
-    const nextPayload = { ...pendingLivePayload };
-    pendingLivePayload = {};
-    liveUpdateTimer = null;
-    await updateLiveSettings(nextPayload);
-  }, 180);
-}
-
-presetButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const preset = btn.dataset.preset;
-    if (preset === "light") idleMinutes.value = 60;
-    if (preset === "balanced") idleMinutes.value = 20;
-    if (preset === "aggressive") idleMinutes.value = 10;
-    scheduleLiveUpdate({ idleMinutes: Number(idleMinutes.value) || 20 });
-  });
-});
-
-language.addEventListener("change", async () => {
-  previewLanguage = language.value || "system";
-  await applyLocale(language.value || "system");
-  chrome.runtime.sendMessage(
-    { type: "preview_language", language: language.value || "system" },
-    () => {
-      void chrome.runtime.lastError;
-    },
-  );
-  scheduleLiveUpdate({ language: language.value || "system" });
-  previewLanguage = null;
-});
-
-autoSuspend.addEventListener("change", () => {
-  scheduleLiveUpdate({ autoSuspend: autoSuspend.checked });
-});
-
-autoGroup.addEventListener("change", () => {
-  scheduleLiveUpdate({ autoGroup: autoGroup.checked });
-});
-
-groupPinned.addEventListener("change", () => {
-  scheduleLiveUpdate({ groupPinned: groupPinned.checked });
-});
-
-autoArchive.addEventListener("change", () => {
-  scheduleLiveUpdate({ autoArchive: autoArchive.checked });
-});
-
-archiveIdleMinutes.addEventListener("change", () => {
-  scheduleLiveUpdate({
-    archiveIdleMinutes: Number(archiveIdleMinutes.value) || 20,
-  });
-});
-
-idleMinutes.addEventListener("change", () => {
-  scheduleLiveUpdate({ idleMinutes: Number(idleMinutes.value) || 60 });
-});
-
-saveHintClose.addEventListener("click", () => {
-  if (saveHintTimer) {
-    clearTimeout(saveHintTimer);
-    saveHintTimer = null;
-  }
-  saveHint.classList.add("is-hidden");
-});
-
-function normalizeDomainInput(value) {
-  const trimmed = value.trim().toLowerCase();
-  if (!trimmed) return "";
-
-  try {
-    const withProtocol = trimmed.includes("://")
-      ? trimmed
-      : `https://${trimmed}`;
-    return new URL(withProtocol).hostname.replace(/^www\./, "").toLowerCase();
-  } catch (error) {
-    return trimmed
-      .replace(/^https?:\/\//, "")
-      .replace(/^www\./, "")
-      .split("/")[0]
-      .trim();
+function renderPresets() {
+  const value = Number(el.idleMinutes.value);
+  for (const button of el.presetButtons) {
+    button.classList.toggle("is-active", Number(button.dataset.preset) === value);
   }
 }
 
 function renderWhitelist() {
-  if (!whitelistList) return;
-  whitelistList.innerHTML = "";
-
-  if (!whitelistEntries.length) {
+  if (!state.whitelist.length) {
     const empty = document.createElement("div");
     empty.className = "whitelist-empty";
     empty.textContent = t("emptyWhitelist");
-    whitelistList.appendChild(empty);
+    el.whitelistList.replaceChildren(empty);
     return;
   }
-
-  whitelistEntries.forEach((domain) => {
+  const frag = document.createDocumentFragment();
+  for (const domain of state.whitelist) {
     const row = document.createElement("div");
     row.className = "whitelist-item";
-    row.innerHTML = `
-      <span class="whitelist-domain">${domain}</span>
-      <button type="button" class="ghost" data-remove="${domain}">${t("delete")}</button>
-    `;
-    row.querySelector("[data-remove]").addEventListener("click", async () => {
-      whitelistEntries = whitelistEntries.filter((item) => item !== domain);
-      renderWhitelist();
-      await updateLiveSettings(
-        { whitelist: whitelistEntries },
-        `${t("whitelistTitle")} · ${t("delete")}`,
-      );
+
+    const name = document.createElement("span");
+    name.className = "whitelist-domain";
+    name.textContent = domain;
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "whitelist-remove";
+    remove.textContent = t("remove");
+    remove.setAttribute("aria-label", t("removeDomain", [domain]));
+    remove.addEventListener("click", () => removeDomain(domain));
+
+    row.append(name, remove);
+    frag.appendChild(row);
+  }
+  el.whitelistList.replaceChildren(frag);
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = THEMES.includes(theme) ? theme : "system";
+}
+
+function renderTheme() {
+  const value = state.settings?.theme || "system";
+  for (const button of el.themeButtons) {
+    const active = button.dataset.themeOption === value;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", String(active));
+  }
+}
+
+function renderSettings(settings) {
+  state.settings = settings;
+  applyTheme(settings.theme);
+  renderTheme();
+  el.autoSuspend.checked = Boolean(settings.autoSuspend);
+  el.autoGroup.checked = Boolean(settings.autoGroup);
+  el.autoArchive.checked = Boolean(settings.autoArchive);
+  el.includePinned.checked = Boolean(settings.includePinned);
+  if (document.activeElement !== el.idleMinutes) {
+    el.idleMinutes.value = String(settings.idleMinutes);
+  }
+  if (document.activeElement !== el.archiveIdleMinutes) {
+    el.archiveIdleMinutes.value = String(settings.archiveIdleMinutes);
+  }
+  if (document.activeElement !== el.language) {
+    el.language.value = settings.language;
+  }
+  state.whitelist = [...(settings.whitelist || [])];
+  renderPresets();
+  renderWhitelist();
+}
+
+async function refresh() {
+  const res = await send("get_state");
+  if (!res.ok) {
+    showToast(t("errorGeneric"), "error");
+    return;
+  }
+  state.settings = res.settings;
+  state.whitelist = [...(res.settings.whitelist || [])];
+  const changed = await applyLocale(res.settings.language);
+  renderSettings(res.settings);
+  if (changed) renderWhitelist();
+}
+
+// Serialise saves so quick edits arrive in order. Each task handles its own
+// errors, so one failed save never blocks the queue.
+function save(patch, successText) {
+  const task = async () => {
+    try {
+      const res = await send("set_settings", { payload: patch });
+      if (!res.ok) {
+        showToast(t("errorGeneric"), "error");
+        await refresh();
+        return;
+      }
+      state.settings = res.settings;
+      const changed = await applyLocale(res.settings.language);
+      renderSettings(res.settings);
+      if (changed) renderWhitelist();
+      showToast(successText || t("toastSaved"), "success");
+    } catch (err) {
+      console.error("Options save failed", err);
+      showToast(t("errorGeneric"), "error");
+    }
+  };
+  state.saveQueue = state.saveQueue.then(task, task);
+  return state.saveQueue;
+}
+
+function showError(message) {
+  el.whitelistError.textContent = message;
+  el.whitelistError.hidden = !message;
+}
+
+async function addDomain() {
+  const raw = el.whitelistInput.value.trim();
+  if (!raw) {
+    showError(t("invalidDomain"));
+    el.whitelistInput.focus();
+    return;
+  }
+  const domain = normalizeDomain(raw);
+  if (!domain) {
+    showError(t("invalidDomain"));
+    el.whitelistInput.focus();
+    return;
+  }
+  if (state.whitelist.includes(domain)) {
+    showError(t("duplicateDomain"));
+    el.whitelistInput.select();
+    return;
+  }
+  showError("");
+  el.whitelistInput.value = "";
+  state.whitelist = [...state.whitelist, domain];
+  renderWhitelist();
+  await save({ whitelist: state.whitelist }, t("toastDomainAdded", [domain]));
+}
+
+async function removeDomain(domain) {
+  state.whitelist = state.whitelist.filter((item) => item !== domain);
+  renderWhitelist();
+  await save({ whitelist: state.whitelist }, t("toastDomainRemoved", [domain]));
+}
+
+function bindEvents() {
+  el.autoSuspend.addEventListener("change", () => {
+    save({ autoSuspend: el.autoSuspend.checked });
+  });
+  el.autoGroup.addEventListener("change", () => {
+    save({ autoGroup: el.autoGroup.checked });
+  });
+  el.autoArchive.addEventListener("change", () => {
+    save({ autoArchive: el.autoArchive.checked });
+  });
+  el.includePinned.addEventListener("change", () => {
+    save({ includePinned: el.includePinned.checked });
+  });
+
+  el.idleMinutes.addEventListener("change", () => {
+    const value = clampInputValue(el.idleMinutes, state.settings?.idleMinutes ?? 20);
+    renderPresets();
+    if (value !== state.settings?.idleMinutes) {
+      save({ idleMinutes: value }, t("toastIdleMinutes", [String(value)]));
+    }
+  });
+
+  el.archiveIdleMinutes.addEventListener("change", () => {
+    const value = clampInputValue(el.archiveIdleMinutes, state.settings?.archiveIdleMinutes ?? 60);
+    if (value !== state.settings?.archiveIdleMinutes) {
+      save({ archiveIdleMinutes: value }, t("toastArchiveMinutes", [String(value)]));
+    }
+  });
+
+  for (const button of el.presetButtons) {
+    button.addEventListener("click", () => {
+      const value = Number(button.dataset.preset);
+      el.idleMinutes.value = String(value);
+      renderPresets();
+      save({ idleMinutes: value }, t("toastIdleMinutes", [String(value)]));
     });
-    whitelistList.appendChild(row);
+  }
+
+  for (const button of el.themeButtons) {
+    button.addEventListener("click", () => {
+      const value = button.dataset.themeOption;
+      if (!THEMES.includes(value) || state.settings?.theme === value) return;
+      // Apply right away; the queued save below rolls back on failure.
+      applyTheme(value);
+      state.settings = { ...state.settings, theme: value };
+      renderTheme();
+      save({ theme: value });
+    });
+  }
+
+  el.language.addEventListener("change", async () => {
+    const value = el.language.value;
+    await applyLocale(value);
+    renderWhitelist();
+    renderPresets();
+    save({ language: value });
+  });
+
+  el.addWhitelist.addEventListener("click", addDomain);
+  el.whitelistInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      addDomain();
+    }
+  });
+  el.whitelistInput.addEventListener("input", () => {
+    if (!el.whitelistError.hidden) showError("");
+  });
+
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || !changes.settings?.newValue) return;
+    const settings = changes.settings.newValue;
+    const languageChanged = settings.language !== state.settings?.language;
+    state.settings = settings;
+    renderSettings(settings);
+    if (languageChanged) {
+      applyLocale(settings.language).then((changed) => {
+        if (changed) renderWhitelist();
+      });
+    }
   });
 }
 
-async function addWhitelistDomain() {
-  const normalized = normalizeDomainInput(whitelistInput.value);
-  if (!normalized) return;
-  if (whitelistEntries.includes(normalized)) {
-    whitelistInput.value = "";
-    return;
+async function init() {
+  bindEvents();
+  try {
+    const data = await chrome.storage.local.get("settings");
+    applyTheme(data?.settings?.theme);
+  } catch {
+    applyTheme("system");
   }
-
-  whitelistEntries = [...whitelistEntries, normalized];
-  whitelistInput.value = "";
-  renderWhitelist();
-  await updateLiveSettings(
-    { whitelist: whitelistEntries },
-    `${t("whitelistTitle")} · ${normalized}`,
-  );
+  await refresh();
 }
 
-addWhitelist.addEventListener("click", async () => {
-  await addWhitelistDomain();
+init().catch((err) => {
+  console.error("Options init failed", err);
+  showToast(t("errorGeneric"), "error");
 });
-
-whitelistInput.addEventListener("keydown", async (event) => {
-  if (event.key !== "Enter") return;
-  event.preventDefault();
-  await addWhitelistDomain();
-});
-
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local") return;
-  if (changes.settings) {
-    loadState();
-  }
-});
-
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.type === "state_updated") {
-    if (
-      previewLanguage &&
-      message.language &&
-      message.language === previewLanguage
-    ) {
-      previewLanguage = null;
-    }
-    loadState();
-  }
-  if (message?.type === "preview_language") {
-    previewLanguage = message.language || "system";
-    applyLocale(previewLanguage);
-  }
-});
-
-loadState();

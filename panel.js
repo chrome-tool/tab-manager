@@ -1,955 +1,1409 @@
-﻿const statusText = document.getElementById("statusText");
-const settingsMeta = document.getElementById("settingsMeta");
-const quickStats = document.getElementById("quickStats");
-const panelToast = document.getElementById("panelToast");
-const panelToastText = document.getElementById("panelToastText");
-const panelToastClose = document.getElementById("panelToastClose");
-const suspendNow = document.getElementById("suspendNow");
-const groupNow = document.getElementById("groupNow");
-const ungroupNow = document.getElementById("ungroupNow");
-const dedupeNow = document.getElementById("dedupeNow");
-const archiveNow = document.getElementById("archiveNow");
-const autoSuspendMeta = document.getElementById("autoSuspendMeta");
-const autoSuspendToggle = document.getElementById("autoSuspendToggle");
-const autoSuspendState = document.getElementById("autoSuspendState");
-const autoGroupToggle = document.getElementById("autoGroupToggle");
-const autoGroupState = document.getElementById("autoGroupState");
-const autoArchiveToggle = document.getElementById("autoArchiveToggle");
-const autoArchiveState = document.getElementById("autoArchiveState");
-const saveSnapshot = document.getElementById("saveSnapshot");
-const snapshotList = document.getElementById("snapshotList");
-const archiveList = document.getElementById("archiveList");
-const autoArchiveMeta = document.getElementById("autoArchiveMeta");
-let statusTimer = null;
-let toastTimer = null;
-let readyText = "Ready";
-let currentLanguage = null;
-let previewLanguage = null;
-let nextBackgroundIdleAt = null;
-let nextAutoArchiveAt = null;
-let autoArchiveCountdownTimer = null;
-let autoArchiveMetaState = {
-  lastAutoArchive: null,
-  autoArchiveEnabled: false,
-  settings: {},
+﻿import {
+  GROUP_COLOR_HEX,
+  THEMES,
+  filterAndRankTabs,
+  getGroupHost,
+  getHost,
+  isWebUrl,
+} from "./lib/core.js";
+
+const t = (key, substitutions) => window.TabManagerI18n.t(key, substitutions);
+const $ = (id) => document.getElementById(id);
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const ICONS = {
+  globe: [
+    ["circle", { cx: 12, cy: 12, r: 9 }],
+    ["path", { d: "M3 12h18" }],
+    ["path", { d: "M12 3c2.5 2.5 4 5.7 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.7-4-9s1.5-6.5 4-9z" }],
+  ],
+  close: [["path", { d: "M6 6l12 12M18 6L6 18" }]],
+  moon: [["path", { d: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" }]],
+  sun: [
+    ["circle", { cx: 12, cy: 12, r: 4 }],
+    ["path", { d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" }],
+  ],
+  pin: [
+    ["path", { d: "M12 17v5" }],
+    ["path", { d: "M9 3h6l-1 7 3 3v2H7v-2l3-3-1-7z" }],
+  ],
+  search: [
+    ["circle", { cx: 11, cy: 11, r: 7 }],
+    ["path", { d: "M20 20l-3.5-3.5" }],
+  ],
+  tabs: [
+    ["rect", { x: 3, y: 4, width: 18, height: 16, rx: 3 }],
+    ["path", { d: "M3 9h18" }],
+  ],
+  archive: [
+    ["rect", { x: 3, y: 4, width: 18, height: 4, rx: 1 }],
+    ["path", { d: "M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8" }],
+    ["path", { d: "M10 12h4" }],
+  ],
+  snapshot: [
+    ["path", { d: "M4 7h16" }],
+    ["rect", { x: 4, y: 7, width: 16, height: 13, rx: 2 }],
+    ["path", { d: "M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }],
+  ],
 };
 
-function t(key, substitutions) {
-  return window.TabManagerI18n.t(key, substitutions);
-}
+const ERROR_KEYS = {
+  no_tabs: "errorNoTabs",
+  no_archivable_tabs: "errorNoArchivable",
+  no_groupable_tabs: "errorNoGroupable",
+  no_tabs_to_save: "errorNoTabsToSave",
+  mixed_windows: "errorMixedWindows",
+  not_found: "errorNotFound",
+};
 
-async function applyLocale(language) {
-  const nextLanguage = language || "system";
-  if (currentLanguage === nextLanguage && window.TabManagerI18n.getLocale()) {
-    return;
-  }
-  await window.TabManagerI18n.load(nextLanguage);
-  window.TabManagerI18n.localizeDocument(document);
-  readyText = t("statusReady");
-  currentLanguage = nextLanguage;
-}
+const els = {
+  summary: $("summary"),
+  navBtns: [...document.querySelectorAll(".nav-btn")],
+  views: {
+    tabs: $("view-tabs"),
+    automate: $("view-automate"),
+    saved: $("view-saved"),
+  },
+  savedCount: $("savedCount"),
+  tabSearch: $("tabSearch"),
+  searchClear: $("searchClear"),
+  scopeSwitch: $("scopeSwitch"),
+  scopeWindow: $("scopeWindow"),
+  scopeAll: $("scopeAll"),
+  resultCount: $("resultCount"),
+  tabList: $("tabList"),
+  listHint: $("listHint"),
+  bulkBar: $("bulkBar"),
+  bulkCount: $("bulkCount"),
+  bulkSelectAll: $("bulkSelectAll"),
+  bulkClear: $("bulkClear"),
+  bulkGroup: $("bulkGroup"),
+  bulkArchive: $("bulkArchive"),
+  bulkClose: $("bulkClose"),
+  groupEditor: $("groupEditor"),
+  groupName: $("groupName"),
+  groupColors: $("groupColors"),
+  groupCancel: $("groupCancel"),
+  groupCreate: $("groupCreate"),
+  autoSuspendToggle: $("autoSuspendToggle"),
+  idleMinutesInline: $("idleMinutesInline"),
+  suspendMeta: $("suspendMeta"),
+  autoGroupToggle: $("autoGroupToggle"),
+  autoArchiveToggle: $("autoArchiveToggle"),
+  archiveMinutesInline: $("archiveMinutesInline"),
+  archiveMeta: $("archiveMeta"),
+  lastScanMeta: $("lastScanMeta"),
+  actionSuspend: $("actionSuspend"),
+  actionArchive: $("actionArchive"),
+  actionGroup: $("actionGroup"),
+  actionDedupe: $("actionDedupe"),
+  actionUngroup: $("actionUngroup"),
+  ungroupLabel: $("ungroupLabel"),
+  themeToggle: $("themeToggle"),
+  openOptions: $("openOptions"),
+  openOptions2: $("openOptions2"),
+  paneSnapshots: $("paneSnapshots"),
+  paneArchive: $("paneArchive"),
+  snapCount: $("snapCount"),
+  archCount: $("archCount"),
+  snapshotsPane: $("snapshotsPane"),
+  archivePane: $("archivePane"),
+  saveSnapshotBtn: $("saveSnapshotBtn"),
+  snapshotList: $("snapshotList"),
+  archiveList: $("archiveList"),
+  toast: $("toast"),
+  toastText: $("toastText"),
+};
 
-function setStatus(text) {
-  if (!statusText) {
-    setSummary(text, "saving");
-    return;
-  }
-  if (statusTimer) {
-    clearTimeout(statusTimer);
-    statusTimer = null;
-  }
-  statusText.textContent = text;
-  if (text !== readyText) {
-    statusTimer = setTimeout(() => {
-      statusText.textContent = readyText;
-    }, 1800);
-  }
-}
+const state = {
+  settings: null,
+  snapshots: [],
+  archives: [],
+  runtime: { nextScanAt: null, lastScan: null },
+  appliedLanguage: undefined,
+  view: "tabs",
+  savedPane: "snapshots",
+  scope: "window",
+  windowId: null,
+  windowOrder: new Map(),
+  windowCount: 1,
+  tabs: [],
+  groups: new Map(),
+  query: "",
+  visibleTabs: [],
+  focusedIndex: -1,
+  selected: new Set(),
+  groupColor: "blue",
+  ungroupArmed: false,
+  ungroupTimer: null,
+};
 
-function setSummary(text, tone = "neutral") {
-  if (!panelToast || !panelToastText) return;
-  if (toastTimer) {
-    clearTimeout(toastTimer);
-    toastTimer = null;
-  }
-  panelToastText.textContent = text;
-  panelToast.classList.remove(
-    "is-neutral",
-    "is-success",
-    "is-warning",
-    "is-saving",
-  );
-  panelToast.classList.add(`is-${tone}`);
-  panelToast.classList.remove("is-hidden");
-  toastTimer = setTimeout(() => {
-    panelToast.classList.add("is-hidden");
-  }, 2200);
-}
+/* ------------------------------------------------------------------ */
+/* Small utilities                                                     */
+/* ------------------------------------------------------------------ */
 
-async function loadState() {
-  const state = await chrome.runtime.sendMessage({ type: "get_state" });
-  const activeLanguage = previewLanguage || state.settings?.language;
-  await applyLocale(activeLanguage);
-  renderSnapshots(state.snapshots || []);
-  renderArchives(state.archives || []);
-  nextBackgroundIdleAt = state.runtime?.nextBackgroundIdleAt || null;
-  nextAutoArchiveAt = state.settings?.autoArchive
-    ? state.runtime?.nextAutoArchiveAt || null
-    : null;
-  renderAutoArchiveMeta(state.runtime?.lastAutoArchive, state.settings || {});
-  renderSettings(state.settings || {});
-  await renderQuickStats();
-}
-
-function renderSettings(settings) {
-  const idle = settings.idleMinutes || 20;
-  const autoGroup = settings.autoGroup
-    ? t("metaAutoGroupOn")
-    : t("metaAutoGroupOff");
-  const whitelistCount = (settings.whitelist || []).length;
-  const autoArchive = settings.autoArchive
-    ? t("metaAutoArchiveOn")
-    : t("metaAutoArchiveOff");
-  settingsMeta.textContent = t("settingsMetaFormat", [
-    String(idle),
-    autoGroup,
-    autoArchive,
-    String(whitelistCount),
-  ]);
-
-  if (autoGroupToggle) {
-    const enabled = settings.autoGroup;
-    autoGroupToggle.checked = enabled;
-    if (autoGroupState) {
-      autoGroupState.textContent = enabled ? t("stateOn") : t("stateOff");
-      autoGroupState.classList.toggle("on", enabled);
+function makeIcon(name) {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.8");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  for (const [tag, attrs] of ICONS[name] || []) {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [key, value] of Object.entries(attrs)) {
+      node.setAttribute(key, String(value));
     }
+    svg.appendChild(node);
   }
-
-  if (autoSuspendToggle) {
-    const enabled = settings.autoSuspend;
-    autoSuspendToggle.checked = enabled;
-    if (autoSuspendState) {
-      autoSuspendState.textContent = enabled ? t("stateOn") : t("stateOff");
-      autoSuspendState.classList.toggle("on", enabled);
-    }
-  }
-
-  if (autoArchiveToggle) {
-    const enabled = settings.autoArchive;
-    autoArchiveToggle.checked = enabled;
-    if (autoArchiveState) {
-      autoArchiveState.textContent = enabled ? t("stateOn") : t("stateOff");
-      autoArchiveState.classList.toggle("on", enabled);
-    }
-  }
-
-  renderTimedActionMeta(settings);
+  return svg;
 }
 
-async function renderQuickStats() {
-  try {
-    const tabs = await chrome.tabs.query({});
-    const groups = await chrome.tabGroups.query({});
-    quickStats.textContent = t("statsFormat", [
-      String(tabs.length),
-      String(groups.length),
-    ]);
-  } catch (err) {
-    quickStats.textContent = "";
+function makeEmptyState(iconName, titleText, descText, extraClass = "") {
+  const wrap = document.createElement("div");
+  wrap.className = `empty-state ${extraClass}`.trim();
+  const icon = document.createElement("div");
+  icon.className = "empty-icon";
+  icon.appendChild(makeIcon(iconName));
+  wrap.appendChild(icon);
+  if (titleText) {
+    const title = document.createElement("div");
+    title.className = "empty-title";
+    title.textContent = titleText;
+    wrap.appendChild(title);
   }
-}
-
-function renderSnapshots(snapshots) {
-  snapshotList.innerHTML = "";
-  if (!snapshots.length) {
-    snapshotList.innerHTML = `<div class="snapshot-meta">${t("emptySnapshots")}</div>`;
-    return;
+  if (descText) {
+    const desc = document.createElement("div");
+    desc.className = "empty-desc";
+    desc.textContent = descText;
+    wrap.appendChild(desc);
   }
-
-  snapshots.slice(0, 5).forEach((snapshot) => {
-    const div = document.createElement("div");
-    div.className = "snapshot";
-    div.innerHTML = `
-      <div class="snapshot-title">${t("snapshotSavedAt", formatDate(snapshot.createdAt))}</div>
-      <div class="snapshot-meta">${t("tabsCount", String(snapshot.tabs.length))}</div>
-      <div class="snapshot-actions">
-        <button data-restore="${snapshot.id}">${t("restore")}</button>
-        <button data-delete="${snapshot.id}" class="ghost">${t("delete")}</button>
-      </div>
-    `;
-    div.querySelector("button").addEventListener("click", async () => {
-      const response = await chrome.runtime.sendMessage({
-        type: "restore_snapshot",
-        snapshotId: snapshot.id,
-      });
-      setSummary(
-        response?.restoredTabs
-          ? t("summarySnapshotRestored", String(response.restoredTabs))
-          : t("summarySnapshotRestoredFallback"),
-        response?.restoredTabs ? "success" : "warning",
-      );
-      setStatus(t("statusSnapshotRestored"));
-      await renderQuickStats();
-    });
-    div
-      .querySelector("button[data-delete]")
-      .addEventListener("click", async (event) => {
-        event.stopPropagation();
-        await chrome.runtime.sendMessage({
-          type: "delete_snapshot",
-          snapshotId: snapshot.id,
-        });
-        setSummary(t("summarySnapshotDeleted"), "success");
-        setStatus(t("statusSnapshotDeleted"));
-        await loadState();
-      });
-    snapshotList.appendChild(div);
-  });
-}
-
-function renderArchives(archives) {
-  archiveList.innerHTML = "";
-  if (!archives.length) {
-    archiveList.innerHTML = `<div class="snapshot-meta">${t("emptyArchives")}</div>`;
-    return;
-  }
-
-  archives.slice(0, 5).forEach((archive) => {
-    const div = document.createElement("div");
-    div.className = "snapshot";
-    div.innerHTML = `
-      <div class="snapshot-title">${t("archiveSavedAt", formatDate(archive.createdAt))}</div>
-      <div class="snapshot-meta">${t("tabsCount", String(archive.tabs.length))}</div>
-      <div class="snapshot-actions">
-        <button data-restore="${archive.id}">${t("restore")}</button>
-        <button data-delete="${archive.id}" class="ghost">${t("delete")}</button>
-      </div>
-    `;
-    div.querySelector("button").addEventListener("click", async () => {
-      const response = await chrome.runtime.sendMessage({
-        type: "restore_archive",
-        archiveId: archive.id,
-      });
-      setSummary(
-        response?.restoredTabs
-          ? t("summaryArchiveRestored", String(response.restoredTabs))
-          : t("summaryArchiveRestoredFallback"),
-        response?.restoredTabs ? "success" : "warning",
-      );
-      setStatus(t("statusArchiveRestored"));
-      await renderQuickStats();
-    });
-    div
-      .querySelector("button[data-delete]")
-      .addEventListener("click", async (event) => {
-        event.stopPropagation();
-        await chrome.runtime.sendMessage({
-          type: "delete_archive",
-          archiveId: archive.id,
-        });
-        setSummary(t("summaryArchiveDeleted"), "success");
-        setStatus(t("statusArchiveDeleted"));
-        await loadState();
-      });
-    archiveList.appendChild(div);
-  });
+  return wrap;
 }
 
 function formatCountdown(targetTime) {
   if (!targetTime) return "";
-  const remainingMs = Math.max(0, targetTime - Date.now());
-  const totalSeconds = Math.ceil(remainingMs / 1000);
+  const remaining = Math.max(0, targetTime - Date.now());
+  const totalSeconds = Math.ceil(remaining / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-function updateAutoSuspendMeta(settings) {
-  if (!autoSuspendMeta) return;
-
-  if (settings.autoSuspend) {
-    if (!nextBackgroundIdleAt || Date.now() >= nextBackgroundIdleAt) {
-      const idleMinutes = Number(settings.idleMinutes || 20);
-      nextBackgroundIdleAt = Date.now() + idleMinutes * 60 * 1000;
-    }
-    autoSuspendMeta.textContent = `${t("suspendIdleTabs")} · ${t("nextBackgroundScanIn", formatCountdown(nextBackgroundIdleAt))}`;
-    autoSuspendMeta.style.display = "block";
-  } else {
-    autoSuspendMeta.textContent = "";
-    autoSuspendMeta.style.display = "none";
+function formatClock(timestamp) {
+  try {
+    return new Intl.DateTimeFormat(window.TabManagerI18n.getIntlLocale(), {
+      hour: "2-digit",
+      minute: "2-digit",
+    }).format(new Date(timestamp));
+  } catch {
+    return new Date(timestamp).toLocaleTimeString();
   }
 }
 
-function updateAutoArchiveMeta(settings) {
-  if (!autoArchiveMeta) return;
-  const { lastAutoArchive, autoArchiveEnabled } = autoArchiveMetaState;
+function formatDateTime(timestamp) {
+  try {
+    return new Intl.DateTimeFormat(window.TabManagerI18n.getIntlLocale(), {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(new Date(timestamp));
+  } catch {
+    return new Date(timestamp).toLocaleString();
+  }
+}
 
-  if (!autoArchiveEnabled && !lastAutoArchive?.timestamp) {
-    autoArchiveMeta.textContent = "";
-    autoArchiveMeta.style.display = "none";
+function highlightText(text, query) {
+  const frag = document.createDocumentFragment();
+  const source = String(text || "");
+  const q = String(query || "").trim();
+  if (!q) {
+    frag.appendChild(document.createTextNode(source));
+    return frag;
+  }
+  const pattern = q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const re = new RegExp(pattern, "gi");
+  let lastIndex = 0;
+  let match;
+  while ((match = re.exec(source)) !== null) {
+    if (match[0].length === 0) {
+      re.lastIndex += 1;
+      continue;
+    }
+    if (match.index > lastIndex) {
+      frag.appendChild(document.createTextNode(source.slice(lastIndex, match.index)));
+    }
+    const mark = document.createElement("mark");
+    mark.textContent = match[0];
+    frag.appendChild(mark);
+    lastIndex = re.lastIndex;
+  }
+  if (lastIndex < source.length) {
+    frag.appendChild(document.createTextNode(source.slice(lastIndex)));
+  }
+  return frag;
+}
+
+async function send(type, payload = {}) {
+  try {
+    const response = await chrome.runtime.sendMessage({ type, ...payload });
+    return response || { ok: false, error: "no_response" };
+  } catch (err) {
+    console.warn(`message ${type} failed`, err);
+    return { ok: false, error: String(err?.message || err) };
+  }
+}
+
+function errorText(result) {
+  return t(ERROR_KEYS[result?.error] || "errorGeneric");
+}
+
+let toastTimer = null;
+function showToast(text, tone = "success") {
+  if (!text) return;
+  els.toastText.textContent = text;
+  els.toast.classList.remove("is-success", "is-warning", "is-error", "is-neutral");
+  els.toast.classList.add(`is-${tone}`);
+  els.toast.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    els.toast.hidden = true;
+  }, 2600);
+}
+
+async function withButton(button, task) {
+  if (!button || button.disabled) return;
+  button.disabled = true;
+  try {
+    await task();
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Locale + theme + state loading                                      */
+/* ------------------------------------------------------------------ */
+
+function effectiveDark() {
+  const theme = document.documentElement.dataset.theme;
+  if (theme === "dark") return true;
+  if (theme === "light") return false;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches;
+}
+
+function updateThemeToggle() {
+  if (!els.themeToggle) return;
+  const dark = effectiveDark();
+  // The icon shows the mode the button switches to.
+  els.themeToggle.replaceChildren(makeIcon(dark ? "sun" : "moon"));
+  const label = t(dark ? "themeToggleLight" : "themeToggleDark");
+  els.themeToggle.setAttribute("aria-label", label);
+  els.themeToggle.title = label;
+  els.themeToggle.dataset.tooltip = label;
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = THEMES.includes(theme) ? theme : "system";
+  updateThemeToggle();
+}
+
+async function toggleTheme() {
+  const next = effectiveDark() ? "light" : "dark";
+  // Apply immediately so the switch feels instant, then persist.
+  applyTheme(next);
+  if (state.settings) state.settings = { ...state.settings, theme: next };
+  try {
+    const res = await send("set_settings", { payload: { theme: next } });
+    if (!res.ok) {
+      showToast(errorText(res), "error");
+      await refreshAll();
+      return;
+    }
+    if (res.settings) {
+      state.settings = res.settings;
+      applyTheme(state.settings.theme);
+    }
+  } catch (err) {
+    console.error("Theme toggle failed", err);
+    showToast(t("errorGeneric"), "error");
+    await refreshAll();
+  }
+}
+
+async function applyLocale(language) {
+  const target = language || "system";
+  if (state.appliedLanguage === target && window.TabManagerI18n.getLocale()) {
+    updateThemeToggle();
+    return false;
+  }
+  await window.TabManagerI18n.load(target);
+  window.TabManagerI18n.localizeDocument(document);
+  state.appliedLanguage = target;
+  updateThemeToggle();
+  return true;
+}
+
+let stateSeq = 0;
+let tabsSeq = 0;
+
+async function refreshAll() {
+  const seq = ++stateSeq;
+  const res = await send("get_state");
+  if (seq !== stateSeq) return;
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  state.settings = res.settings;
+  state.snapshots = res.snapshots || [];
+  state.archives = res.archives || [];
+  state.runtime = res.runtime || { nextScanAt: null, lastScan: null };
+  applyTheme(state.settings.theme);
+
+  const languageChanged = await applyLocale(state.settings.language);
+  if (seq !== stateSeq) return;
+  if (languageChanged) resetUngroupArm();
+
+  await refreshTabs();
+  if (seq !== stateSeq) return;
+  renderAutomate();
+  renderSaved();
+  renderCounts();
+}
+
+async function refreshTabs() {
+  const seq = ++tabsSeq;
+  try {
+    let win = null;
+    try {
+      win = await chrome.windows.getCurrent();
+    } catch {
+      win = null;
+    }
+    const windows = await chrome.windows.getAll({ windowTypes: ["normal"] });
+    if (seq !== tabsSeq) return;
+
+    let windowId = state.windowId;
+    if (win && Number.isInteger(win.id)) windowId = win.id;
+    const windowOrder = new Map(windows.map((w, index) => [w.id, index + 1]));
+    if (windows.length > 0 && !windows.some((w) => w.id === windowId)) {
+      windowId = windows[0].id;
+    }
+    let scope = state.scope;
+    if (windows.length <= 1) scope = "window";
+
+    let tabs = [];
+    let groups = [];
+    if (scope === "all" && windows.length > 0) {
+      const perWindow = await Promise.all(
+        windows.map((w) => chrome.tabs.query({ windowId: w.id }).catch(() => [])),
+      );
+      tabs = perWindow
+        .flat()
+        .sort(
+          (a, b) =>
+            (windowOrder.get(a.windowId) ?? 999) - (windowOrder.get(b.windowId) ?? 999) ||
+            a.index - b.index,
+        );
+      groups = await chrome.tabGroups.query({});
+    } else if (Number.isInteger(windowId)) {
+      tabs = await chrome.tabs.query({ windowId: windowId });
+      tabs.sort((a, b) => a.index - b.index);
+      groups = await chrome.tabGroups.query({ windowId: windowId });
+    }
+    if (seq !== tabsSeq) return;
+
+    state.windowId = windowId;
+    state.windowCount = windows.length;
+    state.windowOrder = windowOrder;
+    state.scope = scope;
+    state.tabs = tabs;
+    state.groups = new Map(groups.map((group) => [group.id, group]));
+    const alive = new Set(tabs.map((tab) => tab.id));
+    for (const id of [...state.selected]) {
+      if (!alive.has(id)) state.selected.delete(id);
+    }
+
+    renderScope();
+    renderTabs();
+    renderBulkBar();
+    renderCounts();
+  } catch (err) {
+    console.warn("refreshTabs failed", err);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabs view                                                           */
+/* ------------------------------------------------------------------ */
+
+function renderScope() {
+  const multiple = state.windowCount > 1;
+  els.scopeSwitch.hidden = !multiple;
+  els.scopeWindow.classList.toggle("is-active", state.scope === "window");
+  els.scopeAll.classList.toggle("is-active", state.scope === "all");
+  els.scopeWindow.setAttribute("aria-pressed", String(state.scope === "window"));
+  els.scopeAll.setAttribute("aria-pressed", String(state.scope === "all"));
+}
+
+function renderCounts() {
+  const sleeping = state.tabs.filter((tab) => tab.discarded).length;
+  els.summary.textContent = t("summaryStats", [
+    String(state.tabs.length),
+    String(state.groups.size),
+    String(sleeping),
+  ]);
+  const savedTotal = state.snapshots.length + state.archives.length;
+  els.savedCount.textContent = savedTotal ? String(savedTotal) : "";
+  els.savedCount.hidden = savedTotal === 0;
+  renderResultCount();
+}
+
+function renderResultCount() {
+  const q = state.query.trim();
+  els.resultCount.textContent = q
+    ? t("visibleCount", [String(state.visibleTabs.length), String(state.tabs.length)])
+    : "";
+}
+
+function buildBadge(text, className, options = {}) {
+  const badge = document.createElement("span");
+  badge.className = `badge ${className}`;
+  badge.title = options.title || text;
+  if (options.dot) {
+    const dot = document.createElement("span");
+    dot.className = "badge-dot";
+    badge.appendChild(dot);
+  }
+  if (options.icon) badge.appendChild(makeIcon(options.icon));
+  const label = document.createElement("span");
+  label.className = "badge-label";
+  label.textContent = text;
+  badge.appendChild(label);
+  return badge;
+}
+
+function buildGroupBadge(group) {
+  const badge = document.createElement("span");
+  badge.className = "badge badge-group";
+  badge.style.setProperty("--group-color", GROUP_COLOR_HEX[group.color] || "#1a73e8");
+  badge.title = group.title || t("badgeGroupFallback");
+  const dot = document.createElement("span");
+  dot.className = "badge-dot";
+  badge.appendChild(dot);
+  const label = document.createElement("span");
+  label.className = "badge-label";
+  label.textContent = group.title || t("badgeGroupFallback");
+  badge.appendChild(label);
+  return badge;
+}
+
+function buildFavicon(tab) {
+  const wrap = document.createElement("span");
+  wrap.className = "tab-icon";
+  wrap.setAttribute("aria-hidden", "true");
+  const url = tab.favIconUrl || "";
+  const canLoad = !tab.discarded && /^(https?:|data:image\/)/i.test(url);
+  if (canLoad) {
+    const img = document.createElement("img");
+    img.src = url;
+    img.alt = "";
+    img.loading = "lazy";
+    img.addEventListener(
+      "error",
+      () => {
+        wrap.replaceChildren(makeIcon("globe"));
+      },
+      { once: true },
+    );
+    wrap.appendChild(img);
+  } else {
+    wrap.appendChild(makeIcon("globe"));
+  }
+  return wrap;
+}
+
+function buildTabRow(tab) {
+  const row = document.createElement("div");
+  row.className = "tab-row";
+  row.dataset.tabId = String(tab.id);
+  row.setAttribute("role", "option");
+  if (tab.active) row.classList.add("is-active");
+  if (tab.discarded) row.classList.add("is-discarded");
+  if (state.selected.has(tab.id)) row.classList.add("is-selected");
+  row.setAttribute("aria-selected", String(state.selected.has(tab.id)));
+
+  const check = document.createElement("input");
+  check.type = "checkbox";
+  check.className = "tab-check";
+  check.checked = state.selected.has(tab.id);
+  check.setAttribute("aria-label", t("selectTabAria", [tab.title || t("tabUntitled")]));
+  check.addEventListener("click", (event) => event.stopPropagation());
+  check.addEventListener("change", () => toggleSelect(tab.id, check.checked));
+  row.appendChild(check);
+
+  row.appendChild(buildFavicon(tab));
+
+  const main = document.createElement("div");
+  main.className = "tab-main";
+
+  const titleEl = document.createElement("div");
+  titleEl.className = "tab-title";
+  titleEl.title = tab.title || "";
+  titleEl.appendChild(highlightText(tab.title || t("tabUntitled"), state.query));
+  main.appendChild(titleEl);
+
+  const sub = document.createElement("div");
+  sub.className = "tab-sub";
+  const hostEl = document.createElement("span");
+  hostEl.className = "tab-host";
+  hostEl.textContent = (getHost(tab.url) || tab.url || "").slice(0, 60);
+  sub.appendChild(hostEl);
+
+  if (tab.active) sub.appendChild(buildBadge(t("badgeActive"), "badge-active", { dot: true }));
+  if (tab.pinned) sub.appendChild(buildBadge(t("badgePinned"), "badge-pinned", { icon: "pin" }));
+  if (tab.discarded) sub.appendChild(buildBadge(t("badgeSleeping"), "badge-sleep"));
+  const group = state.groups.get(tab.groupId);
+  if (group) sub.appendChild(buildGroupBadge(group));
+  if (state.scope === "all" && tab.windowId !== state.windowId) {
+    const ordinal = String(state.windowOrder.get(tab.windowId) ?? "?");
+    sub.appendChild(
+      buildBadge(t("windowBadge", [ordinal]), "badge-window", {
+        title: t("windowBadgeTitle", [ordinal]),
+      }),
+    );
+  }
+  main.appendChild(sub);
+  row.appendChild(main);
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "tab-close";
+  const closeLabel = t("closeTabAria", [tab.title || t("tabUntitled")]);
+  closeBtn.setAttribute("aria-label", closeLabel);
+  closeBtn.title = closeLabel;
+  closeBtn.appendChild(makeIcon("close"));
+  closeBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    closeSingleTab(tab.id);
+  });
+  row.appendChild(closeBtn);
+
+  row.addEventListener("click", (event) => {
+    if (event.ctrlKey || event.metaKey) {
+      toggleSelect(tab.id, !state.selected.has(tab.id));
+      return;
+    }
+    focusTab(tab);
+  });
+
+  return row;
+}
+
+function renderTabs() {
+  const tabs = filterAndRankTabs(state.tabs, state.query);
+  state.visibleTabs = tabs;
+  state.focusedIndex = -1;
+
+  const frag = document.createDocumentFragment();
+  if (!tabs.length) {
+    const hasQuery = Boolean(state.query.trim());
+    frag.appendChild(
+      makeEmptyState(
+        hasQuery ? "search" : "tabs",
+        "",
+        hasQuery ? t("emptyNoResults") : t("emptyNoTabs"),
+      ),
+    );
+  } else {
+    for (const tab of tabs) frag.appendChild(buildTabRow(tab));
+  }
+  els.tabList.replaceChildren(frag);
+  els.listHint.hidden = tabs.length === 0;
+  renderResultCount();
+}
+
+function renderBulkBar() {
+  const count = state.selected.size;
+  els.bulkBar.hidden = count === 0;
+  if (!count) {
+    closeGroupEditor();
+    return;
+  }
+  els.bulkCount.textContent = t("selectionCount", [String(count)]);
+  const allSelected =
+    state.visibleTabs.length > 0 &&
+    state.visibleTabs.every((tab) => state.selected.has(tab.id));
+  els.bulkSelectAll.hidden = allSelected;
+}
+
+function toggleSelect(tabId, checked) {
+  if (checked) state.selected.add(tabId);
+  else state.selected.delete(tabId);
+
+  const row = els.tabList.querySelector(`.tab-row[data-tab-id="${tabId}"]`);
+  if (row) {
+    row.classList.toggle("is-selected", checked);
+    row.setAttribute("aria-selected", String(checked));
+    const box = row.querySelector(".tab-check");
+    if (box) box.checked = checked;
+  }
+  renderBulkBar();
+}
+
+function clearSelection() {
+  state.selected.clear();
+  closeGroupEditor();
+  renderTabs();
+  renderBulkBar();
+}
+
+function openGroupEditor() {
+  const selectedTabs = state.tabs.filter((tab) => state.selected.has(tab.id));
+  if (!selectedTabs.length) {
+    showToast(t("errorNoTabs"), "warning");
+    return;
+  }
+  if (new Set(selectedTabs.map((tab) => tab.windowId)).size > 1) {
+    showToast(t("bulkGroupMixed"), "warning");
+    return;
+  }
+  if (!els.groupEditor.hidden) {
+    els.groupName.focus();
+    return;
+  }
+  els.groupEditor.hidden = false;
+  if (!els.groupName.value.trim()) {
+    const hosts = new Set(
+      selectedTabs
+        .filter((tab) => isWebUrl(tab.url))
+        .map((tab) => getGroupHost(tab.url))
+        .filter(Boolean),
+    );
+    if (hosts.size === 1) els.groupName.value = [...hosts][0];
+  }
+  els.groupName.focus();
+  els.groupName.select();
+}
+
+function closeGroupEditor() {
+  els.groupEditor.hidden = true;
+  els.groupName.value = "";
+}
+
+async function createGroupFromSelection() {
+  const tabIds = [...state.selected];
+  if (!tabIds.length) {
+    showToast(t("errorNoTabs"), "warning");
+    return;
+  }
+  const name = els.groupName.value.trim() || t("newGroupDefault");
+  const res = await send("create_custom_group", {
+    payload: { tabIds, name, color: state.groupColor },
+  });
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  showToast(t("toastGroupedCreated", [res.name, String(res.tabCount)]), "success");
+  clearSelection();
+  await refreshTabs();
+}
+
+async function focusTab(tab) {
+  try {
+    await chrome.tabs.update(tab.id, { active: true });
+    await chrome.windows.update(tab.windowId, { focused: true });
+  } catch {
+    showToast(t("tabFocusError"), "warning");
+    scheduleTabsRefresh();
+  }
+}
+
+async function closeSingleTab(tabId) {
+  const res = await send("close_tabs", { tabIds: [tabId] });
+  if (!res.ok) showToast(errorText(res), "error");
+  scheduleTabsRefresh();
+}
+
+function setFocused(index) {
+  const rows = els.tabList.querySelectorAll(".tab-row");
+  rows.forEach((row, i) => row.classList.toggle("is-focused", i === index));
+  state.focusedIndex = index;
+  if (index >= 0 && rows[index]) {
+    rows[index].scrollIntoView({ block: "nearest" });
+  }
+}
+
+function clearSearch({ keepFocus = true } = {}) {
+  els.tabSearch.value = "";
+  state.query = "";
+  els.searchClear.hidden = true;
+  renderTabs();
+  if (keepFocus) els.tabSearch.focus();
+}
+
+let searchDebounce = null;
+function scheduleListRender() {
+  if (searchDebounce) clearTimeout(searchDebounce);
+  searchDebounce = setTimeout(() => {
+    searchDebounce = null;
+    renderTabs();
+  }, 40);
+}
+
+/* ------------------------------------------------------------------ */
+/* Automate view                                                       */
+/* ------------------------------------------------------------------ */
+
+function renderAutomate() {
+  const settings = state.settings;
+  if (!settings) return;
+  els.autoSuspendToggle.checked = Boolean(settings.autoSuspend);
+  els.autoGroupToggle.checked = Boolean(settings.autoGroup);
+  els.autoArchiveToggle.checked = Boolean(settings.autoArchive);
+  if (document.activeElement !== els.idleMinutesInline) {
+    els.idleMinutesInline.value = String(settings.idleMinutes);
+  }
+  if (document.activeElement !== els.archiveMinutesInline) {
+    els.archiveMinutesInline.value = String(settings.archiveIdleMinutes);
+  }
+  renderAutomateMeta();
+}
+
+function renderAutomateMeta() {
+  const settings = state.settings;
+  if (!settings) return;
+  const countdown = state.runtime.nextScanAt ? formatCountdown(state.runtime.nextScanAt) : "";
+  els.suspendMeta.textContent =
+    settings.autoSuspend && countdown ? t("scanNext", [countdown]) : "";
+  els.archiveMeta.textContent =
+    settings.autoArchive && countdown ? t("scanNext", [countdown]) : "";
+
+  const last = state.runtime.lastScan;
+  if (last && Number.isFinite(last.timestamp)) {
+    els.lastScanMeta.textContent = t("scanLast", [
+      formatClock(last.timestamp),
+      String(last.suspended ?? 0),
+      String(last.archived ?? 0),
+    ]);
+  } else if (settings.autoSuspend || settings.autoArchive) {
+    els.lastScanMeta.textContent = t("scanNever");
+  } else {
+    els.lastScanMeta.textContent = "";
+  }
+}
+
+async function updateSetting(payload, successToast) {
+  const res = await send("set_settings", { payload });
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return false;
+  }
+  state.settings = res.settings;
+  renderAutomate();
+  if (successToast) showToast(successToast, "success");
+  await refreshAll();
+  return true;
+}
+
+function bindToggle(toggle, key, onKey, offKey) {
+  toggle.addEventListener("change", async () => {
+    const next = toggle.checked;
+    toggle.disabled = true;
+    try {
+      const ok = await updateSetting(
+        { [key]: next },
+        next ? t(onKey) : t(offKey),
+      );
+      if (!ok) toggle.checked = !next;
+    } finally {
+      toggle.disabled = false;
+    }
+  });
+}
+
+async function commitMinutes(input, key, toastKey) {
+  const fallback = state.settings?.[key] ?? 20;
+  const trimmed = input.value.trim();
+  const parsed = Number(trimmed);
+  const raw = trimmed === "" || !Number.isFinite(parsed) ? fallback : parsed;
+  const value = Math.min(1440, Math.max(1, Math.round(raw)));
+  input.value = String(value);
+  if (value === state.settings?.[key]) return;
+  const ok = await updateSetting({ [key]: value }, t(toastKey, [String(value)]));
+  if (!ok) input.value = String(state.settings?.[key] ?? fallback);
+}
+
+function resetUngroupArm() {
+  state.ungroupArmed = false;
+  if (state.ungroupTimer) {
+    clearTimeout(state.ungroupTimer);
+    state.ungroupTimer = null;
+  }
+  els.ungroupLabel.textContent = t("actionUngroupAll");
+  els.actionUngroup.classList.remove("is-armed");
+}
+
+async function runUngroup() {
+  els.actionUngroup.disabled = true;
+  try {
+    const res = await send("ungroup_now", { windowId: state.windowId });
+    if (!res.ok) {
+      showToast(errorText(res), "error");
+      return;
+    }
+    showToast(
+      res.ungrouped
+        ? t("toastUngrouped", [String(res.ungrouped)])
+        : t("toastUngroupedNone"),
+      res.ungrouped ? "success" : "neutral",
+    );
+    await refreshTabs();
+  } finally {
+    els.actionUngroup.disabled = false;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Saved view                                                          */
+/* ------------------------------------------------------------------ */
+
+function renderSaved() {
+  els.snapCount.textContent = state.snapshots.length ? String(state.snapshots.length) : "";
+  els.archCount.textContent = state.archives.length ? String(state.archives.length) : "";
+  renderSavedPane();
+  renderSnapshots();
+  renderArchives();
+  renderCounts();
+}
+
+function renderSavedPane() {
+  const showSnapshots = state.savedPane === "snapshots";
+  els.paneSnapshots.classList.toggle("is-active", showSnapshots);
+  els.paneArchive.classList.toggle("is-active", !showSnapshots);
+  els.paneSnapshots.setAttribute("aria-pressed", String(showSnapshots));
+  els.paneArchive.setAttribute("aria-pressed", String(!showSnapshots));
+  els.snapshotsPane.hidden = !showSnapshots;
+  els.archivePane.hidden = showSnapshots;
+}
+
+function buildSavedCard(type, item, title) {
+  const tabs = Array.isArray(item.tabs) ? item.tabs : [];
+  const card = document.createElement("article");
+  card.className = "saved-card";
+
+  const head = document.createElement("div");
+  head.className = "saved-head-row";
+  const titleEl = document.createElement("div");
+  titleEl.className = "saved-title";
+  titleEl.textContent = title;
+  titleEl.title = title;
+  const meta = document.createElement("div");
+  meta.className = "saved-meta";
+  meta.textContent = t("tabsCountShort", [String(tabs.length)]);
+  head.append(titleEl, meta);
+  card.appendChild(head);
+
+  if (tabs.length) {
+    const preview = document.createElement("div");
+    preview.className = "saved-preview";
+    for (const tab of tabs.slice(0, 3)) {
+      const line = document.createElement("div");
+      line.className = "preview-line";
+      line.textContent = tab.title || tab.url || t("tabUntitled");
+      line.title = tab.url || "";
+      preview.appendChild(line);
+    }
+    if (tabs.length > 3) {
+      const more = document.createElement("div");
+      more.className = "preview-more";
+      more.textContent = t("moreTabs", [String(tabs.length - 3)]);
+      preview.appendChild(more);
+    }
+    card.appendChild(preview);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "saved-actions";
+  const restoreBtn = document.createElement("button");
+  restoreBtn.type = "button";
+  restoreBtn.className = "btn btn-outline btn-sm";
+  restoreBtn.dataset.action = type === "snapshot" ? "restore-snapshot" : "restore-archive";
+  restoreBtn.dataset.id = item.id;
+  restoreBtn.textContent = t("restore");
+  const spacer = document.createElement("span");
+  spacer.className = "spacer";
+  const deleteBtn = document.createElement("button");
+  deleteBtn.type = "button";
+  deleteBtn.className = "btn btn-ghost btn-sm danger";
+  deleteBtn.dataset.action = type === "snapshot" ? "delete-snapshot" : "delete-archive";
+  deleteBtn.dataset.id = item.id;
+  deleteBtn.textContent = t("delete");
+  actions.append(restoreBtn, spacer, deleteBtn);
+  card.appendChild(actions);
+
+  return card;
+}
+
+function renderSnapshots() {
+  if (!state.snapshots.length) {
+    els.snapshotList.replaceChildren(
+      makeEmptyState("snapshot", t("emptySnapshotsTitle"), t("emptySnapshotsDesc"), "saved-empty"),
+    );
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const snapshot of state.snapshots) {
+    frag.appendChild(
+      buildSavedCard(
+        "snapshot",
+        snapshot,
+        t("snapshotTitle", [formatDateTime(snapshot.createdAt)]),
+      ),
+    );
+  }
+  els.snapshotList.replaceChildren(frag);
+}
+
+function renderArchives() {
+  if (!state.archives.length) {
+    els.archiveList.replaceChildren(
+      makeEmptyState("archive", t("emptyArchiveTitle"), t("emptyArchiveDesc"), "saved-empty"),
+    );
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  for (const archive of state.archives) {
+    frag.appendChild(
+      buildSavedCard(
+        "archive",
+        archive,
+        t("archiveTitle", [formatDateTime(archive.createdAt)]),
+      ),
+    );
+  }
+  els.archiveList.replaceChildren(frag);
+}
+
+function armDelete(button) {
+  button.dataset.armed = "true";
+  button.classList.add("is-armed");
+  button.textContent = t("confirmDelete");
+  if (button._armTimer) clearTimeout(button._armTimer);
+  button._armTimer = setTimeout(() => {
+    if (button.isConnected) resetDelete(button);
+  }, 3000);
+}
+
+function resetDelete(button) {
+  if (button._armTimer) {
+    clearTimeout(button._armTimer);
+    button._armTimer = null;
+  }
+  button.dataset.armed = "";
+  button.classList.remove("is-armed");
+  button.textContent = t("delete");
+}
+
+async function handleSavedClick(event) {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;
+  const { action, id } = button.dataset;
+
+  if (action === "restore-snapshot") {
+    await withButton(button, async () => {
+      const res = await send("restore_snapshot", { snapshotId: id, windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(t("toastSnapshotRestored", [String(res.restoredTabs)]), "success");
+      await refreshAll();
+    });
     return;
   }
 
-  const parts = [];
-  if (autoArchiveEnabled) {
-    if (!nextAutoArchiveAt || Date.now() >= nextAutoArchiveAt) {
-      const periodInMinutes = Number(settings.archiveIdleMinutes) || 60;
-      nextAutoArchiveAt = Date.now() + periodInMinutes * 60 * 1000;
-    }
-    parts.push(t("nextBackgroundScanIn", formatCountdown(nextAutoArchiveAt)));
-  }
-  if (lastAutoArchive?.timestamp) {
-    const time = new Date(lastAutoArchive.timestamp).toLocaleTimeString();
-    const result = t("autoArchiveRunStats", [
-      String(lastAutoArchive.scanned || 0),
-      String(lastAutoArchive.archived || 0),
-      String(lastAutoArchive.skipped || 0),
-    ]);
-    parts.push(`${time} · ${result}`);
-  }
-
-  autoArchiveMeta.textContent = `${t("autoArchiveTitle")} · ${parts.join(" · ")}`;
-  autoArchiveMeta.style.display = "block";
-}
-
-function renderTimedActionMeta(settings) {
-  updateAutoSuspendMeta(settings);
-  updateAutoArchiveMeta(settings);
-}
-
-function syncAutoArchiveCountdownTimer() {
-  if (autoArchiveCountdownTimer) {
-    clearInterval(autoArchiveCountdownTimer);
-    autoArchiveCountdownTimer = null;
-  }
-  if (
-    nextBackgroundIdleAt ||
-    (autoArchiveMetaState.autoArchiveEnabled && nextAutoArchiveAt)
-  ) {
-    autoArchiveCountdownTimer = setInterval(() => {
-      renderTimedActionMeta(autoArchiveMetaState.settings);
-    }, 1000);
-  }
-}
-
-function renderAutoArchiveMeta(lastAutoArchive, settings) {
-  autoArchiveMetaState = {
-    lastAutoArchive,
-    autoArchiveEnabled: settings.autoArchive,
-    settings,
-  };
-  renderTimedActionMeta(settings);
-  syncAutoArchiveCountdownTimer();
-}
-
-function formatDate(timestamp) {
-  return new Date(timestamp).toLocaleString();
-}
-
-if (suspendNow) {
-  suspendNow.addEventListener("click", async () => {
-    setStatus(t("statusSuspending"));
-    const response = await chrome.runtime.sendMessage({ type: "suspend_now" });
-    setStatus(
-      response?.discarded
-        ? t("statusSuspendedTabs", String(response.discarded))
-        : t("statusNoIdleTabs"),
-    );
-    setSummary(
-      response?.discarded
-        ? t("summarySuspendedTabs", String(response.discarded))
-        : t("summaryNoSuspendedTabs"),
-      response?.discarded ? "success" : "warning",
-    );
-    await renderQuickStats();
-  });
-}
-
-if (groupNow) {
-  groupNow.addEventListener("click", async () => {
-    setStatus(t("statusGrouping"));
-    const response = await chrome.runtime.sendMessage({ type: "group_now" });
-    const touched =
-      (response?.attachedTabs || 0) + (response?.mergedGroups || 0);
-    setStatus(touched ? t("statusTabsGrouped") : t("statusNoGroupingChanges"));
-    setSummary(
-      touched
-        ? t("summaryGroupingChanged", [
-            String(response.attachedTabs || 0),
-            String(response.createdGroups || 0),
-            String(response.mergedGroups || 0),
-          ])
-        : t("summaryGroupingClean"),
-      touched ? "success" : "warning",
-    );
-    await renderQuickStats();
-  });
-}
-
-if (ungroupNow) {
-  ungroupNow.addEventListener("click", async () => {
-    setStatus(t("statusUngrouping"));
-    const response = await chrome.runtime.sendMessage({ type: "ungroup_now" });
-    setStatus(
-      response?.ungrouped
-        ? t("statusUngroupedTabs", String(response.ungrouped))
-        : t("statusNoGroupedTabs"),
-    );
-    setSummary(
-      response?.ungrouped
-        ? t("summaryUngroupedTabs", String(response.ungrouped))
-        : t("summaryNoUngroupedTabs"),
-      response?.ungrouped ? "success" : "warning",
-    );
-    await renderQuickStats();
-  });
-}
-
-if (dedupeNow) {
-  dedupeNow.addEventListener("click", async () => {
-    setStatus(t("statusClosingDuplicates"));
-    const response = await chrome.runtime.sendMessage({ type: "dedupe_now" });
-    setStatus(
-      response?.closedTabs
-        ? t("statusClosedDuplicates", String(response.closedTabs))
-        : t("statusNoDuplicates"),
-    );
-    setSummary(
-      response?.closedTabs
-        ? t("summaryClosedDuplicates", String(response.closedTabs))
-        : t("summaryNoDuplicates"),
-      response?.closedTabs ? "success" : "warning",
-    );
-    await renderQuickStats();
-  });
-}
-
-if (archiveNow) {
-  archiveNow.addEventListener("click", async () => {
-    setStatus(t("statusArchiving"));
-    const response = await chrome.runtime.sendMessage({ type: "archive_now" });
-    setStatus(
-      response?.archived
-        ? t("statusArchivedTabs", String(response.archived))
-        : t("statusNoArchivedTabs"),
-    );
-    setSummary(
-      response?.archived
-        ? t("summaryArchivedTabs", [
-            String(response.archived),
-            String(response.closed || 0),
-          ])
-        : t("summaryNoArchivedTabs"),
-      response?.archived ? "success" : "warning",
-    );
-    await loadState();
-  });
-}
-
-if (saveSnapshot) {
-  saveSnapshot.addEventListener("click", async () => {
-    const response = await chrome.runtime.sendMessage({
-      type: "save_snapshot",
+  if (action === "restore-archive") {
+    await withButton(button, async () => {
+      const res = await send("restore_archive", { archiveId: id, windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(t("toastArchiveRestored", [String(res.restoredTabs)]), "success");
+      await refreshAll();
     });
-    setStatus(
-      response?.savedTabs
-        ? t("statusSavedTabs", String(response.savedTabs))
-        : t("statusSnapshotSaved"),
-    );
-    setSummary(
-      response?.savedTabs
-        ? t("summarySnapshotSaved", String(response.savedTabs))
-        : t("summarySnapshotSavedFallback"),
-      response?.savedTabs ? "success" : "warning",
-    );
-    await loadState();
-  });
-}
-
-if (autoGroupToggle) {
-  autoGroupToggle.addEventListener("change", async () => {
-    const next = autoGroupToggle.checked;
-    await chrome.runtime.sendMessage({
-      type: "set_settings",
-      payload: { autoGroup: next },
-    });
-    if (next) {
-      const response = await chrome.runtime.sendMessage({ type: "group_now" });
-      setSummary(
-        t("summaryAutoGroupEnabled", [
-          String(response?.attachedTabs || 0),
-          String(response?.createdGroups || 0),
-          String(response?.mergedGroups || 0),
-        ]),
-        "success",
-      );
-    } else {
-      setSummary(t("summaryAutoGroupDisabled"), "success");
-    }
-    setStatus(next ? t("statusAutoGroupOn") : t("statusAutoGroupOff"));
-    if (autoGroupState) {
-      autoGroupState.textContent = next ? t("stateOn") : t("stateOff");
-      autoGroupState.classList.toggle("on", next);
-    }
-    await loadState();
-  });
-}
-
-if (autoSuspendToggle) {
-  autoSuspendToggle.addEventListener("change", async () => {
-    const next = autoSuspendToggle.checked;
-    await chrome.runtime.sendMessage({
-      type: "set_settings",
-      payload: { autoSuspend: next },
-    });
-    if (autoSuspendState) {
-      autoSuspendState.textContent = next ? t("stateOn") : t("stateOff");
-      autoSuspendState.classList.toggle("on", next);
-    }
-    setStatus(next ? t("statusAutoSuspendOn") : t("statusAutoSuspendOff"));
-    setSummary(
-      next ? t("summaryAutoSuspendEnabled") : t("summaryAutoSuspendDisabled"),
-      "success",
-    );
-
-    const settings = await chrome.runtime.sendMessage({ type: "get_settings" });
-    if (next && settings?.settings) {
-      const idleMinutes = settings.settings.idleMinutes || 20;
-      nextBackgroundIdleAt = Date.now() + idleMinutes * 60 * 1000;
-    } else {
-      nextBackgroundIdleAt = null;
-    }
-
-    await loadState();
-  });
-}
-
-if (autoArchiveToggle) {
-  autoArchiveToggle.addEventListener("change", async () => {
-    const next = autoArchiveToggle.checked;
-    await chrome.runtime.sendMessage({
-      type: "set_settings",
-      payload: { autoArchive: next },
-    });
-    if (autoArchiveState) {
-      autoArchiveState.textContent = next ? t("stateOn") : t("stateOff");
-      autoArchiveState.classList.toggle("on", next);
-    }
-    setStatus(next ? t("metaAutoArchiveOn") : t("metaAutoArchiveOff"));
-    setSummary(
-      next ? t("summaryAutoArchiveEnabled") : t("summaryAutoArchiveDisabled"),
-      "success",
-    );
-    await loadState();
-  });
-}
-
-chrome.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local") return;
-  if (changes.settings || changes.snapshots || changes.archives) {
-    loadState();
-  }
-});
-
-chrome.runtime.onMessage.addListener((message) => {
-  if (message?.type === "state_updated") {
-    if (
-      previewLanguage &&
-      message.language &&
-      message.language === previewLanguage
-    ) {
-      previewLanguage = null;
-    }
-    loadState();
-  }
-  if (message?.type === "preview_language") {
-    previewLanguage = message.language || "system";
-    applyLocale(message.language);
-  }
-});
-
-if (panelToastClose) {
-  panelToastClose.addEventListener("click", () => {
-    if (toastTimer) {
-      clearTimeout(toastTimer);
-      toastTimer = null;
-    }
-    if (panelToast) {
-      panelToast.classList.add("is-hidden");
-    }
-  });
-}
-
-loadState();
-
-(function initSearchAndGroup() {
-  const input = document.getElementById("sgInput");
-  const clearBtn = document.getElementById("sgClearBtn");
-  const selectedBadge = document.getElementById("sgSelectedBadge");
-  const selectedCount = document.getElementById("sgSelectedCount");
-  const list = document.getElementById("sgList");
-  const groupBar = document.getElementById("sgGroupBar");
-  const groupName = document.getElementById("sgGroupName");
-  const colorPicker = document.getElementById("sgColorPicker");
-  const createBtn = document.getElementById("sgCreateBtn");
-  const feedback = document.getElementById("sgFeedback");
-
-  if (!input || !list) return;
-
-  let allTabs = [];
-  let displayTabs = [];
-  let selectedIds = new Set();
-  let focusedIndex = -1;
-  let selectedColor = "blue";
-  let debounceTimer = null;
-  const DEBOUNCE_MS = 80;
-  const MAX_DISPLAY = 50;
-
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
+    return;
   }
 
-  function highlight(text, query) {
-    if (!query) return escapeHtml(text);
-    const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const parts = escapeHtml(text).split(
-      new RegExp(
-        `(${escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`,
-        "gi",
-      ),
-    );
-
-    const re = new RegExp(`(${safeQ})`, "gi");
-    return escapeHtml(text).replace(re, "<mark>$1</mark>");
-  }
-
-  function getHost(url) {
-    try {
-      return new URL(url).hostname.replace(/^www\./, "");
-    } catch {
-      return "";
-    }
-  }
-
-  async function refreshCache() {
-    try {
-      const res = await chrome.runtime.sendMessage({
-        type: "get_tabs_for_panel",
-      });
-      allTabs = res?.ok ? res.tabs : [];
-    } catch {
-      allTabs = [];
-    }
-  }
-
-  function filterTabs(query) {
-    const q = query.trim().toLowerCase();
-    if (!q) return allTabs.slice(0, MAX_DISPLAY);
-
-    const titlePrefix = [];
-    const titleContain = [];
-    const urlContain = [];
-
-    for (const tab of allTabs) {
-      const title = (tab.title || "").toLowerCase();
-      const url = (tab.url || "").toLowerCase();
-      if (title.startsWith(q)) titlePrefix.push(tab);
-      else if (title.includes(q)) titleContain.push(tab);
-      else if (url.includes(q)) urlContain.push(tab);
-    }
-    return [...titlePrefix, ...titleContain, ...urlContain].slice(
-      0,
-      MAX_DISPLAY,
-    );
-  }
-
-  function render(query = "") {
-    displayTabs = filterTabs(query);
-    list.innerHTML = "";
-    focusedIndex = -1;
-
-    if (!displayTabs.length) {
-      const empty = document.createElement("div");
-      empty.className = "sg-empty";
-      empty.textContent = query.trim()
-        ? `No tabs matching "${query.trim()}"`
-        : "No tabs open.";
-      list.appendChild(empty);
+  if (action === "delete-snapshot" || action === "delete-archive") {
+    if (button.dataset.armed !== "true") {
+      armDelete(button);
       return;
     }
-
-    for (const tab of displayTabs) {
-      list.appendChild(buildItem(tab, query));
-    }
-
-    const hint = document.createElement("div");
-    hint.className = "sg-hint-bar";
-    hint.innerHTML =
-      `<span class="sg-kbd">↑↓</span> navigate &nbsp;` +
-      `<span class="sg-kbd">↵</span> jump &nbsp;` +
-      `<span class="sg-kbd">Space</span> select &nbsp;` +
-      `<span class="sg-kbd">Esc</span> clear`;
-    list.appendChild(hint);
-  }
-
-  function buildItem(tab, query) {
-    const item = document.createElement("div");
-    item.className = "sg-item";
-    item.dataset.tabId = tab.id;
-    if (selectedIds.has(tab.id)) item.classList.add("is-selected");
-
-    const cb = document.createElement("div");
-    cb.className = "sg-checkbox";
-    const tick = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    tick.setAttribute("viewBox", "0 0 8 8");
-    tick.setAttribute("fill", "none");
-    tick.classList.add("sg-checkbox-tick");
-    const tp = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    tp.setAttribute("d", "M1 4l2 2 4-4");
-    tp.setAttribute("stroke", "white");
-    tp.setAttribute("stroke-width", "1.5");
-    tp.setAttribute("stroke-linecap", "round");
-    tp.setAttribute("stroke-linejoin", "round");
-    tick.appendChild(tp);
-    cb.appendChild(tick);
-
-    let fav;
-    if (tab.favIconUrl) {
-      fav = document.createElement("img");
-      fav.className = "sg-favicon";
-      fav.src = tab.favIconUrl;
-      fav.alt = "";
-      fav.addEventListener("error", () => {
-        const ph = document.createElement("div");
-        ph.className = "sg-favicon-placeholder";
-        fav.replaceWith(ph);
+    resetDelete(button);
+    await withButton(button, async () => {
+      const isSnapshot = action === "delete-snapshot";
+      const res = await send(isSnapshot ? "delete_snapshot" : "delete_archive", {
+        [isSnapshot ? "snapshotId" : "archiveId"]: id,
       });
-    } else {
-      fav = document.createElement("div");
-      fav.className = "sg-favicon-placeholder";
-    }
-
-    const textWrap = document.createElement("div");
-    textWrap.className = "sg-item-text";
-
-    const titleEl = document.createElement("div");
-    titleEl.className = "sg-item-title";
-    titleEl.innerHTML = highlight(tab.title || "(no title)", query.trim());
-    titleEl.title = tab.title || "(no title)";
-    const hostEl = document.createElement("div");
-    hostEl.className = "sg-item-host";
-    hostEl.textContent = getHost(tab.url);
-    hostEl.title = getHost(tab.url);
-
-    textWrap.appendChild(titleEl);
-    textWrap.appendChild(hostEl);
-
-    item.appendChild(cb);
-    item.appendChild(fav);
-    item.appendChild(textWrap);
-
-    if (tab.active) {
-      const dot = document.createElement("div");
-      dot.className = "sg-active-dot";
-      item.appendChild(dot);
-    }
-
-    cb.addEventListener("click", (e) => {
-      e.stopPropagation();
-      handleItemClick(tab, item, true);
-    });
-
-    item.addEventListener("click", () => handleItemClick(tab, item, false));
-
-    return item;
-  }
-
-  function handleItemClick(tab, item, clickedOnCheckbox) {
-    if (clickedOnCheckbox || selectedIds.size > 0) {
-      toggleSelect(tab.id, item);
-      return;
-    }
-
-    chrome.tabs.update(tab.id, { active: true }).catch(() => {});
-    chrome.windows.update(tab.windowId, { focused: true }).catch(() => {});
-  }
-
-  function toggleSelect(tabId, itemEl) {
-    if (selectedIds.has(tabId)) {
-      selectedIds.delete(tabId);
-      itemEl?.classList.remove("is-selected");
-    } else {
-      selectedIds.add(tabId);
-      itemEl?.classList.add("is-selected");
-    }
-    syncSelectionUI();
-  }
-
-  function syncSelectionUI() {
-    const n = selectedIds.size;
-
-    if (n > 0) {
-      selectedCount.textContent = n;
-      selectedBadge.hidden = false;
-    } else {
-      selectedBadge.hidden = true;
-    }
-
-    groupBar.hidden = n === 0;
-  }
-
-  function getVisibleItems() {
-    return [...list.querySelectorAll(".sg-item")];
-  }
-
-  function setFocused(idx) {
-    const items = getVisibleItems();
-    items.forEach((el, i) => el.classList.toggle("is-focused", i === idx));
-    if (idx >= 0 && idx < items.length) {
-      items[idx].scrollIntoView({ block: "nearest" });
-    }
-    focusedIndex = idx;
-  }
-
-  input.addEventListener("keydown", (e) => {
-    const items = getVisibleItems();
-    const n = items.length;
-
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setFocused(n ? (focusedIndex + 1) % n : -1);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setFocused(n ? (focusedIndex - 1 + n) % n : -1);
-    } else if (e.key === "Enter") {
-      e.preventDefault();
-      if (focusedIndex >= 0 && focusedIndex < n) {
-        const tabId = Number(items[focusedIndex].dataset.tabId);
-        const tab = displayTabs.find((t) => t.id === tabId);
-        if (tab) handleItemClick(tab, items[focusedIndex], false);
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
       }
-    } else if (e.key === " " && focusedIndex >= 0) {
-      e.preventDefault();
-      const tabId = Number(items[focusedIndex].dataset.tabId);
-      const tab = displayTabs.find((t) => t.id === tabId);
-      if (tab) handleItemClick(tab, items[focusedIndex], true);
-    } else if (e.key === "Escape") {
-      e.preventDefault();
-      if (selectedIds.size > 0) {
-        clearSelection();
-      } else {
-        clearInput();
+      showToast(isSnapshot ? t("toastSnapshotDeleted") : t("toastArchiveDeleted"), "success");
+      await refreshAll();
+    });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* View switching + events                                             */
+/* ------------------------------------------------------------------ */
+
+function setView(view) {
+  if (!els.views[view]) return;
+  state.view = view;
+  for (const button of els.navBtns) {
+    const active = button.dataset.view === view;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-selected", String(active));
+  }
+  for (const [name, section] of Object.entries(els.views)) {
+    section.hidden = name !== view;
+  }
+  if (view === "tabs") refreshTabs();
+  else if (view === "automate") renderAutomate();
+  else renderSaved();
+}
+
+let tabsRefreshTimer = null;
+function scheduleTabsRefresh() {
+  if (tabsRefreshTimer) clearTimeout(tabsRefreshTimer);
+  tabsRefreshTimer = setTimeout(() => {
+    tabsRefreshTimer = null;
+    refreshTabs();
+  }, 120);
+}
+
+let stateRefreshTimer = null;
+function scheduleStateRefresh() {
+  if (stateRefreshTimer) clearTimeout(stateRefreshTimer);
+  stateRefreshTimer = setTimeout(() => {
+    stateRefreshTimer = null;
+    refreshAll();
+  }, 80);
+}
+
+function bindEvents() {
+  for (const button of els.navBtns) {
+    button.addEventListener("click", () => setView(button.dataset.view));
+  }
+  els.themeToggle?.addEventListener("click", () => {
+    toggleTheme();
+  });
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  darkQuery.addEventListener?.("change", () => updateThemeToggle());
+  document.querySelector(".nav")?.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const current = els.navBtns.indexOf(document.activeElement);
+    if (current < 0) return;
+    event.preventDefault();
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = els.navBtns[(current + step + els.navBtns.length) % els.navBtns.length];
+    next.focus();
+    setView(next.dataset.view);
+  });
+
+  const openOptions = () => chrome.runtime.openOptionsPage();
+  els.openOptions.addEventListener("click", openOptions);
+  els.openOptions2.addEventListener("click", openOptions);
+
+  els.tabSearch.addEventListener("input", () => {
+    state.query = els.tabSearch.value;
+    els.searchClear.hidden = !state.query;
+    scheduleListRender();
+  });
+
+  els.tabSearch.addEventListener("keydown", (event) => {
+    const count = state.visibleTabs.length;
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      if (!count) return;
+      setFocused((state.focusedIndex + 1) % count);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!count) return;
+      setFocused((state.focusedIndex - 1 + count) % count);
+    } else if (event.key === "Enter") {
+      if (state.focusedIndex >= 0 && state.focusedIndex < count) {
+        event.preventDefault();
+        focusTab(state.visibleTabs[state.focusedIndex]);
       }
+    } else if (event.key === " ") {
+      if (state.focusedIndex >= 0 && state.focusedIndex < count) {
+        event.preventDefault();
+        const tab = state.visibleTabs[state.focusedIndex];
+        toggleSelect(tab.id, !state.selected.has(tab.id));
+      }
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      if (state.selected.size > 0) clearSelection();
+      else if (state.query) clearSearch();
+      else els.tabSearch.blur();
     }
   });
 
-  input.addEventListener("input", () => {
-    const q = input.value;
-    clearBtn.hidden = !q;
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => render(q), DEBOUNCE_MS);
+  els.searchClear.addEventListener("click", () => clearSearch());
+
+  els.scopeWindow.addEventListener("click", () => {
+    if (state.scope === "window") return;
+    state.scope = "window";
+    state.selected.clear();
+    state.focusedIndex = -1;
+    refreshTabs();
   });
 
-  input.addEventListener("focus", async () => {
-    await refreshCache();
-    render(input.value);
+  els.scopeAll.addEventListener("click", () => {
+    if (state.scope === "all") return;
+    state.scope = "all";
+    state.selected.clear();
+    state.focusedIndex = -1;
+    refreshTabs();
   });
 
-  clearBtn.addEventListener("click", clearInput);
+  // Bulk bar
+  els.bulkSelectAll.addEventListener("click", () => {
+    for (const tab of state.visibleTabs) state.selected.add(tab.id);
+    renderTabs();
+    renderBulkBar();
+  });
+  els.bulkClear.addEventListener("click", clearSelection);
+  els.bulkGroup.addEventListener("click", openGroupEditor);
+  els.groupCancel.addEventListener("click", closeGroupEditor);
 
-  function clearInput() {
-    input.value = "";
-    clearBtn.hidden = true;
-    render("");
-    input.focus();
-  }
-
-  function clearSelection() {
-    selectedIds.clear();
-    list
-      .querySelectorAll(".sg-item.is-selected")
-      .forEach((el) => el.classList.remove("is-selected"));
-    syncSelectionUI();
-  }
-
-  colorPicker.querySelectorAll(".sg-swatch").forEach((swatch) => {
-    swatch.addEventListener("click", () => {
-      colorPicker.querySelectorAll(".sg-swatch").forEach((s) => {
-        s.classList.remove("is-selected");
-        s.setAttribute("aria-checked", "false");
-      });
-      swatch.classList.add("is-selected");
-      swatch.setAttribute("aria-checked", "true");
-      selectedColor = swatch.dataset.color;
+  els.groupColors.addEventListener("click", (event) => {
+    const swatch = event.target.closest(".swatch");
+    if (!swatch) return;
+    state.groupColor = swatch.dataset.color;
+    els.groupColors.querySelectorAll(".swatch").forEach((node) => {
+      const selected = node === swatch;
+      node.classList.toggle("is-selected", selected);
+      node.setAttribute("aria-checked", String(selected));
     });
   });
 
-  createBtn.addEventListener("click", async () => {
-    let name = groupName.value.trim();
-    if (!name) {
-      name = "New Group";
+  els.groupName.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      withButton(els.groupCreate, createGroupFromSelection);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closeGroupEditor();
     }
-    const tabIds = [...selectedIds];
+  });
 
-    const res = await chrome.runtime.sendMessage({
-      type: "create_custom_group",
-      payload: { tabIds, name, color: selectedColor },
-    });
+  els.groupCreate.addEventListener("click", () =>
+    withButton(els.groupCreate, createGroupFromSelection),
+  );
 
-    if (res?.ok) {
-      showFeedback(`✓ "${res.name}" created (${res.tabCount} tabs)`, "success");
-      groupName.value = "";
+  els.bulkArchive.addEventListener("click", () =>
+    withButton(els.bulkArchive, async () => {
+      const tabIds = [...state.selected];
+      if (!tabIds.length) {
+        showToast(t("errorNoTabs"), "warning");
+        return;
+      }
+      const res = await send("archive_tabs", { tabIds });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(t("toastArchivedTabs", [String(res.archived)]), "success");
       clearSelection();
-      await refreshCache();
-      render(input.value);
-    } else {
-      const msg =
-        {
-          no_tabs: "Select at least one tab.",
-          no_name: "Enter a group name.",
-        }[res?.error] || "Failed to create group.";
-      showFeedback("✕ " + msg, "error");
+      await refreshAll();
+    }),
+  );
+
+  els.bulkClose.addEventListener("click", () =>
+    withButton(els.bulkClose, async () => {
+      const tabIds = [...state.selected];
+      if (!tabIds.length) {
+        showToast(t("errorNoTabs"), "warning");
+        return;
+      }
+      const res = await send("close_tabs", { tabIds });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(t("toastClosedTabs", [String(res.closed)]), "success");
+      clearSelection();
+      await refreshAll();
+    }),
+  );
+
+  // Automate view
+  bindToggle(els.autoSuspendToggle, "autoSuspend", "toastAutoSuspendOn", "toastAutoSuspendOff");
+  bindToggle(els.autoGroupToggle, "autoGroup", "toastAutoGroupOn", "toastAutoGroupOff");
+  bindToggle(els.autoArchiveToggle, "autoArchive", "toastAutoArchiveOn", "toastAutoArchiveOff");
+
+  els.idleMinutesInline.addEventListener("change", () => {
+    commitMinutes(els.idleMinutesInline, "idleMinutes", "toastIdleMinutes");
+  });
+  els.archiveMinutesInline.addEventListener("change", () => {
+    commitMinutes(els.archiveMinutesInline, "archiveIdleMinutes", "toastArchiveMinutes");
+  });
+
+  els.actionSuspend.addEventListener("click", () =>
+    withButton(els.actionSuspend, async () => {
+      const res = await send("suspend_now", { windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      if (res.suspended > 0) {
+        showToast(t("toastSuspended", [String(res.suspended)]), "success");
+      } else {
+        showToast(t("toastNoIdle", [String(res.idleMinutes ?? 20)]), "neutral");
+      }
+      await refreshAll();
+    }),
+  );
+
+  els.actionArchive.addEventListener("click", () =>
+    withButton(els.actionArchive, async () => {
+      const res = await send("archive_idle_now", { windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      if (res.archived > 0) {
+        showToast(t("toastArchivedTabs", [String(res.archived)]), "success");
+      } else {
+        showToast(t("toastNoIdle", [String(res.idleMinutes ?? 60)]), "neutral");
+      }
+      await refreshAll();
+      if (state.view === "tabs") refreshTabs();
+    }),
+  );
+
+  els.actionGroup.addEventListener("click", () =>
+    withButton(els.actionGroup, async () => {
+      const res = await send("group_now", { windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      const touched =
+        (res.createdGroups || 0) + (res.attachedTabs || 0) + (res.mergedGroups || 0);
+      showToast(
+        touched ? t("toastGroupDone") : t("toastGroupNone"),
+        touched ? "success" : "neutral",
+      );
+      await refreshTabs();
+    }),
+  );
+
+  els.actionDedupe.addEventListener("click", () =>
+    withButton(els.actionDedupe, async () => {
+      const res = await send("dedupe_now", { windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(
+        res.closed > 0 ? t("toastDedupe", [String(res.closed)]) : t("toastDedupeNone"),
+        res.closed > 0 ? "success" : "neutral",
+      );
+      await refreshAll();
+      if (state.view === "tabs") refreshTabs();
+    }),
+  );
+
+  els.actionUngroup.addEventListener("click", () => {
+    if (els.actionUngroup.disabled) return;
+    if (!state.ungroupArmed) {
+      state.ungroupArmed = true;
+      els.ungroupLabel.textContent = t("confirmUngroup");
+      els.actionUngroup.classList.add("is-armed");
+      state.ungroupTimer = setTimeout(resetUngroupArm, 3500);
+      return;
+    }
+    resetUngroupArm();
+    runUngroup();
+  });
+
+  // Saved view
+  els.paneSnapshots.addEventListener("click", () => {
+    state.savedPane = "snapshots";
+    renderSavedPane();
+  });
+  els.paneArchive.addEventListener("click", () => {
+    state.savedPane = "archive";
+    renderSavedPane();
+  });
+  els.saveSnapshotBtn.addEventListener("click", () =>
+    withButton(els.saveSnapshotBtn, async () => {
+      const res = await send("save_snapshot", { windowId: state.windowId });
+      if (!res.ok) {
+        showToast(errorText(res), "error");
+        return;
+      }
+      showToast(t("toastSnapshotSaved", [String(res.savedTabs)]), "success");
+      await refreshAll();
+    }),
+  );
+  els.snapshotList.addEventListener("click", handleSavedClick);
+  els.archiveList.addEventListener("click", handleSavedClick);
+
+  // Live updates
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local") return;
+    if (changes.settings || changes.snapshots || changes.archives || changes.runtime) {
+      scheduleStateRefresh();
     }
   });
 
-  function showFeedback(text, tone) {
-    feedback.textContent = text;
-    feedback.className = `sg-feedback is-${tone}`;
-    feedback.hidden = false;
-    setTimeout(() => {
-      feedback.hidden = true;
-    }, 3000);
+  for (const event of [
+    chrome.tabs.onCreated,
+    chrome.tabs.onRemoved,
+    chrome.tabs.onActivated,
+    chrome.tabs.onMoved,
+    chrome.tabs.onAttached,
+    chrome.tabs.onDetached,
+    chrome.tabs.onReplaced,
+    chrome.tabGroups.onCreated,
+    chrome.tabGroups.onUpdated,
+    chrome.tabGroups.onRemoved,
+    chrome.tabGroups.onMoved,
+    chrome.windows.onCreated,
+    chrome.windows.onRemoved,
+  ]) {
+    event.addListener(() => scheduleTabsRefresh());
   }
+  chrome.tabs.onUpdated.addListener(() => scheduleTabsRefresh());
+}
 
-  chrome.tabs.onCreated.addListener(async () => {
-    await refreshCache();
-    render(input.value);
-  });
-  chrome.tabs.onRemoved.addListener(async (tabId) => {
-    selectedIds.delete(tabId);
-    await refreshCache();
-    render(input.value);
-    syncSelectionUI();
-  });
-  chrome.tabs.onUpdated.addListener(async (_, changeInfo) => {
-    if (changeInfo.title || changeInfo.status === "complete") {
-      await refreshCache();
-      render(input.value);
-    }
-  });
-  refreshCache().then(() => render(""));
-})();
+async function init() {
+  bindEvents();
+  // Apply the saved theme before the first state round-trip to avoid a flash.
+  try {
+    const data = await chrome.storage.local.get("settings");
+    applyTheme(data?.settings?.theme);
+  } catch {
+    applyTheme("system");
+  }
+  setInterval(() => {
+    if (state.view === "automate") renderAutomateMeta();
+  }, 1000);
+  await refreshAll();
+}
 
-window.addEventListener("beforeunload", () => {
-  if (autoArchiveCountdownTimer) {
-    clearInterval(autoArchiveCountdownTimer);
-  }
-  if (toastTimer) {
-    clearTimeout(toastTimer);
-  }
+init().catch((err) => {
+  console.error("Panel init failed", err);
+  showToast(t("errorGeneric"), "error");
 });
