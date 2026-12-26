@@ -123,9 +123,37 @@
     return map[state.locale] || undefined;
   }
 
+  /**
+   * Picks a pluralized key (`${baseKey}_one`, `${baseKey}_other`, ...) using
+   * Intl.PluralRules for the active locale, falling back to `_other` and then
+   * the base key when no plural variants exist.
+   */
+  function getPluralMessage(baseKey, count, substitutions) {
+    const numeric = Number(count);
+    const safeCount = Number.isFinite(numeric) ? numeric : 0;
+    let category = "other";
+    try {
+      const locale = getIntlLocale() || "en";
+      category = new Intl.PluralRules(locale).select(safeCount) || "other";
+    } catch {
+      category = "other";
+    }
+    const values = Array.isArray(substitutions)
+      ? substitutions
+      : substitutions !== undefined
+        ? [substitutions]
+        : [String(safeCount)];
+    const candidates = [`${baseKey}_${category}`, `${baseKey}_other`, baseKey];
+    for (const key of candidates) {
+      if (state.messages[key] || state.fallback[key]) return getMessage(key, values);
+    }
+    return baseKey;
+  }
+
   window.TabManagerI18n = {
     load,
     t: getMessage,
+    tPlural: getPluralMessage,
     localizeDocument,
     resolveLocale,
     getIntlLocale,

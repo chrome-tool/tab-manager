@@ -27,12 +27,14 @@ export function createFakeChrome() {
     tabs: [],
     groups: [],
     storage: {},
+    syncStorage: {},
     alarms: new Map(),
     nextTabId: 1,
     nextGroupId: 100,
     nextWindowId: 1,
     sidePanelBehavior: null,
     openedPanels: [],
+    contextMenus: [],
   };
 
   const events = {
@@ -57,6 +59,7 @@ export function createFakeChrome() {
     startup: makeEvent(),
     actionClicked: makeEvent(),
     command: makeEvent(),
+    contextMenuClicked: makeEvent(),
   };
 
   function normalWindows() {
@@ -127,43 +130,81 @@ export function createFakeChrome() {
     return tab;
   }
 
-  const chrome = {
-    storage: {
-      local: {
-        async get(keys) {
-          if (keys === undefined || keys === null) return { ...state.storage };
-          if (typeof keys === "string") {
-            return keys in state.storage ? { [keys]: state.storage[keys] } : {};
-          }
-          if (Array.isArray(keys)) {
-            const result = {};
-            for (const key of keys) {
-              if (key in state.storage) result[key] = state.storage[key];
-            }
-            return result;
-          }
+  function makeStorageArea(areaName) {
+    const storeOf = () => (areaName === "sync" ? state.syncStorage : state.storage);
+    return {
+      async get(keys) {
+        const store = storeOf();
+        if (keys === undefined || keys === null) return { ...store };
+        if (typeof keys === "string") {
+          return keys in store ? { [keys]: store[keys] } : {};
+        }
+        if (Array.isArray(keys)) {
           const result = {};
-          if (typeof keys === "object") {
-            for (const [key, fallback] of Object.entries(keys)) {
-              result[key] = key in state.storage ? state.storage[key] : fallback;
-            }
+          for (const key of keys) {
+            if (key in store) result[key] = store[key];
           }
           return result;
-        },
-        async set(items) {
-          const changes = {};
-          for (const [key, value] of Object.entries(items)) {
-            changes[key] = { oldValue: state.storage[key], newValue: value };
-            state.storage[key] = value;
+        }
+        const result = {};
+        if (typeof keys === "object") {
+          for (const [key, fallback] of Object.entries(keys)) {
+            result[key] = key in store ? store[key] : fallback;
           }
-          events.storageChanged._emit(changes, "local");
-        },
-        async remove(keys) {
-          const list = Array.isArray(keys) ? keys : [keys];
-          for (const key of list) delete state.storage[key];
-        },
+        }
+        return result;
       },
+      async set(items) {
+        const store = storeOf();
+        const changes = {};
+        for (const [key, value] of Object.entries(items)) {
+          changes[key] = { oldValue: store[key], newValue: value };
+          store[key] = value;
+        }
+        events.storageChanged._emit(changes, areaName);
+      },
+      async remove(keys) {
+        const store = storeOf();
+        const list = Array.isArray(keys) ? keys : [keys];
+        const changes = {};
+        for (const key of list) {
+          if (key in store) {
+            changes[key] = { oldValue: store[key], newValue: undefined };
+            delete store[key];
+          }
+        }
+        events.storageChanged._emit(changes, areaName);
+      },
+    };
+  }
+
+  const chrome = {
+    storage: {
+      local: makeStorageArea("local"),
+      sync: makeStorageArea("sync"),
       onChanged: events.storageChanged,
+    },
+    i18n: {
+      getMessage(key) {
+        return key;
+      },
+      getUILanguage() {
+        return "en";
+      },
+    },
+    contextMenus: {
+      onClicked: events.contextMenuClicked,
+      removeAll(callback) {
+        state.contextMenus = [];
+        if (typeof callback === "function") callback();
+      },
+      create(props, callback) {
+        state.contextMenus.push({ ...props });
+        if (typeof callback === "function") callback();
+      },
+    },
+    commands: {
+      onCommand: events.command,
     },
 
     tabs: {

@@ -11,6 +11,7 @@ import {
   dedupeTabs,
   deleteArchive,
   deleteSnapshot,
+  reopenClosedTabs,
   restoreArchive,
   restoreSnapshot,
   saveSnapshot,
@@ -92,6 +93,8 @@ test("archiveIdleTabs archives idle eligible tabs, skips archived URLs, and rest
   assert.equal(first.archived, 1);
   assert.equal(first.closed, 1);
   assert.equal(first.idleMinutes, 60);
+  assert.equal(typeof first.archiveId, "string");
+  assert.ok(first.archiveId);
   assert.equal(tabById(old.id), undefined);
   assert.ok(tabById(fresh.id));
   assert.ok(tabById(whitelisted.id));
@@ -118,7 +121,7 @@ test("archiveIdleTabs archives idle eligible tabs, skips archived URLs, and rest
   const newest = env.state.tabs[env.state.tabs.length - 1];
   assert.equal(newest.url, "https://old.com/page");
   assert.equal(newest.windowId, win.id);
-  assert.equal(newest.active, false);
+  assert.equal(newest.active, true);
   assert.equal(newest.pinned, false);
 
   const afterRestore = await chrome.storage.local.get(KEYS.archives);
@@ -143,8 +146,14 @@ test("restoreArchive falls back to another normal window and creates one when no
   assert.equal(env.state.tabs[0].windowId, win2.id);
 
   // Same setup again, but now every window is closed: a new window is created.
-  env.state.tabs[0].lastAccessed = minutesAgo(120);
-  await archiveIdleTabs({ windowId: win2.id });
+  const idle = env.addTab({
+    windowId: win2.id,
+    url: "https://second.com/",
+    lastAccessed: minutesAgo(120),
+  });
+  const archivedAgain = await archiveIdleTabs({ windowId: win2.id });
+  assert.equal(archivedAgain.archived, 1);
+  assert.ok(tabById(idle.id) === undefined);
   const [{ id: archiveId2 }] = (await chrome.storage.local.get(KEYS.archives)).archives;
   env.state.windows = [];
   env.state.tabs = [];
@@ -152,8 +161,9 @@ test("restoreArchive falls back to another normal window and creates one when no
   assert.equal(created.restoredTabs, 1);
   assert.equal(env.state.windows.length, 1);
   assert.equal(env.state.tabs.length, 1);
-  assert.equal(env.state.tabs[0].url, "https://saved.com/a");
+  assert.equal(env.state.tabs[0].url, "https://second.com/");
   assert.equal(env.state.tabs[0].windowId, env.state.windows[0].id);
+  assert.equal(env.state.tabs[0].active, true);
 });
 
 test("archiveTabsByIds archives web tabs from a selection and reports skipped tabs", async () => {
@@ -179,6 +189,285 @@ test("archiveTabsByIds archives web tabs from a selection and reports skipped ta
   await deleteArchive(stored.archives[0].id);
   const after = await chrome.storage.local.get(KEYS.archives);
   assert.deepEqual(after[KEYS.archives], []);
+});
+
+test("archiveTabsByIds enforces cleanup eligibility, reports skipped tabs and allows active tabs only explicitly", async () => {
+  const win = env.addWindow();
+  const active = env.addTab({ windowId: win.id, url: "https://active.com/", active: true });
+  const pinned = env.addTab({ windowId: win.id, url: "https://pinned.com/", pinned: true });
+  const whitelisted = env.addTab({ windowId: win.id, url: "https://sub.keep.com/x" });
+  const web = env.addTab({ windowId: win.id, url: "https://web.com/page", title: "Web" });
+  await updateSettings({ whitelist: ["keep.com"], includePinned: false });
+
+  const batch = await archiveTabsByIds([active.id, pinned.id, whitelisted.id, web.id]);
+  assert.equal(batch.archived, 1);
+  assert.equal(batch.closed, 1);
+  assert.equal(batch.skipped, 3);
+  assert.ok(batch.archiveId);
+  assert.ok(tabById(active.id));
+  assert.ok(tabById(pinned.id));
+  assert.ok(tabById(whitelisted.id));
+  assert.equal(tabById(web.id), undefined);
+
+  let stored = (await chrome.storage.local.get(KEYS.archives)).archives;
+  assert.equal(stored.length, 1);
+  assert.equal(stored[0].id, batch.archiveId);
+  assert.equal(stored[0].source, "selection");
+  assert.deepEqual(stored[0].tabs, [{ title: "Web", url: "https://web.com/page", pinned: false }]);
+
+  // Context-menu archive passes allowActive for a single active tab.
+  const fromMenu = await archiveTabsByIds([active.id], { allowActive: true });
+  assert.equal(fromMenu.archived, 1);
+  assert.equal(fromMenu.closed, 1);
+  assert.equal(fromMenu.skipped, 0);
+  assert.equal(tabById(active.id), undefined);
+  stored = (await chrome.storage.local.get(KEYS.archives)).archives;
+  assert.equal(stored.length, 2);
+  assert.equal(stored[0].source, "context");
+
+  // allowActive only bypasses the active-tab guard; other rules still apply.
+  await assert.rejects(
+    archiveTabsByIds([whitelisted.id], { allowActive: true }),
+    /no_archivable_tabs/,
+  );
+  await assert.rejects(
+    archiveTabsByIds([whitelisted.id, 9999]),
+    /no_archivable_tabs/,
+  );
+  assert.ok(tabById(whitelisted.id));
+});
+
+test("close and dedupe return undo records that reopenClosedTabs restores", async () => {
+  const win = env.addWindow();
+  const a = env.addTab({ windowId: win.id, url: "https://a.com/", title: "A", pinned: true });
+  const internal = env.addTab({ windowId: win.id, url: "chrome://settings" });
+  const b = env.addTab({ windowId: win.id, url: "https://b.com/page", title: "B" });
+
+  const closed = await closeTabsByIds([a.id, internal.id, b.id]);
+  assert.equal(closed.closed, 3);
+  assert.equal(closed.tabs.length, 2);
+  assert.deepEqual(
+    closed.tabs.map((entry) => ({
+      url: entry.url,
+      title: entry.title,
+      pinned: entry.pinned,
+      windowId: entry.windowId,
+      isIntegerIndex: Number.isInteger(entry.index),
+    })),
+    [
+      { url: "https://a.com/", title: "A", pinned: true, windowId: win.id, isIntegerIndex: true },
+      { url: "https://b.com/page", title: "B", pinned: false, windowId: win.id, isIntegerIndex: true },
+    ],
+  );
+
+  const restored = await reopenClosedTabs({ tabs: closed.tabs, windowId: win.id });
+  assert.deepEqual(restored, { restoredTabs: 2, failed: 0 });
+  const reopened = env.state.tabs.filter((tab) => tab.url === "https://a.com/" || tab.url === "https://b.com/page");
+  assert.equal(reopened.length, 2);
+  assert.equal(reopened.find((tab) => tab.url === "https://a.com/").pinned, true);
+  assert.equal(reopened.some((tab) => tab.active), false);
+  await assert.rejects(reopenClosedTabs({ tabs: [], windowId: win.id }), /no_tabs/);
+
+  // Dedupe returns only the closed web tabs as undo records.
+  const win2 = env.addWindow();
+  const dup1 = env.addTab({ windowId: win2.id, url: "https://dup.com/x?utm_source=1", title: "Dup 1" });
+  const activeDup = env.addTab({ windowId: win2.id, url: "https://dup.com/x", title: "Dup active", active: true });
+  const dup3 = env.addTab({ windowId: win2.id, url: "https://dup.com/x#hash", title: "Dup 3" });
+  const unique = env.addTab({ windowId: win2.id, url: "https://unique.com/", title: "Unique" });
+  const deduped = await dedupeTabs({ windowId: win2.id });
+  assert.equal(deduped.closed, 2);
+  assert.equal(deduped.tabs.length, 2);
+  assert.deepEqual(
+    deduped.tabs.map((entry) => entry.url).sort(),
+    ["https://dup.com/x#hash", "https://dup.com/x?utm_source=1"].sort(),
+  );
+  assert.ok(tabById(activeDup.id));
+  assert.ok(tabById(unique.id));
+
+  const undone = await reopenClosedTabs({ tabs: deduped.tabs, windowId: win2.id });
+  assert.deepEqual(undone, { restoredTabs: 2, failed: 0 });
+  assert.equal(
+    env.state.tabs.filter((tab) => tab.windowId === win2.id && tab.url.startsWith("https://dup.com/")).length,
+    3,
+  );
+});
+
+test("restoreArchive restores what it can, keeps failed entries and reports partial counts", async () => {
+  const win = env.addWindow();
+  env.state.storage.archives = [
+    {
+      id: "a1",
+      createdAt: 1,
+      source: "auto",
+      tabs: [
+        { title: "OK 1", url: "https://ok.com/1", pinned: false },
+        { title: "Fail", url: "https://fail.com/", pinned: false },
+        { title: "OK 2", url: "https://ok.com/2", pinned: true },
+      ],
+    },
+    {
+      id: "a2",
+      createdAt: 2,
+      tabs: [{ title: "Other", url: "https://other.com/", pinned: false }],
+    },
+  ];
+  const originalCreate = chrome.tabs.create;
+  chrome.tabs.create = async (info) => {
+    if (info.url === "https://fail.com/") throw new Error("boom");
+    return originalCreate(info);
+  };
+
+  let partial;
+  try {
+    partial = await restoreArchive({ archiveId: "a1", windowId: win.id });
+  } finally {
+    chrome.tabs.create = originalCreate;
+  }
+  assert.deepEqual(partial, { restoredTabs: 2, failed: 1 });
+
+  const first = env.state.tabs.find((tab) => tab.url === "https://ok.com/1");
+  const second = env.state.tabs.find((tab) => tab.url === "https://ok.com/2");
+  assert.equal(first.active, true);
+  assert.equal(second.active, false);
+  assert.equal(second.pinned, true);
+
+  const stored = (await chrome.storage.local.get(KEYS.archives)).archives;
+  assert.equal(stored.length, 2);
+  assert.equal(stored[0].id, "a1");
+  assert.deepEqual(stored[0].tabs, [{ title: "Fail", url: "https://fail.com/", pinned: false }]);
+  assert.equal(stored[1].id, "a2");
+  assert.equal(stored[1].tabs.length, 1);
+
+  // Retrying restores the remaining entry and only then consumes the archive.
+  const retry = await restoreArchive({ archiveId: "a1", windowId: win.id });
+  assert.deepEqual(retry, { restoredTabs: 1, failed: 0 });
+  const after = (await chrome.storage.local.get(KEYS.archives)).archives;
+  assert.deepEqual(after.map((entry) => entry.id), ["a2"]);
+});
+
+test("restore fails cleanly and preserves saved data when every tab fails", async () => {
+  const win = env.addWindow();
+  env.state.storage.archives = [
+    {
+      id: "bad-archive",
+      createdAt: 1,
+      tabs: [{ title: "Bad", url: "https://bad.com/", pinned: false }],
+    },
+  ];
+  env.state.storage.snapshots = [
+    {
+      id: "bad-snapshot",
+      createdAt: 1,
+      tabs: [
+        { title: "Bad", url: "https://bad.com/", pinned: false },
+        { title: "Also bad", url: "https://bad2.com/", pinned: false },
+      ],
+    },
+  ];
+  const originalCreate = chrome.tabs.create;
+  chrome.tabs.create = async () => {
+    throw new Error("boom");
+  };
+  try {
+    await assert.rejects(
+      restoreArchive({ archiveId: "bad-archive", windowId: win.id }),
+      /restore_failed/,
+    );
+    await assert.rejects(
+      restoreSnapshot({ snapshotId: "bad-snapshot", windowId: win.id }),
+      /restore_failed/,
+    );
+  } finally {
+    chrome.tabs.create = originalCreate;
+  }
+  const data = await chrome.storage.local.get([KEYS.archives, KEYS.snapshots]);
+  assert.equal(data.archives.length, 1);
+  assert.equal(data.archives[0].tabs.length, 1);
+  assert.equal(data.snapshots.length, 1);
+  assert.equal(data.snapshots[0].tabs.length, 2);
+  assert.equal(env.state.tabs.length, 0);
+});
+
+test("restore supports a new window, activates the first tab and reports partial snapshot failures", async () => {
+  const win = env.addWindow({ focused: true });
+  env.state.storage.snapshots = [
+    {
+      id: "s1",
+      createdAt: 1,
+      tabs: [
+        { title: "One", url: "https://one.com/", pinned: false },
+        { title: "Fail", url: "https://fail.com/", pinned: false },
+        { title: "Two", url: "https://two.com/", pinned: true },
+      ],
+    },
+  ];
+  env.state.storage.archives = [
+    {
+      id: "aw",
+      createdAt: 1,
+      tabs: [
+        { title: "Alpha", url: "https://alpha.com/", pinned: false },
+        { title: "Beta", url: "https://beta.com/", pinned: true },
+      ],
+    },
+  ];
+  const windowsBefore = env.state.windows.length;
+  const originalCreate = chrome.tabs.create;
+  chrome.tabs.create = async (info) => {
+    if (info.url === "https://fail.com/") throw new Error("boom");
+    return originalCreate(info);
+  };
+
+  let snapshotResult;
+  let archiveResult;
+  try {
+    snapshotResult = await restoreSnapshot({
+      snapshotId: "s1",
+      windowId: win.id,
+      newWindow: true,
+    });
+    archiveResult = await restoreArchive({
+      archiveId: "aw",
+      windowId: win.id,
+      newWindow: true,
+    });
+  } finally {
+    chrome.tabs.create = originalCreate;
+  }
+  assert.deepEqual(snapshotResult, { restoredTabs: 2, failed: 1 });
+  assert.deepEqual(archiveResult, { restoredTabs: 2, failed: 0 });
+  assert.equal(env.state.windows.length, windowsBefore + 2);
+
+  const newWindows = env.state.windows.slice(windowsBefore);
+  const snapshotTabs = env.state.tabs.filter((tab) => tab.windowId === newWindows[0].id);
+  assert.deepEqual(snapshotTabs.map((tab) => tab.url), ["https://one.com/", "https://two.com/"]);
+  assert.equal(snapshotTabs[0].active, true);
+  assert.equal(snapshotTabs[1].active, false);
+  assert.equal(snapshotTabs[1].pinned, true);
+
+  const archiveTabs = env.state.tabs.filter((tab) => tab.windowId === newWindows[1].id);
+  assert.deepEqual(archiveTabs.map((tab) => tab.url), ["https://alpha.com/", "https://beta.com/"]);
+  assert.equal(archiveTabs[0].active, true);
+  assert.equal(archiveTabs[1].active, false);
+  assert.equal(archiveTabs[1].pinned, true);
+
+  // The snapshot stays (with its original entries); the restored archive is consumed.
+  const stored = await chrome.storage.local.get([KEYS.snapshots, KEYS.archives]);
+  assert.equal(stored.snapshots[0].tabs.length, 3);
+  assert.equal(stored.archives.length, 0);
+});
+
+test("saved entries trim overly long titles", async () => {
+  const win = env.addWindow();
+  const longTitle = `Long ${"x".repeat(400)}`;
+  const tab = env.addTab({ windowId: win.id, url: "https://long.com/", title: longTitle });
+  const saved = await saveSnapshot({ windowId: win.id });
+  assert.equal(saved.snapshot.tabs[0].title.length, 300);
+  const archived = await archiveTabsByIds([tab.id]);
+  assert.equal(archived.archived, 1);
+  const stored = await chrome.storage.local.get([KEYS.snapshots, KEYS.archives]);
+  assert.equal(stored.snapshots[0].tabs[0].title.length, 300);
+  assert.equal(stored.archives[0].tabs[0].title.length, 300);
 });
 
 test("saveSnapshot, restoreSnapshot and deleteSnapshot keep snapshots until deleted", async () => {

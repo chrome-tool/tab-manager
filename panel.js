@@ -5,9 +5,12 @@
   getGroupHost,
   getHost,
   isWebUrl,
+  normalizeUrl,
 } from "./lib/core.js";
 
 const t = (key, substitutions) => window.TabManagerI18n.t(key, substitutions);
+const tp = (key, count, substitutions) =>
+  window.TabManagerI18n.tPlural(key, count, substitutions ?? [String(count)]);
 const $ = (id) => document.getElementById(id);
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -54,6 +57,8 @@ const ERROR_KEYS = {
   no_tabs_to_save: "errorNoTabsToSave",
   mixed_windows: "errorMixedWindows",
   not_found: "errorNotFound",
+  restore_failed: "errorRestoreFailed",
+  storage_full: "errorStorageFull",
 };
 
 const els = {
@@ -71,6 +76,7 @@ const els = {
   scopeWindow: $("scopeWindow"),
   scopeAll: $("scopeAll"),
   resultCount: $("resultCount"),
+  filterChips: [...document.querySelectorAll("#filterChips .chip")],
   tabList: $("tabList"),
   listHint: $("listHint"),
   bulkBar: $("bulkBar"),
@@ -108,11 +114,14 @@ const els = {
   archCount: $("archCount"),
   snapshotsPane: $("snapshotsPane"),
   archivePane: $("archivePane"),
+  restoreWindow: $("restoreWindow"),
+  restoreNewWindow: $("restoreNewWindow"),
   saveSnapshotBtn: $("saveSnapshotBtn"),
   snapshotList: $("snapshotList"),
   archiveList: $("archiveList"),
   toast: $("toast"),
   toastText: $("toastText"),
+  toastAction: $("toastAction"),
 };
 
 const state = {
@@ -130,12 +139,14 @@ const state = {
   tabs: [],
   groups: new Map(),
   query: "",
+  filter: "all",
   visibleTabs: [],
   focusedIndex: -1,
   selected: new Set(),
   groupColor: "blue",
   ungroupArmed: false,
   ungroupTimer: null,
+  restoreNewWindow: false,
 };
 
 /* ------------------------------------------------------------------ */
@@ -214,6 +225,29 @@ function formatDateTime(timestamp) {
   }
 }
 
+/** "2 hours ago" for recent items; falls back to the absolute date after a week. */
+function formatRelative(timestamp) {
+  const time = Number(timestamp);
+  if (!Number.isFinite(time)) return formatDateTime(timestamp);
+  const diff = time - Date.now();
+  const abs = Math.abs(diff);
+  if (abs < 45_000) return t("justNow");
+  try {
+    const rtf = new Intl.RelativeTimeFormat(window.TabManagerI18n.getIntlLocale(), {
+      numeric: "auto",
+    });
+    const minutes = Math.round(diff / 60_000);
+    if (Math.abs(minutes) < 60) return rtf.format(minutes, "minute");
+    const hours = Math.round(diff / 3_600_000);
+    if (Math.abs(hours) < 24) return rtf.format(hours, "hour");
+    const days = Math.round(diff / 86_400_000);
+    if (Math.abs(days) < 7) return rtf.format(days, "day");
+  } catch {
+    // fall through to the absolute date
+  }
+  return formatDateTime(time);
+}
+
 function highlightText(text, query) {
   const frag = document.createDocumentFragment();
   const source = String(text || "");
@@ -260,16 +294,31 @@ function errorText(result) {
 }
 
 let toastTimer = null;
-function showToast(text, tone = "success") {
+function hideToast() {
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  els.toast.hidden = true;
+  els.toastAction.hidden = true;
+  els.toastAction.textContent = "";
+  els.toast._action = null;
+}
+
+function showToast(text, tone = "success", options = {}) {
   if (!text) return;
+  const { actionLabel = "", onAction = null, duration } = options;
   els.toastText.textContent = text;
   els.toast.classList.remove("is-success", "is-warning", "is-error", "is-neutral");
   els.toast.classList.add(`is-${tone}`);
   els.toast.hidden = false;
+  const hasAction = Boolean(actionLabel && onAction);
+  els.toastAction.hidden = !hasAction;
+  els.toastAction.textContent = hasAction ? actionLabel : "";
+  els.toast._action = hasAction ? onAction : null;
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    els.toast.hidden = true;
-  }, 2600);
+  const ttl = duration ?? (hasAction ? 8000 : 2600);
+  toastTimer = setTimeout(hideToast, ttl);
 }
 
 async function withButton(button, task) {
@@ -325,6 +374,7 @@ async function toggleTheme() {
       state.settings = res.settings;
       applyTheme(state.settings.theme);
     }
+    showToast(t("toastThemeSet", [t(next === "dark" ? "themeDark" : "themeLight")]), "neutral");
   } catch (err) {
     console.error("Theme toggle failed", err);
     showToast(t("errorGeneric"), "error");
@@ -462,8 +512,8 @@ function renderCounts() {
 }
 
 function renderResultCount() {
-  const q = state.query.trim();
-  els.resultCount.textContent = q
+  const narrowed = Boolean(state.query.trim()) || state.filter !== "all";
+  els.resultCount.textContent = narrowed
     ? t("visibleCount", [String(state.visibleTabs.length), String(state.tabs.length)])
     : "";
 }
@@ -529,11 +579,10 @@ function buildTabRow(tab) {
   const row = document.createElement("div");
   row.className = "tab-row";
   row.dataset.tabId = String(tab.id);
-  row.setAttribute("role", "option");
+  row.setAttribute("role", "listitem");
   if (tab.active) row.classList.add("is-active");
   if (tab.discarded) row.classList.add("is-discarded");
   if (state.selected.has(tab.id)) row.classList.add("is-selected");
-  row.setAttribute("aria-selected", String(state.selected.has(tab.id)));
 
   const check = document.createElement("input");
   check.type = "checkbox";
@@ -559,7 +608,8 @@ function buildTabRow(tab) {
   sub.className = "tab-sub";
   const hostEl = document.createElement("span");
   hostEl.className = "tab-host";
-  hostEl.textContent = (getHost(tab.url) || tab.url || "").slice(0, 60);
+  const hostText = (getHost(tab.url) || tab.url || "").slice(0, 60);
+  hostEl.appendChild(highlightText(hostText, state.query));
   sub.appendChild(hostEl);
 
   if (tab.active) sub.appendChild(buildBadge(t("badgeActive"), "badge-active", { dot: true }));
@@ -602,19 +652,54 @@ function buildTabRow(tab) {
   return row;
 }
 
+function filterTabsByChip(tabs) {
+  switch (state.filter) {
+    case "pinned":
+      return tabs.filter((tab) => tab.pinned);
+    case "sleeping":
+      return tabs.filter((tab) => tab.discarded);
+    case "duplicates": {
+      const counts = new Map();
+      for (const tab of tabs) {
+        const key = normalizeUrl(tab.url);
+        if (key) counts.set(key, (counts.get(key) || 0) + 1);
+      }
+      return tabs.filter((tab) => {
+        const key = normalizeUrl(tab.url);
+        return Boolean(key) && counts.get(key) > 1;
+      });
+    }
+    default:
+      return tabs;
+  }
+}
+
+function renderFilterChips() {
+  for (const chip of els.filterChips) {
+    const active = chip.dataset.filter === state.filter;
+    chip.classList.toggle("is-active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  }
+}
+
 function renderTabs() {
-  const tabs = filterAndRankTabs(state.tabs, state.query);
+  const filtered = filterTabsByChip(state.tabs);
+  const tabs = filterAndRankTabs(filtered, state.query);
   state.visibleTabs = tabs;
   state.focusedIndex = -1;
 
+  const hasQuery = Boolean(state.query.trim());
   const frag = document.createDocumentFragment();
   if (!tabs.length) {
-    const hasQuery = Boolean(state.query.trim());
     frag.appendChild(
       makeEmptyState(
         hasQuery ? "search" : "tabs",
         "",
-        hasQuery ? t("emptyNoResults") : t("emptyNoTabs"),
+        hasQuery
+          ? t("emptyNoResults")
+          : state.filter !== "all"
+            ? t("emptyNoFilter")
+            : t("emptyNoTabs"),
       ),
     );
   } else {
@@ -622,6 +707,7 @@ function renderTabs() {
   }
   els.tabList.replaceChildren(frag);
   els.listHint.hidden = tabs.length === 0;
+  renderFilterChips();
   renderResultCount();
 }
 
@@ -637,6 +723,12 @@ function renderBulkBar() {
     state.visibleTabs.length > 0 &&
     state.visibleTabs.every((tab) => state.selected.has(tab.id));
   els.bulkSelectAll.hidden = allSelected;
+  const selectedTabs = state.tabs.filter((tab) => state.selected.has(tab.id));
+  const mixed = new Set(selectedTabs.map((tab) => tab.windowId)).size > 1;
+  if (mixed && !els.groupEditor.hidden) closeGroupEditor();
+  els.bulkGroup.classList.toggle("is-warn", mixed);
+  els.bulkGroup.title = mixed ? t("bulkGroupMixed") : "";
+  els.bulkGroup.setAttribute("aria-disabled", String(mixed));
 }
 
 function toggleSelect(tabId, checked) {
@@ -646,7 +738,6 @@ function toggleSelect(tabId, checked) {
   const row = els.tabList.querySelector(`.tab-row[data-tab-id="${tabId}"]`);
   if (row) {
     row.classList.toggle("is-selected", checked);
-    row.setAttribute("aria-selected", String(checked));
     const box = row.querySelector(".tab-check");
     if (box) box.checked = checked;
   }
@@ -654,10 +745,15 @@ function toggleSelect(tabId, checked) {
 }
 
 function clearSelection() {
+  const hadFocusInBar = els.bulkBar.contains(document.activeElement);
   state.selected.clear();
   closeGroupEditor();
   renderTabs();
   renderBulkBar();
+  // The bulk bar disappears with the selection; keep keyboard focus in the panel.
+  if (hadFocusInBar || document.activeElement === document.body) {
+    els.tabSearch.focus();
+  }
 }
 
 function openGroupEditor() {
@@ -699,6 +795,12 @@ async function createGroupFromSelection() {
     showToast(t("errorNoTabs"), "warning");
     return;
   }
+  const selectedTabs = state.tabs.filter((tab) => state.selected.has(tab.id));
+  if (new Set(selectedTabs.map((tab) => tab.windowId)).size > 1) {
+    closeGroupEditor();
+    showToast(t("bulkGroupMixed"), "warning");
+    return;
+  }
   const name = els.groupName.value.trim() || t("newGroupDefault");
   const res = await send("create_custom_group", {
     payload: { tabIds, name, color: state.groupColor },
@@ -722,9 +824,62 @@ async function focusTab(tab) {
   }
 }
 
+async function reopenClosedTabsUndo(tabs) {
+  if (!Array.isArray(tabs) || !tabs.length) return;
+  const res = await send("reopen_closed_tabs", { tabs, windowId: state.windowId });
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  showToast(
+    tp("toastTabsReopened", res.restoredTabs),
+    res.failed > 0 ? "warning" : "success",
+  );
+  await refreshAll();
+}
+
+async function undoArchive(archiveId) {
+  if (!archiveId) return;
+  const res = await send("restore_archive", {
+    archiveId,
+    windowId: state.windowId,
+    newWindow: false,
+  });
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  if (res.failed > 0) {
+    showToast(
+      t("toastRestorePartial", [String(res.restoredTabs), String(res.failed)]),
+      "warning",
+    );
+  } else {
+    showToast(tp("toastArchiveRestored", res.restoredTabs), "success");
+  }
+  await refreshAll();
+}
+
+function showClosedToast(res) {
+  if (!res.closed) {
+    showToast(tp("toastClosedTabs", 0), "neutral");
+    return;
+  }
+  const undoable = Array.isArray(res.tabs) && res.tabs.length > 0;
+  showToast(
+    tp("toastClosedTabs", res.closed),
+    "success",
+    undoable ? { actionLabel: t("undo"), onAction: () => reopenClosedTabsUndo(res.tabs) } : {},
+  );
+}
+
 async function closeSingleTab(tabId) {
   const res = await send("close_tabs", { tabIds: [tabId] });
-  if (!res.ok) showToast(errorText(res), "error");
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  showClosedToast(res);
   scheduleTabsRefresh();
 }
 
@@ -857,7 +1012,7 @@ async function runUngroup() {
     }
     showToast(
       res.ungrouped
-        ? t("toastUngrouped", [String(res.ungrouped)])
+        ? tp("toastUngrouped", res.ungrouped)
         : t("toastUngroupedNone"),
       res.ungrouped ? "success" : "neutral",
     );
@@ -888,9 +1043,18 @@ function renderSavedPane() {
   els.paneArchive.setAttribute("aria-pressed", String(!showSnapshots));
   els.snapshotsPane.hidden = !showSnapshots;
   els.archivePane.hidden = showSnapshots;
+  renderRestoreTarget();
 }
 
-function buildSavedCard(type, item, title) {
+function renderRestoreTarget() {
+  const newWindow = Boolean(state.restoreNewWindow);
+  els.restoreWindow.classList.toggle("is-active", !newWindow);
+  els.restoreNewWindow.classList.toggle("is-active", newWindow);
+  els.restoreWindow.setAttribute("aria-pressed", String(!newWindow));
+  els.restoreNewWindow.setAttribute("aria-pressed", String(newWindow));
+}
+
+function buildSavedCard(type, item, title, fullTitle) {
   const tabs = Array.isArray(item.tabs) ? item.tabs : [];
   const card = document.createElement("article");
   card.className = "saved-card";
@@ -900,7 +1064,7 @@ function buildSavedCard(type, item, title) {
   const titleEl = document.createElement("div");
   titleEl.className = "saved-title";
   titleEl.textContent = title;
-  titleEl.title = title;
+  titleEl.title = fullTitle || title;
   const meta = document.createElement("div");
   meta.className = "saved-meta";
   meta.textContent = t("tabsCountShort", [String(tabs.length)]);
@@ -961,7 +1125,8 @@ function renderSnapshots() {
       buildSavedCard(
         "snapshot",
         snapshot,
-        t("snapshotTitle", [formatDateTime(snapshot.createdAt)]),
+        t("snapshotTitle", [formatRelative(snapshot.createdAt)]),
+        formatDateTime(snapshot.createdAt),
       ),
     );
   }
@@ -981,7 +1146,8 @@ function renderArchives() {
       buildSavedCard(
         "archive",
         archive,
-        t("archiveTitle", [formatDateTime(archive.createdAt)]),
+        t("archiveTitle", [formatRelative(archive.createdAt)]),
+        formatDateTime(archive.createdAt),
       ),
     );
   }
@@ -1013,14 +1179,29 @@ async function handleSavedClick(event) {
   if (!button) return;
   const { action, id } = button.dataset;
 
+  const reportRestore = (res, baseKey) => {
+    if (res.failed > 0) {
+      showToast(
+        t("toastRestorePartial", [String(res.restoredTabs), String(res.failed)]),
+        "warning",
+      );
+    } else {
+      showToast(tp(baseKey, res.restoredTabs), "success");
+    }
+  };
+
   if (action === "restore-snapshot") {
     await withButton(button, async () => {
-      const res = await send("restore_snapshot", { snapshotId: id, windowId: state.windowId });
+      const res = await send("restore_snapshot", {
+        snapshotId: id,
+        windowId: state.windowId,
+        newWindow: state.restoreNewWindow,
+      });
       if (!res.ok) {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(t("toastSnapshotRestored", [String(res.restoredTabs)]), "success");
+      reportRestore(res, "toastSnapshotRestored");
       await refreshAll();
     });
     return;
@@ -1028,12 +1209,16 @@ async function handleSavedClick(event) {
 
   if (action === "restore-archive") {
     await withButton(button, async () => {
-      const res = await send("restore_archive", { archiveId: id, windowId: state.windowId });
+      const res = await send("restore_archive", {
+        archiveId: id,
+        windowId: state.windowId,
+        newWindow: state.restoreNewWindow,
+      });
       if (!res.ok) {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(t("toastArchiveRestored", [String(res.restoredTabs)]), "success");
+      reportRestore(res, "toastArchiveRestored");
       await refreshAll();
     });
     return;
@@ -1159,6 +1344,28 @@ function bindEvents() {
 
   els.searchClear.addEventListener("click", () => clearSearch());
 
+  for (const chip of els.filterChips) {
+    chip.addEventListener("click", () => {
+      const next = chip.dataset.filter;
+      if (!next || next === state.filter) return;
+      state.filter = next;
+      state.focusedIndex = -1;
+      renderTabs();
+    });
+  }
+
+  els.toastAction.addEventListener("click", async () => {
+    const action = els.toast._action;
+    if (!action) return;
+    hideToast();
+    try {
+      await action();
+    } catch (err) {
+      console.warn("toast action failed", err);
+      showToast(t("errorGeneric"), "error");
+    }
+  });
+
   els.scopeWindow.addEventListener("click", () => {
     if (state.scope === "window") return;
     state.scope = "window";
@@ -1222,7 +1429,17 @@ function bindEvents() {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(t("toastArchivedTabs", [String(res.archived)]), "success");
+      const message =
+        res.skipped > 0
+          ? t("toastArchivedTabsSkipped", [String(res.archived), String(res.skipped)])
+          : tp("toastArchivedTabs", res.archived);
+      showToast(
+        message,
+        res.skipped > 0 ? "warning" : "success",
+        res.archiveId
+          ? { actionLabel: t("undo"), onAction: () => undoArchive(res.archiveId) }
+          : {},
+      );
       clearSelection();
       await refreshAll();
     }),
@@ -1240,7 +1457,7 @@ function bindEvents() {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(t("toastClosedTabs", [String(res.closed)]), "success");
+      showClosedToast(res);
       clearSelection();
       await refreshAll();
     }),
@@ -1266,7 +1483,7 @@ function bindEvents() {
         return;
       }
       if (res.suspended > 0) {
-        showToast(t("toastSuspended", [String(res.suspended)]), "success");
+        showToast(tp("toastSuspended", res.suspended), "success");
       } else {
         showToast(t("toastNoIdle", [String(res.idleMinutes ?? 20)]), "neutral");
       }
@@ -1282,12 +1499,17 @@ function bindEvents() {
         return;
       }
       if (res.archived > 0) {
-        showToast(t("toastArchivedTabs", [String(res.archived)]), "success");
+        showToast(
+          tp("toastArchivedTabs", res.archived),
+          "success",
+          res.archiveId
+            ? { actionLabel: t("undo"), onAction: () => undoArchive(res.archiveId) }
+            : {},
+        );
       } else {
         showToast(t("toastNoIdle", [String(res.idleMinutes ?? 60)]), "neutral");
       }
       await refreshAll();
-      if (state.view === "tabs") refreshTabs();
     }),
   );
 
@@ -1315,12 +1537,19 @@ function bindEvents() {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(
-        res.closed > 0 ? t("toastDedupe", [String(res.closed)]) : t("toastDedupeNone"),
-        res.closed > 0 ? "success" : "neutral",
-      );
+      if (res.closed > 0) {
+        const undoable = Array.isArray(res.tabs) && res.tabs.length > 0;
+        showToast(
+          tp("toastDedupe", res.closed),
+          "success",
+          undoable
+            ? { actionLabel: t("undo"), onAction: () => reopenClosedTabsUndo(res.tabs) }
+            : {},
+        );
+      } else {
+        showToast(t("toastDedupeNone"), "neutral");
+      }
       await refreshAll();
-      if (state.view === "tabs") refreshTabs();
     }),
   );
 
@@ -1346,6 +1575,16 @@ function bindEvents() {
     state.savedPane = "archive";
     renderSavedPane();
   });
+  els.restoreWindow.addEventListener("click", () => {
+    if (!state.restoreNewWindow) return;
+    state.restoreNewWindow = false;
+    renderRestoreTarget();
+  });
+  els.restoreNewWindow.addEventListener("click", () => {
+    if (state.restoreNewWindow) return;
+    state.restoreNewWindow = true;
+    renderRestoreTarget();
+  });
   els.saveSnapshotBtn.addEventListener("click", () =>
     withButton(els.saveSnapshotBtn, async () => {
       const res = await send("save_snapshot", { windowId: state.windowId });
@@ -1353,7 +1592,7 @@ function bindEvents() {
         showToast(errorText(res), "error");
         return;
       }
-      showToast(t("toastSnapshotSaved", [String(res.savedTabs)]), "success");
+      showToast(tp("toastSnapshotSaved", res.savedTabs), "success");
       await refreshAll();
     }),
   );
@@ -1385,7 +1624,21 @@ function bindEvents() {
   ]) {
     event.addListener(() => scheduleTabsRefresh());
   }
-  chrome.tabs.onUpdated.addListener(() => scheduleTabsRefresh());
+  chrome.tabs.onUpdated.addListener((_tabId, changeInfo) => {
+    // Highlight/discard/bookmark-style updates don't change list rows; only
+    // rebuild for fields the panel actually renders.
+    if (
+      changeInfo.url !== undefined ||
+      changeInfo.title !== undefined ||
+      changeInfo.favIconUrl !== undefined ||
+      changeInfo.discarded !== undefined ||
+      changeInfo.pinned !== undefined ||
+      changeInfo.groupId !== undefined ||
+      changeInfo.status === "complete"
+    ) {
+      scheduleTabsRefresh();
+    }
+  });
 }
 
 async function init() {

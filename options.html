@@ -182,6 +182,30 @@
           <div id="whitelistList" class="whitelist-list"></div>
         </section>
 
+        <section class="card card-wide">
+          <h2 data-i18n="backupTitle">Backup &amp; restore</h2>
+          <p class="hint" data-i18n="backupHint">
+            Export your settings, whitelist, snapshots and archive as a JSON file, or import a previous backup.
+          </p>
+          <div class="backup-actions">
+            <button id="exportData" class="btn" type="button" data-i18n="exportData">Export backup</button>
+            <button id="importData" class="btn" type="button" data-i18n="importData">Import backup</button>
+            <input id="importFile" type="file" accept="application/json,.json" hidden />
+          </div>
+          <label class="toggle-row sync-row">
+            <span class="toggle-copy">
+              <span class="toggle-title" data-i18n="syncSettingsLabel">Sync settings across devices</span>
+              <span class="toggle-text" data-i18n="syncSettingsText">
+                Theme, language, rules and whitelist sync through your browser account. Snapshots and archive stay on this device.
+              </span>
+            </span>
+            <span class="switch">
+              <input id="syncSettings" type="checkbox" role="switch" data-i18n-aria-label="syncSettingsLabel" />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
         <section class="card card-wide info-card">
           <h2 data-i18n="aboutTitle">About</h2>
           <p class="hint" data-i18n="aboutText">

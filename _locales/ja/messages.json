@@ -502,5 +502,167 @@
   },
   "toastDomainRemoved": {
     "message": "$1 を削除しました"
+  },
+  "errorRestoreFailed": {
+    "message": "保存したタブを復元できませんでした"
+  },
+  "errorStorageFull": {
+    "message": "ブラウザの保存容量がいっぱいです。古いスナップショットやアーカイブを削除してから再試行してください。"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "toastArchivedTabsSkipped": {
+    "message": "$1 件のタブをアーカイブ · $2 件をスキップ"
+  },
+  "toastRestorePartial": {
+    "message": "$1 件のタブを復元 · $2 件失敗"
+  },
+  "restoreTargetLabel": {
+    "message": "復元先"
+  },
+  "restoreTargetCurrent": {
+    "message": "このウィンドウ"
+  },
+  "restoreTargetNew": {
+    "message": "新しいウィンドウ"
+  },
+  "menuRoot": {
+    "message": "タブ マネージャー"
+  },
+  "menuArchiveTab": {
+    "message": "このタブをアーカイブ"
+  },
+  "menuSuspendTab": {
+    "message": "このタブを休止"
+  },
+  "menuNeverTouchSite": {
+    "message": "このサイトを対象外にする"
+  },
+  "menuSaveSnapshot": {
+    "message": "ウィンドウのスナップショットを保存"
+  },
+  "cmdOpenPanel": {
+    "message": "タブ マネージャーのパネルを開く"
+  },
+  "cmdSaveSnapshot": {
+    "message": "現在のウィンドウのスナップショットを保存"
+  },
+  "cmdSuspendIdle": {
+    "message": "現在のウィンドウのアイドル タブを休止"
+  },
+  "filterLabel": {
+    "message": "タブを絞り込む"
+  },
+  "filterAll": {
+    "message": "すべて"
+  },
+  "filterPinned": {
+    "message": "ピン留め"
+  },
+  "filterSleeping": {
+    "message": "休止中"
+  },
+  "filterDuplicates": {
+    "message": "重複"
+  },
+  "emptyNoFilter": {
+    "message": "フィルターに一致するタブはありません。"
+  },
+  "justNow": {
+    "message": "たった今"
+  },
+  "toastThemeSet": {
+    "message": "テーマ: $1 · 設定でいつでも変更できます"
+  },
+  "backupTitle": {
+    "message": "バックアップと復元"
+  },
+  "backupHint": {
+    "message": "設定、除外サイト、スナップショット、アーカイブを JSON ファイルとしてエクスポートしたり、以前のバックアップをインポートできます。"
+  },
+  "exportData": {
+    "message": "バックアップをエクスポート"
+  },
+  "importData": {
+    "message": "バックアップをインポート"
+  },
+  "confirmImport": {
+    "message": "もう一度クリックすると現在のデータを置き換えます"
+  },
+  "toastExported": {
+    "message": "バックアップをエクスポートしました"
+  },
+  "toastImported": {
+    "message": "バックアップをインポートしました"
+  },
+  "errorImportInvalid": {
+    "message": "このファイルは有効なタブ マネージャーのバックアップではありません"
+  },
+  "syncSettingsLabel": {
+    "message": "デバイス間で設定を同期"
+  },
+  "syncSettingsText": {
+    "message": "テーマ、言語、ルール、除外サイトはブラウザ アカウントで同期されます。スナップショットとアーカイブはこのデバイスにのみ保存されます。"
+  },
+  "toastSyncOn": {
+    "message": "設定の同期をオンにしました"
+  },
+  "toastSyncOff": {
+    "message": "設定の同期をオフにしました"
+  },
+  "toastTabsReopened_one": {
+    "message": "$1 件のタブを開き直しました"
+  },
+  "toastTabsReopened_other": {
+    "message": "$1 件のタブを開き直しました"
+  },
+  "toastSnapshotRestored_one": {
+    "message": "$1 件のタブを復元しました"
+  },
+  "toastSnapshotRestored_other": {
+    "message": "$1 件のタブを復元しました"
+  },
+  "toastArchiveRestored_one": {
+    "message": "$1 件のタブを復元しました"
+  },
+  "toastArchiveRestored_other": {
+    "message": "$1 件のタブを復元しました"
+  },
+  "toastArchivedTabs_one": {
+    "message": "$1 件のタブをアーカイブしました"
+  },
+  "toastArchivedTabs_other": {
+    "message": "$1 件のタブをアーカイブしました"
+  },
+  "toastClosedTabs_one": {
+    "message": "$1 件のタブを閉じました"
+  },
+  "toastClosedTabs_other": {
+    "message": "$1 件のタブを閉じました"
+  },
+  "toastSuspended_one": {
+    "message": "$1 件のタブを休止しました"
+  },
+  "toastSuspended_other": {
+    "message": "$1 件のタブを休止しました"
+  },
+  "toastDedupe_one": {
+    "message": "$1 件の重複タブを閉じました"
+  },
+  "toastDedupe_other": {
+    "message": "$1 件の重複タブを閉じました"
+  },
+  "toastSnapshotSaved_one": {
+    "message": "$1 件のタブをスナップショットとして保存しました"
+  },
+  "toastSnapshotSaved_other": {
+    "message": "$1 件のタブをスナップショットとして保存しました"
+  },
+  "toastUngrouped_one": {
+    "message": "$1 件のタブのグループを解除しました"
+  },
+  "toastUngrouped_other": {
+    "message": "$1 件のタブのグループを解除しました"
   }
 }

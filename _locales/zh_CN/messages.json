@@ -502,5 +502,167 @@
   },
   "toastDomainRemoved": {
     "message": "已移除 $1"
+  },
+  "errorRestoreFailed": {
+    "message": "无法恢复保存的标签页"
+  },
+  "errorStorageFull": {
+    "message": "浏览器存储空间已满，请删除旧快照或归档后重试。"
+  },
+  "undo": {
+    "message": "撤销"
+  },
+  "toastArchivedTabsSkipped": {
+    "message": "已归档 $1 个标签页 · 跳过 $2 个"
+  },
+  "toastRestorePartial": {
+    "message": "已恢复 $1 个标签页 · $2 个失败"
+  },
+  "restoreTargetLabel": {
+    "message": "恢复到"
+  },
+  "restoreTargetCurrent": {
+    "message": "当前窗口"
+  },
+  "restoreTargetNew": {
+    "message": "新窗口"
+  },
+  "menuRoot": {
+    "message": "标签页管理器"
+  },
+  "menuArchiveTab": {
+    "message": "归档此标签页"
+  },
+  "menuSuspendTab": {
+    "message": "休眠此标签页"
+  },
+  "menuNeverTouchSite": {
+    "message": "不再处理此网站"
+  },
+  "menuSaveSnapshot": {
+    "message": "保存窗口快照"
+  },
+  "cmdOpenPanel": {
+    "message": "打开标签页管理器面板"
+  },
+  "cmdSaveSnapshot": {
+    "message": "保存当前窗口快照"
+  },
+  "cmdSuspendIdle": {
+    "message": "休眠当前窗口的闲置标签页"
+  },
+  "filterLabel": {
+    "message": "筛选标签页"
+  },
+  "filterAll": {
+    "message": "全部"
+  },
+  "filterPinned": {
+    "message": "已固定"
+  },
+  "filterSleeping": {
+    "message": "休眠中"
+  },
+  "filterDuplicates": {
+    "message": "重复"
+  },
+  "emptyNoFilter": {
+    "message": "没有符合筛选条件的标签页。"
+  },
+  "justNow": {
+    "message": "刚刚"
+  },
+  "toastThemeSet": {
+    "message": "主题：$1 · 可随时在设置中更改"
+  },
+  "backupTitle": {
+    "message": "备份与恢复"
+  },
+  "backupHint": {
+    "message": "将设置、白名单、快照和归档导出为 JSON 文件，或导入之前的备份。"
+  },
+  "exportData": {
+    "message": "导出备份"
+  },
+  "importData": {
+    "message": "导入备份"
+  },
+  "confirmImport": {
+    "message": "再次点击以替换当前数据"
+  },
+  "toastExported": {
+    "message": "备份已导出"
+  },
+  "toastImported": {
+    "message": "备份已导入"
+  },
+  "errorImportInvalid": {
+    "message": "该文件不是有效的标签页管理器备份"
+  },
+  "syncSettingsLabel": {
+    "message": "在多台设备间同步设置"
+  },
+  "syncSettingsText": {
+    "message": "主题、语言、规则和白名单会通过浏览器账号同步；快照和归档仅保存在本机。"
+  },
+  "toastSyncOn": {
+    "message": "设置同步已开启"
+  },
+  "toastSyncOff": {
+    "message": "设置同步已关闭"
+  },
+  "toastTabsReopened_one": {
+    "message": "已重新打开 $1 个标签页"
+  },
+  "toastTabsReopened_other": {
+    "message": "已重新打开 $1 个标签页"
+  },
+  "toastSnapshotRestored_one": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastSnapshotRestored_other": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastArchiveRestored_one": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastArchiveRestored_other": {
+    "message": "已恢复 $1 个标签页"
+  },
+  "toastArchivedTabs_one": {
+    "message": "已归档 $1 个标签页"
+  },
+  "toastArchivedTabs_other": {
+    "message": "已归档 $1 个标签页"
+  },
+  "toastClosedTabs_one": {
+    "message": "已关闭 $1 个标签页"
+  },
+  "toastClosedTabs_other": {
+    "message": "已关闭 $1 个标签页"
+  },
+  "toastSuspended_one": {
+    "message": "已休眠 $1 个标签页"
+  },
+  "toastSuspended_other": {
+    "message": "已休眠 $1 个标签页"
+  },
+  "toastDedupe_one": {
+    "message": "已关闭 $1 个重复标签页"
+  },
+  "toastDedupe_other": {
+    "message": "已关闭 $1 个重复标签页"
+  },
+  "toastSnapshotSaved_one": {
+    "message": "已将 $1 个标签页保存为快照"
+  },
+  "toastSnapshotSaved_other": {
+    "message": "已将 $1 个标签页保存为快照"
+  },
+  "toastUngrouped_one": {
+    "message": "已取消 $1 个标签页的分组"
+  },
+  "toastUngrouped_other": {
+    "message": "已取消 $1 个标签页的分组"
   }
 }

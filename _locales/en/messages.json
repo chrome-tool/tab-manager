@@ -502,5 +502,167 @@
   },
   "toastDomainRemoved": {
     "message": "Removed $1"
+  },
+  "errorRestoreFailed": {
+    "message": "Couldn’t restore the saved tabs"
+  },
+  "errorStorageFull": {
+    "message": "Browser storage is full. Delete old snapshots or archived tabs, then try again."
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "toastArchivedTabsSkipped": {
+    "message": "Archived $1 tabs · skipped $2"
+  },
+  "toastRestorePartial": {
+    "message": "Restored $1 tabs · $2 failed"
+  },
+  "restoreTargetLabel": {
+    "message": "Restore to"
+  },
+  "restoreTargetCurrent": {
+    "message": "This window"
+  },
+  "restoreTargetNew": {
+    "message": "New window"
+  },
+  "menuRoot": {
+    "message": "Tab Manager"
+  },
+  "menuArchiveTab": {
+    "message": "Archive this tab"
+  },
+  "menuSuspendTab": {
+    "message": "Suspend this tab"
+  },
+  "menuNeverTouchSite": {
+    "message": "Never touch this site"
+  },
+  "menuSaveSnapshot": {
+    "message": "Save window snapshot"
+  },
+  "cmdOpenPanel": {
+    "message": "Open Tab Manager panel"
+  },
+  "cmdSaveSnapshot": {
+    "message": "Save a snapshot of the current window"
+  },
+  "cmdSuspendIdle": {
+    "message": "Suspend idle tabs in the current window"
+  },
+  "filterLabel": {
+    "message": "Filter tabs"
+  },
+  "filterAll": {
+    "message": "All"
+  },
+  "filterPinned": {
+    "message": "Pinned"
+  },
+  "filterSleeping": {
+    "message": "Asleep"
+  },
+  "filterDuplicates": {
+    "message": "Duplicates"
+  },
+  "emptyNoFilter": {
+    "message": "No tabs match this filter."
+  },
+  "justNow": {
+    "message": "Just now"
+  },
+  "toastThemeSet": {
+    "message": "Theme: $1 · change it anytime in Settings"
+  },
+  "backupTitle": {
+    "message": "Backup & restore"
+  },
+  "backupHint": {
+    "message": "Export your settings, whitelist, snapshots and archive as a JSON file, or import a previous backup."
+  },
+  "exportData": {
+    "message": "Export backup"
+  },
+  "importData": {
+    "message": "Import backup"
+  },
+  "confirmImport": {
+    "message": "Click again to replace current data"
+  },
+  "toastExported": {
+    "message": "Backup exported"
+  },
+  "toastImported": {
+    "message": "Backup imported"
+  },
+  "errorImportInvalid": {
+    "message": "That file isn’t a valid Tab Manager backup"
+  },
+  "syncSettingsLabel": {
+    "message": "Sync settings across devices"
+  },
+  "syncSettingsText": {
+    "message": "Theme, language, rules and whitelist sync through your browser account. Snapshots and archive stay on this device."
+  },
+  "toastSyncOn": {
+    "message": "Settings sync on"
+  },
+  "toastSyncOff": {
+    "message": "Settings sync off"
+  },
+  "toastTabsReopened_one": {
+    "message": "Reopened $1 tab"
+  },
+  "toastTabsReopened_other": {
+    "message": "Reopened $1 tabs"
+  },
+  "toastSnapshotRestored_one": {
+    "message": "Restored $1 tab"
+  },
+  "toastSnapshotRestored_other": {
+    "message": "Restored $1 tabs"
+  },
+  "toastArchiveRestored_one": {
+    "message": "Restored $1 tab"
+  },
+  "toastArchiveRestored_other": {
+    "message": "Restored $1 tabs"
+  },
+  "toastArchivedTabs_one": {
+    "message": "Archived $1 tab"
+  },
+  "toastArchivedTabs_other": {
+    "message": "Archived $1 tabs"
+  },
+  "toastClosedTabs_one": {
+    "message": "Closed $1 tab"
+  },
+  "toastClosedTabs_other": {
+    "message": "Closed $1 tabs"
+  },
+  "toastSuspended_one": {
+    "message": "Suspended $1 tab"
+  },
+  "toastSuspended_other": {
+    "message": "Suspended $1 tabs"
+  },
+  "toastDedupe_one": {
+    "message": "Closed $1 duplicate tab"
+  },
+  "toastDedupe_other": {
+    "message": "Closed $1 duplicate tabs"
+  },
+  "toastSnapshotSaved_one": {
+    "message": "Saved $1 tab as a snapshot"
+  },
+  "toastSnapshotSaved_other": {
+    "message": "Saved $1 tabs as a snapshot"
+  },
+  "toastUngrouped_one": {
+    "message": "Ungrouped $1 tab"
+  },
+  "toastUngrouped_other": {
+    "message": "Ungrouped $1 tabs"
   }
 }

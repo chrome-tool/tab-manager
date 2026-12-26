@@ -67,6 +67,36 @@ test("getGroupHost maps subdomains to their registrable site", () => {
   assert.equal(getGroupHost("chrome://settings"), "");
 });
 
+test("getGroupHost keeps shared-hosting subdomains separate via multi-label suffixes", () => {
+  // Shared hosting: each subdomain is an independent site.
+  assert.equal(getGroupHost("https://alice.github.io/project"), "alice.github.io");
+  assert.equal(getGroupHost("https://bob.github.io/"), "bob.github.io");
+  assert.notEqual(getGroupHost("https://alice.github.io/"), getGroupHost("https://bob.github.io/"));
+  assert.equal(
+    getGroupHost("https://raw.githubusercontent.com/user/repo/main/a.js"),
+    "raw.githubusercontent.com",
+  );
+  assert.equal(getGroupHost("https://team.vercel.app/"), "team.vercel.app");
+  assert.equal(getGroupHost("https://app.netlify.app/"), "app.netlify.app");
+  assert.equal(getGroupHost("https://my-app.herokuapp.com/"), "my-app.herokuapp.com");
+  assert.equal(getGroupHost("https://demo.pages.dev/"), "demo.pages.dev");
+  assert.equal(getGroupHost("https://api.workers.dev/"), "api.workers.dev");
+  assert.equal(getGroupHost("https://notes.blogspot.com/"), "notes.blogspot.com");
+  assert.equal(getGroupHost("https://notes.blogspot.co.uk/"), "notes.blogspot.co.uk");
+  assert.equal(getGroupHost("https://site.wordpress.com/"), "site.wordpress.com");
+  assert.equal(getGroupHost("https://docs.readthedocs.io/"), "docs.readthedocs.io");
+  assert.equal(getGroupHost("https://demo.notion.site/"), "demo.notion.site");
+  assert.equal(getGroupHost("https://foo.translate.goog/"), "foo.translate.goog");
+  assert.equal(getGroupHost("https://project.web.app/"), "project.web.app");
+  assert.equal(getGroupHost("https://a.b.appspot.com/"), "b.appspot.com");
+  // The longest matching suffix wins when suffixes overlap (blogspot.co.uk vs co.uk).
+  assert.equal(getGroupHost("https://myblog.blogspot.co.uk/post"), "myblog.blogspot.co.uk");
+  // Regular multi-label suffixes keep the normal eTLD+1 behaviour.
+  assert.equal(getGroupHost("https://news.bbc.co.uk/"), "bbc.co.uk");
+  assert.equal(getGroupHost("https://a.b.example.com.cn/"), "example.com.cn");
+  assert.equal(getGroupHost("https://www.example.com/"), "example.com");
+});
+
 test("normalizeDomain accepts domains and URLs, rejects junk", () => {
   assert.equal(normalizeDomain("Example.com"), "example.com");
   assert.equal(normalizeDomain("https://www.example.com/path?x=1"), "example.com");
@@ -225,6 +255,13 @@ test("sanitizeSettings fills defaults and ignores unknown keys", () => {
   assert.equal(settings.includePinned, false);
   assert.equal(settings.idleMinutes, 20);
   assert.equal(settings.archiveIdleMinutes, 60);
+  assert.equal(settings.syncSettings, false);
+
+  const synced = sanitizeSettings({ syncSettings: true });
+  assert.equal(synced.syncSettings, true);
+  const kept = sanitizeSettings({ theme: "dark" }, { syncSettings: true });
+  assert.equal(kept.syncSettings, true);
+  assert.equal(kept.theme, "dark");
 });
 
 test("sanitizeSettings migrates legacy groupPinned to includePinned", () => {

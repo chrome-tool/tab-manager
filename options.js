@@ -11,6 +11,10 @@ const el = {
   archiveIdleMinutes: $("archiveIdleMinutes"),
   includePinned: $("includePinned"),
   language: $("language"),
+  syncSettings: $("syncSettings"),
+  exportData: $("exportData"),
+  importData: $("importData"),
+  importFile: $("importFile"),
   presetButtons: [...document.querySelectorAll("button[data-preset]")],
   themeButtons: [...document.querySelectorAll("button[data-theme-option]")],
   whitelistInput: $("whitelistInput"),
@@ -26,6 +30,7 @@ const state = {
   appliedLanguage: undefined,
   whitelist: [],
   saveQueue: Promise.resolve(),
+  importTimer: null,
 };
 
 let toastTimer = null;
@@ -117,6 +122,18 @@ function renderTheme() {
   }
 }
 
+function themeLabel(theme) {
+  if (theme === "light") return t("themeLight");
+  if (theme === "dark") return t("themeDark");
+  return t("themeSystem");
+}
+
+function errorText(res) {
+  if (res?.error === "invalid_backup") return t("errorImportInvalid");
+  if (res?.error === "storage_full") return t("errorStorageFull");
+  return t("errorGeneric");
+}
+
 function renderSettings(settings) {
   state.settings = settings;
   applyTheme(settings.theme);
@@ -125,6 +142,7 @@ function renderSettings(settings) {
   el.autoGroup.checked = Boolean(settings.autoGroup);
   el.autoArchive.checked = Boolean(settings.autoArchive);
   el.includePinned.checked = Boolean(settings.includePinned);
+  el.syncSettings.checked = Boolean(settings.syncSettings);
   if (document.activeElement !== el.idleMinutes) {
     el.idleMinutes.value = String(settings.idleMinutes);
   }
@@ -159,7 +177,7 @@ function save(patch, successText) {
     try {
       const res = await send("set_settings", { payload: patch });
       if (!res.ok) {
-        showToast(t("errorGeneric"), "error");
+        showToast(errorText(res), "error");
         await refresh();
         return;
       }
@@ -213,6 +231,70 @@ async function removeDomain(domain) {
   await save({ whitelist: state.whitelist }, t("toastDomainRemoved", [domain]));
 }
 
+async function exportBackup() {
+  el.exportData.disabled = true;
+  try {
+    const res = await send("export_data");
+    if (!res.ok || !res.data) {
+      showToast(errorText(res), "error");
+      return;
+    }
+    const blob = new Blob([JSON.stringify(res.data, null, 2)], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `tab-manager-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(t("toastExported"), "success");
+  } catch (err) {
+    console.error("Export failed", err);
+    showToast(t("errorGeneric"), "error");
+  } finally {
+    el.exportData.disabled = false;
+  }
+}
+
+function resetImportArm() {
+  if (state.importTimer) {
+    clearTimeout(state.importTimer);
+    state.importTimer = null;
+  }
+  el.importData.dataset.armed = "";
+  el.importData.textContent = t("importData");
+}
+
+function armImport() {
+  el.importData.dataset.armed = "true";
+  el.importData.textContent = t("confirmImport");
+  if (state.importTimer) clearTimeout(state.importTimer);
+  state.importTimer = setTimeout(() => {
+    state.importTimer = null;
+    resetImportArm();
+  }, 4000);
+}
+
+async function importBackupFile(file) {
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+  } catch {
+    showToast(t("errorImportInvalid"), "error");
+    return;
+  }
+  const res = await send("import_data", { data });
+  if (!res.ok) {
+    showToast(errorText(res), "error");
+    return;
+  }
+  showToast(t("toastImported"), "success");
+  await refresh();
+}
+
 function bindEvents() {
   el.autoSuspend.addEventListener("change", () => {
     save({ autoSuspend: el.autoSuspend.checked });
@@ -225,6 +307,25 @@ function bindEvents() {
   });
   el.includePinned.addEventListener("change", () => {
     save({ includePinned: el.includePinned.checked });
+  });
+  el.syncSettings.addEventListener("change", () => {
+    const checked = el.syncSettings.checked;
+    save({ syncSettings: checked }, t(checked ? "toastSyncOn" : "toastSyncOff"));
+  });
+
+  el.exportData.addEventListener("click", exportBackup);
+  el.importData.addEventListener("click", () => {
+    if (el.importData.dataset.armed !== "true") {
+      armImport();
+      return;
+    }
+    resetImportArm();
+    el.importFile.click();
+  });
+  el.importFile.addEventListener("change", async () => {
+    const file = el.importFile.files?.[0];
+    el.importFile.value = "";
+    if (file) await importBackupFile(file);
   });
 
   el.idleMinutes.addEventListener("change", () => {
@@ -259,7 +360,7 @@ function bindEvents() {
       applyTheme(value);
       state.settings = { ...state.settings, theme: value };
       renderTheme();
-      save({ theme: value });
+      save({ theme: value }, t("toastThemeSet", [themeLabel(value)]));
     });
   }
 

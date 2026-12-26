@@ -139,9 +139,21 @@
               </div>
               <span id="resultCount" class="result-count"></span>
             </div>
+            <div
+              id="filterChips"
+              class="filter-chips"
+              role="group"
+              data-i18n-aria-label="filterLabel"
+              aria-label="Filter tabs"
+            >
+              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+              <button class="chip" type="button" data-filter="pinned" aria-pressed="false" data-i18n="filterPinned">Pinned</button>
+              <button class="chip" type="button" data-filter="sleeping" aria-pressed="false" data-i18n="filterSleeping">Asleep</button>
+              <button class="chip" type="button" data-filter="duplicates" aria-pressed="false" data-i18n="filterDuplicates">Duplicates</button>
+            </div>
           </div>
 
-          <div id="tabList" class="tab-list" role="listbox" aria-multiselectable="true"></div>
+          <div id="tabList" class="tab-list" role="list" aria-label="Tabs"></div>
 
           <div id="listHint" class="list-hint" hidden>
             <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> <span data-i18n="hintNavigate">navigate</span></span>
@@ -365,6 +377,14 @@
             </button>
           </div>
 
+          <div class="restore-target" role="group" aria-labelledby="restoreTargetLabel">
+            <span id="restoreTargetLabel" class="restore-target-label" data-i18n="restoreTargetLabel">Restore to</span>
+            <div class="scope">
+              <button id="restoreWindow" class="scope-btn is-active" type="button" aria-pressed="true" data-i18n="restoreTargetCurrent">This window</button>
+              <button id="restoreNewWindow" class="scope-btn" type="button" aria-pressed="false" data-i18n="restoreTargetNew">New window</button>
+            </div>
+          </div>
+
           <div id="snapshotsPane">
             <div class="saved-head">
               <p class="hint" data-i18n="snapshotsHint">
@@ -393,6 +413,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite" hidden>
       <span class="toast-dot" aria-hidden="true"></span>
       <span id="toastText"></span>
+      <button id="toastAction" class="toast-action" type="button" hidden></button>
     </div>
 
     <script src="i18n.js"></script>

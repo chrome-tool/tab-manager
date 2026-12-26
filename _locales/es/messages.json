@@ -502,5 +502,167 @@
   },
   "toastDomainRemoved": {
     "message": "$1 quitado"
+  },
+  "errorRestoreFailed": {
+    "message": "No se pudieron restaurar las pestañas guardadas"
+  },
+  "errorStorageFull": {
+    "message": "El almacenamiento del navegador está lleno. Elimina instantáneas o pestañas archivadas antiguas e inténtalo de nuevo."
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "toastArchivedTabsSkipped": {
+    "message": "$1 pestañas archivadas · $2 omitidas"
+  },
+  "toastRestorePartial": {
+    "message": "$1 pestañas restauradas · $2 fallidas"
+  },
+  "restoreTargetLabel": {
+    "message": "Restaurar en"
+  },
+  "restoreTargetCurrent": {
+    "message": "Esta ventana"
+  },
+  "restoreTargetNew": {
+    "message": "Ventana nueva"
+  },
+  "menuRoot": {
+    "message": "Tab Manager"
+  },
+  "menuArchiveTab": {
+    "message": "Archivar esta pestaña"
+  },
+  "menuSuspendTab": {
+    "message": "Suspender esta pestaña"
+  },
+  "menuNeverTouchSite": {
+    "message": "No tocar nunca este sitio"
+  },
+  "menuSaveSnapshot": {
+    "message": "Guardar instantánea de la ventana"
+  },
+  "cmdOpenPanel": {
+    "message": "Abrir el panel de Tab Manager"
+  },
+  "cmdSaveSnapshot": {
+    "message": "Guardar una instantánea de la ventana actual"
+  },
+  "cmdSuspendIdle": {
+    "message": "Suspender las pestañas inactivas de la ventana actual"
+  },
+  "filterLabel": {
+    "message": "Filtrar pestañas"
+  },
+  "filterAll": {
+    "message": "Todas"
+  },
+  "filterPinned": {
+    "message": "Fijadas"
+  },
+  "filterSleeping": {
+    "message": "Suspendidas"
+  },
+  "filterDuplicates": {
+    "message": "Duplicadas"
+  },
+  "emptyNoFilter": {
+    "message": "Ninguna pestaña coincide con este filtro."
+  },
+  "justNow": {
+    "message": "Ahora mismo"
+  },
+  "toastThemeSet": {
+    "message": "Tema: $1 · cámbialo cuando quieras en Ajustes"
+  },
+  "backupTitle": {
+    "message": "Copia de seguridad y restauración"
+  },
+  "backupHint": {
+    "message": "Exporta tus ajustes, lista blanca, instantáneas y archivo como archivo JSON, o importa una copia anterior."
+  },
+  "exportData": {
+    "message": "Exportar copia"
+  },
+  "importData": {
+    "message": "Importar copia"
+  },
+  "confirmImport": {
+    "message": "Haz clic de nuevo para reemplazar los datos actuales"
+  },
+  "toastExported": {
+    "message": "Copia exportada"
+  },
+  "toastImported": {
+    "message": "Copia importada"
+  },
+  "errorImportInvalid": {
+    "message": "Ese archivo no es una copia válida de Tab Manager"
+  },
+  "syncSettingsLabel": {
+    "message": "Sincronizar ajustes entre dispositivos"
+  },
+  "syncSettingsText": {
+    "message": "El tema, idioma, reglas y lista blanca se sincronizan con tu cuenta del navegador. Las instantáneas y el archivo se quedan en este dispositivo."
+  },
+  "toastSyncOn": {
+    "message": "Sincronización de ajustes activada"
+  },
+  "toastSyncOff": {
+    "message": "Sincronización de ajustes desactivada"
+  },
+  "toastTabsReopened_one": {
+    "message": "Se reabrió $1 pestaña"
+  },
+  "toastTabsReopened_other": {
+    "message": "Se reabrieron $1 pestañas"
+  },
+  "toastSnapshotRestored_one": {
+    "message": "Se restauró $1 pestaña"
+  },
+  "toastSnapshotRestored_other": {
+    "message": "Se restauraron $1 pestañas"
+  },
+  "toastArchiveRestored_one": {
+    "message": "Se restauró $1 pestaña"
+  },
+  "toastArchiveRestored_other": {
+    "message": "Se restauraron $1 pestañas"
+  },
+  "toastArchivedTabs_one": {
+    "message": "Se archivó $1 pestaña"
+  },
+  "toastArchivedTabs_other": {
+    "message": "Se archivaron $1 pestañas"
+  },
+  "toastClosedTabs_one": {
+    "message": "Se cerró $1 pestaña"
+  },
+  "toastClosedTabs_other": {
+    "message": "Se cerraron $1 pestañas"
+  },
+  "toastSuspended_one": {
+    "message": "Se suspendió $1 pestaña"
+  },
+  "toastSuspended_other": {
+    "message": "Se suspendieron $1 pestañas"
+  },
+  "toastDedupe_one": {
+    "message": "Se cerró $1 pestaña duplicada"
+  },
+  "toastDedupe_other": {
+    "message": "Se cerraron $1 pestañas duplicadas"
+  },
+  "toastSnapshotSaved_one": {
+    "message": "Se guardó $1 pestaña como instantánea"
+  },
+  "toastSnapshotSaved_other": {
+    "message": "Se guardaron $1 pestañas como instantánea"
+  },
+  "toastUngrouped_one": {
+    "message": "Se desagrupó $1 pestaña"
+  },
+  "toastUngrouped_other": {
+    "message": "Se desagruparon $1 pestañas"
   }
 }

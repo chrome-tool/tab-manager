@@ -502,5 +502,167 @@
   },
   "toastDomainRemoved": {
     "message": "$1 retiré"
+  },
+  "errorRestoreFailed": {
+    "message": "Impossible de restaurer les onglets enregistrés"
+  },
+  "errorStorageFull": {
+    "message": "Le stockage du navigateur est plein. Supprimez d’anciennes captures ou archives, puis réessayez."
+  },
+  "undo": {
+    "message": "Annuler"
+  },
+  "toastArchivedTabsSkipped": {
+    "message": "$1 onglets archivés · $2 ignorés"
+  },
+  "toastRestorePartial": {
+    "message": "$1 onglets restaurés · $2 échecs"
+  },
+  "restoreTargetLabel": {
+    "message": "Restaurer dans"
+  },
+  "restoreTargetCurrent": {
+    "message": "Cette fenêtre"
+  },
+  "restoreTargetNew": {
+    "message": "Nouvelle fenêtre"
+  },
+  "menuRoot": {
+    "message": "Tab Manager"
+  },
+  "menuArchiveTab": {
+    "message": "Archiver cet onglet"
+  },
+  "menuSuspendTab": {
+    "message": "Suspendre cet onglet"
+  },
+  "menuNeverTouchSite": {
+    "message": "Ne jamais toucher à ce site"
+  },
+  "menuSaveSnapshot": {
+    "message": "Enregistrer une capture de la fenêtre"
+  },
+  "cmdOpenPanel": {
+    "message": "Ouvrir le panneau Tab Manager"
+  },
+  "cmdSaveSnapshot": {
+    "message": "Enregistrer une capture de la fenêtre actuelle"
+  },
+  "cmdSuspendIdle": {
+    "message": "Suspendre les onglets inactifs de la fenêtre actuelle"
+  },
+  "filterLabel": {
+    "message": "Filtrer les onglets"
+  },
+  "filterAll": {
+    "message": "Tous"
+  },
+  "filterPinned": {
+    "message": "Épinglés"
+  },
+  "filterSleeping": {
+    "message": "En veille"
+  },
+  "filterDuplicates": {
+    "message": "Doublons"
+  },
+  "emptyNoFilter": {
+    "message": "Aucun onglet ne correspond à ce filtre."
+  },
+  "justNow": {
+    "message": "À l’instant"
+  },
+  "toastThemeSet": {
+    "message": "Thème : $1 · modifiable à tout moment dans les paramètres"
+  },
+  "backupTitle": {
+    "message": "Sauvegarde et restauration"
+  },
+  "backupHint": {
+    "message": "Exportez vos paramètres, liste blanche, captures et archives dans un fichier JSON, ou importez une sauvegarde précédente."
+  },
+  "exportData": {
+    "message": "Exporter la sauvegarde"
+  },
+  "importData": {
+    "message": "Importer une sauvegarde"
+  },
+  "confirmImport": {
+    "message": "Cliquez à nouveau pour remplacer les données actuelles"
+  },
+  "toastExported": {
+    "message": "Sauvegarde exportée"
+  },
+  "toastImported": {
+    "message": "Sauvegarde importée"
+  },
+  "errorImportInvalid": {
+    "message": "Ce fichier n’est pas une sauvegarde Tab Manager valide"
+  },
+  "syncSettingsLabel": {
+    "message": "Synchroniser les paramètres entre appareils"
+  },
+  "syncSettingsText": {
+    "message": "Le thème, la langue, les règles et la liste blanche se synchronisent via votre compte de navigateur. Les captures et archives restent sur cet appareil."
+  },
+  "toastSyncOn": {
+    "message": "Synchronisation des paramètres activée"
+  },
+  "toastSyncOff": {
+    "message": "Synchronisation des paramètres désactivée"
+  },
+  "toastTabsReopened_one": {
+    "message": "$1 onglet rouvert"
+  },
+  "toastTabsReopened_other": {
+    "message": "$1 onglets rouverts"
+  },
+  "toastSnapshotRestored_one": {
+    "message": "$1 onglet restauré"
+  },
+  "toastSnapshotRestored_other": {
+    "message": "$1 onglets restaurés"
+  },
+  "toastArchiveRestored_one": {
+    "message": "$1 onglet restauré"
+  },
+  "toastArchiveRestored_other": {
+    "message": "$1 onglets restaurés"
+  },
+  "toastArchivedTabs_one": {
+    "message": "$1 onglet archivé"
+  },
+  "toastArchivedTabs_other": {
+    "message": "$1 onglets archivés"
+  },
+  "toastClosedTabs_one": {
+    "message": "$1 onglet fermé"
+  },
+  "toastClosedTabs_other": {
+    "message": "$1 onglets fermés"
+  },
+  "toastSuspended_one": {
+    "message": "$1 onglet suspendu"
+  },
+  "toastSuspended_other": {
+    "message": "$1 onglets suspendus"
+  },
+  "toastDedupe_one": {
+    "message": "$1 doublon fermé"
+  },
+  "toastDedupe_other": {
+    "message": "$1 doublons fermés"
+  },
+  "toastSnapshotSaved_one": {
+    "message": "$1 onglet enregistré en capture"
+  },
+  "toastSnapshotSaved_other": {
+    "message": "$1 onglets enregistrés en capture"
+  },
+  "toastUngrouped_one": {
+    "message": "$1 onglet dégroupé"
+  },
+  "toastUngrouped_other": {
+    "message": "$1 onglets dégroupés"
   }
 }
